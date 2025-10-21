@@ -17,7 +17,6 @@ msgstr ""
 "X-Generator: Weblate 4.17\n"
 
 #. module: sale_restricted_qty
-#. odoo-python
 #: code:addons/sale_restricted_qty/models/sale.py:0
 #, python-format
 msgid ""
@@ -30,7 +29,6 @@ msgstr ""
 "cochez « Forcer Qté Max » sur l'article"
 
 #. module: sale_restricted_qty
-#. odoo-python
 #: code:addons/sale_restricted_qty/models/sale.py:0
 #, python-format
 msgid ""
@@ -43,7 +41,6 @@ msgstr ""
 "cochez « Forcer Qté Min » sur l'article"
 
 #. module: sale_restricted_qty
-#. odoo-python
 #: code:addons/sale_restricted_qty/models/sale.py:0
 #, python-format
 msgid ""
@@ -57,21 +54,18 @@ msgstr ""
 "d'article"
 
 #. module: sale_restricted_qty
-#. odoo-python
 #: code:addons/sale_restricted_qty/models/sale.py:0
 #, python-format
 msgid "Check maximum order quantity for this products: * \n"
 msgstr "Vérifiez la quantité maximale de commande pour ces articles : * \n"
 
 #. module: sale_restricted_qty
-#. odoo-python
 #: code:addons/sale_restricted_qty/models/sale.py:0
 #, python-format
 msgid "Check minimum order quantity for this products: * \n"
 msgstr "Vérifiez la quantité minimale de commande pour ces articles : * \n"
 
 #. module: sale_restricted_qty
-#. odoo-python
 #: code:addons/sale_restricted_qty/models/sale.py:0
 #, python-format
 msgid "Check multiple order quantity for this products: * \n"
@@ -85,7 +79,7 @@ msgstr "Vérifiez la quantité de commande multiple pour ces articles : * \n"
 msgid ""
 "Define if user can force sale max qty 'If not set', Odoo will use the value "
 "defined in the parent object.Hierarchy is in this order :Product/product "
-"Template/product category/parent categoroies "
+"Template/product category/parent categories "
 msgstr ""
 "Définir si l’utilisateur peut forcer la qté max de commande 'Si ce n’est pas "
 "défini', Odoo utilisera la valeur définie dans l’objet parent. La hiérarchie "
@@ -100,7 +94,7 @@ msgstr ""
 msgid ""
 "Define if user can force sale min qty 'If not set', Odoo will use the value "
 "defined in the parent object.Hierarchy is in this order :Product/product "
-"Template/product category/parent categoroies "
+"Template/product category/parent categories "
 msgstr ""
 "Définir si l’utilisateur peut forcer la qté min de commande 'Si ce n’est pas "
 "défini', Odoo utilisera la valeur définie dans l’objet parent. La hiérarchie "
@@ -115,7 +109,7 @@ msgstr ""
 msgid ""
 "Define sale max qty 'If not set, Odoo will use the value defined in the "
 "parent object.Hierarchy is in this order :Product/product Template/product "
-"category/parent categoroies "
+"category/parent categories "
 msgstr ""
 "Définir la vente max qté 'S’elle n’est pas définie, Odoo utilisera la valeur "
 "définie dans l’objet parent. La hiérarchie suite cet ordre :Produit/Modèle "
@@ -129,7 +123,7 @@ msgstr ""
 msgid ""
 "Define sale min qty 'If not set, Odoo will use the value defined in the "
 "parent object.Hierarchy is in this order :Product/product Template/product "
-"category/parent categoroies "
+"category/parent categories "
 msgstr ""
 "Définir la vente min qté 'Si elle n’est pas définie, Odoo utilisera la "
 "valeur définie dans l’objet parent. La hiérarchie suit cet ordre :Produit/"
@@ -143,11 +137,20 @@ msgstr ""
 msgid ""
 "Define sale multiple qty 'If not set', Odoo will use the value defined in "
 "the parent object.Hierarchy is in this order :Product/product Template/"
-"product category/parent categoroies "
+"product category/parent categories "
 msgstr ""
 "Définir la vente multiple 'Si elle n’est pas défini', Odoo utilisera la "
 "valeur définie dans l’objet parent. La hiérarchie suit cet ordre :Produit/"
 "Modèle de produit/catégorie de produit/catégories parentes "
+
+#. module: sale_restricted_qty
+#: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__display_name
+#: model:ir.model.fields,field_description:sale_restricted_qty.field_product_product__display_name
+#: model:ir.model.fields,field_description:sale_restricted_qty.field_product_restricted_qty_mixin__display_name
+#: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__display_name
+#: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__force_sale_max_qty
@@ -176,6 +179,15 @@ msgid "Force Sale Min Qty"
 msgstr "Forcer qté min vendable"
 
 #. module: sale_restricted_qty
+#: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__id
+#: model:ir.model.fields,field_description:sale_restricted_qty.field_product_product__id
+#: model:ir.model.fields,field_description:sale_restricted_qty.field_product_restricted_qty_mixin__id
+#: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__id
+#: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sale_restricted_qty
 #: model:ir.model.fields,help:sale_restricted_qty.field_product_category__manual_force_sale_max_qty
 #: model:ir.model.fields,help:sale_restricted_qty.field_product_product__manual_force_sale_max_qty
 #: model:ir.model.fields,help:sale_restricted_qty.field_product_restricted_qty_mixin__manual_force_sale_max_qty
@@ -198,6 +210,15 @@ msgid ""
 msgstr ""
 "Si forcer qté min est cochée, la quantité min n’est qu’indicative. Si ce "
 "n’est pas coché, nous vérifions la valeur parente"
+
+#. module: sale_restricted_qty
+#: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category____last_update
+#: model:ir.model.fields,field_description:sale_restricted_qty.field_product_product____last_update
+#: model:ir.model.fields,field_description:sale_restricted_qty.field_product_restricted_qty_mixin____last_update
+#: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template____last_update
+#: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line____last_update
+msgid "Last Modified on"
+msgstr "Dernière modification le"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__manual_force_sale_max_qty
@@ -297,30 +318,27 @@ msgid "Not Multiple Qty"
 msgstr "Pas de qté multiples"
 
 #. module: sale_restricted_qty
-#: model:ir.model,name:sale_restricted_qty.model_product_template
+#: model:ir.model,name:sale_restricted_qty.model_product_product
 msgid "Product"
 msgstr "Article"
 
 #. module: sale_restricted_qty
-#. odoo-python
 #: code:addons/sale_restricted_qty/models/sale.py:0
 #, python-format
-msgid "Product \"%(product)s\": Min Quantity %(min_qty)s."
-msgstr ""
+msgid "Product \"%(product_name)s\": Min Quantity %(sale_own_min_qty)s."
+msgstr "Article « %(product_name)s » : quantité minimale %(sale_own_min_qty)s."
 
 #. module: sale_restricted_qty
-#. odoo-python
 #: code:addons/sale_restricted_qty/models/sale.py:0
 #, python-format
-msgid "Product \"%(product)s\": max Quantity %(max_qty)s."
-msgstr ""
+msgid "Product \"%(product_name)s\": Max Quantity %(sale_own_max_qty)s."
+msgstr "Article « %(product_name)s » : quantité maximale %(sale_own_max_qty)s."
 
 #. module: sale_restricted_qty
-#. odoo-python
 #: code:addons/sale_restricted_qty/models/sale.py:0
 #, python-format
-msgid "Product \"%(product)s\": multiple Quantity %(multiple_qty)s."
-msgstr ""
+msgid "Product \"%(product_name)s\": multiple Quantity %(sale_multiple_qty)s."
+msgstr "Articles « %(product_name)s » : quantités multiples %(sale_multiple_qty)s."
 
 #. module: sale_restricted_qty
 #: model:ir.model,name:sale_restricted_qty.model_product_category
@@ -333,9 +351,9 @@ msgid "Product Restrict Qty Mixin"
 msgstr "Mixin limitations quantités vendables"
 
 #. module: sale_restricted_qty
-#: model:ir.model,name:sale_restricted_qty.model_product_product
-msgid "Product Variant"
-msgstr ""
+#: model:ir.model,name:sale_restricted_qty.model_product_template
+msgid "Product Template"
+msgstr "Modèle d'article"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line__is_qty_less_min_qty
@@ -366,7 +384,7 @@ msgstr "Qté max vendable"
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.min_order_qty_product_product_form_view
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_category_form
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_template_form
-msgid "Sale Miltiple qty"
+msgid "Sale Multiple qty"
 msgstr "Qté multiple par commande"
 
 #. module: sale_restricted_qty
@@ -427,27 +445,3 @@ msgstr "Utiliser le paramètre parent"
 #: model:ir.model.fields.selection,name:sale_restricted_qty.selection__product_template__manual_force_sale_min_qty__force
 msgid "Yes"
 msgstr "Oui"
-
-#~ msgid "Display Name"
-#~ msgstr "Nom affiché"
-
-#~ msgid "ID"
-#~ msgstr "ID"
-
-#~ msgid "Last Modified on"
-#~ msgstr "Dernière modification le"
-
-#, python-format
-#~ msgid "Product \"%s\": Min Quantity %s."
-#~ msgstr "Article « %s » : quantité minimale %s."
-
-#, python-format
-#~ msgid "Product \"%s\": max Quantity %s."
-#~ msgstr "Article « %s » : quantité maximale %s."
-
-#, python-format
-#~ msgid "Product \"%s\": multiple Quantity %s."
-#~ msgstr "Articles « %s » : quantités multiples %s."
-
-#~ msgid "Product Template"
-#~ msgstr "Modèle d'article"
