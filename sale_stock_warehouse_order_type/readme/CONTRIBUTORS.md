@@ -1,2 +1,3 @@
-- \[Tecnativa\](<https://www.tecnativa.com>):
+- [Tecnativa](https://www.tecnativa.com):
   - Eduardo Ezerouali
+  - Sergio Teruel

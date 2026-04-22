@@ -1,6 +1,10 @@
-================================
-Sale Stock Warehouse Order Type 
-================================
+.. image:: https://odoo-community.org/readme-banner-image
+   :target: https://odoo-community.org/get-involved?utm_source=readme
+   :alt: Odoo Community Association
+
+===============================
+Sale Stock Warehouse Order Type
+===============================
 
 .. 
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -13,7 +17,7 @@ Sale Stock Warehouse Order Type
 .. |badge1| image:: https://img.shields.io/badge/maturity-Alpha-red.png
     :target: https://odoo-community.org/page/development-status
     :alt: Alpha
-.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fsale--workflow-lightgray.png?logo=github
@@ -28,8 +32,15 @@ Sale Stock Warehouse Order Type
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-This module extends sale_stock_warehouse_partner functionality to
-control interactions with sale_order_type.
+This module extends sale_stock_partner_warehouse to control its
+interaction with sale_order_type. The warehouse of a quotation with a
+type is taken from the first of these that has one:
+
+1. The shipping address, if "Prioritize Shipping Partner in Sale
+   Warehouse Proposal" is enabled in the sales settings.
+2. The customer.
+3. The salesperson.
+4. The sale order type.
 
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
@@ -62,9 +73,10 @@ Authors
 Contributors
 ------------
 
-- [Tecnativa](https://www.tecnativa.com):
+- `Tecnativa <https://www.tecnativa.com>`__:
 
   - Eduardo Ezerouali
+  - Sergio Teruel
 
 Maintainers
 -----------
@@ -78,6 +90,14 @@ This module is maintained by the OCA.
 OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.
+
+.. |maintainer-eduezerouali-tecnativa| image:: https://github.com/eduezerouali-tecnativa.png?size=40px
+    :target: https://github.com/eduezerouali-tecnativa
+    :alt: eduezerouali-tecnativa
+
+Current `maintainer <https://odoo-community.org/page/maintainer-role>`__:
+
+|maintainer-eduezerouali-tecnativa| 
 
 This module is part of the `OCA/sale-workflow <https://github.com/OCA/sale-workflow/tree/18.0/sale_stock_warehouse_order_type>`_ project on GitHub.
 
