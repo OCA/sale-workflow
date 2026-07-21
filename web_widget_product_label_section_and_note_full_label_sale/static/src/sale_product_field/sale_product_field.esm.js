@@ -6,12 +6,32 @@ import {patch} from "@web/core/utils/patch";
 
 patch(SaleOrderLineProductField.prototype, {
     get label() {
-        return this.props.record.data.name;
+        const name = this.props.record.data.name || "";
+        const productName =
+            this.translatedProductName ||
+            this.props.record.data.product_id?.display_name ||
+            "";
+        const lines = name
+            .split("\n")
+            .filter((line) => !/Custom:\s*$/.test(line))
+            .map((line) => line.replace(/:\s*Custom:\s*/, ": "));
+        while (
+            lines.length > 1 &&
+            productName &&
+            lines[0] === productName &&
+            lines[1].startsWith(productName)
+        ) {
+            lines.shift();
+        }
+        return lines.join("\n");
     },
     updateLabel(value) {
-        if (!this.translatedProductName) {
-            return super.updateLabel(value);
-        }
-        this.props.record.update({name: value || this.translatedProductName});
+        this.props.record.update({
+            name:
+                value ||
+                this.translatedProductName ||
+                this.props.record.data.product_id?.display_name ||
+                "",
+        });
     },
 });
