@@ -27,10 +27,54 @@ class TestSaleReadonlySecurity(BaseCommon):
         cls.user_readonly = new_test_user(
             cls.env, login="test_user_readonly", groups="sales_team.group_sale_manager"
         )
-        cls.partner = cls.env["res.partner"].create({"name": "Test partner"})
-        cls.product = cls.env["product.product"].create(
-            {"name": "Test product", "type": "consu", "invoice_policy": "order"}
-        )
+        cls.company = cls.env.company
+        if "account.journal" in cls.env:
+            journal = cls.env["account.journal"].search(
+                [("type", "=", "sale"), ("company_id", "=", cls.company.id)], limit=1
+            )
+            if not journal:
+                cls.env["account.journal"].create(
+                    {
+                        "name": "Customer Invoices",
+                        "code": "INV",
+                        "type": "sale",
+                        "company_id": cls.company.id,
+                    }
+                )
+        partner_vals = {"name": "Test partner"}
+        product_vals = {
+            "name": "Test product",
+            "type": "consu",
+            "invoice_policy": "order",
+        }
+        if "account.account" in cls.env:
+            receivable_account = cls.env["account.account"].search(
+                [("account_type", "=", "asset_receivable")], limit=1
+            )
+            if not receivable_account:
+                receivable_account = cls.env["account.account"].create(
+                    {
+                        "name": "Test Receivable",
+                        "code": "RECTEST",
+                        "account_type": "asset_receivable",
+                        "reconcile": True,
+                    }
+                )
+            partner_vals["property_account_receivable_id"] = receivable_account.id
+            income_account = cls.env["account.account"].search(
+                [("account_type", "=", "income")], limit=1
+            )
+            if not income_account:
+                income_account = cls.env["account.account"].create(
+                    {
+                        "name": "Test Income",
+                        "code": "INCTEST",
+                        "account_type": "income",
+                    }
+                )
+            product_vals["property_account_income_id"] = income_account.id
+        cls.partner = cls.env["res.partner"].create(partner_vals)
+        cls.product = cls.env["product.product"].create(product_vals)
         order_form = Form(cls.env["sale.order"])
         order_form.partner_id = cls.partner
         with order_form.order_line.new() as line_form:
