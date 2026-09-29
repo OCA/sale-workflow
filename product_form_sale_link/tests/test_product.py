@@ -31,7 +31,8 @@ class TestProductSalesCount(TransactionCase):
     @users("test_employee")
     def test_product_variant_sales_count_without_access(self):
         self.sale_order.action_confirm()
-        self.assertEqual(self.product1.sale_lines_count, 0)
+        product = self.env["product.product"].browse(self.product1.id)
+        self.assertEqual(product.sale_lines_count, 0)
 
     @users("test_salesman")
     def test_product_template_sales_count(self):
