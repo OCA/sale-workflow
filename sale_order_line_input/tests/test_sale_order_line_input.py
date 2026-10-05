@@ -7,6 +7,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestSaleOrderLineInput(BaseCommon):
+    _test_user_groups = ("sales_team.group_sale_manager",)
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -74,3 +76,20 @@ class TestSaleOrderLineInput(BaseCommon):
             self.partner,
             "Order ID should be assigned correctly",
         )
+        new_line = self.env["sale.order.line"].new({"product_id": self.product.id})
+        new_line._compute_name()
+        self.assertTrue(new_line.order_id)
+
+    def test_company_price_tax_included(self):
+        self.env.company.sudo().account_price_include = "tax_included"
+        sale_order = self.env["sale.order"].create({"partner_id": self.partner.id})
+        line = self.env["sale.order.line"].create(
+            {
+                "product_id": self.product.id,
+                "product_uom_qty": 1.0,
+                "price_unit": 50.0,
+                "order_id": sale_order.id,
+            }
+        )
+        self.assertEqual(line.company_price_amount, line.price_total)
+        self.assertEqual(line.company_price_tax_incl_excl, line.price_subtotal)
