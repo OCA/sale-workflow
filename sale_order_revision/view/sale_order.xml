@@ -29,7 +29,7 @@
                     name="action_view_revisions"
                     type="object"
                     class="oe_stat_button"
-                    icon="fa-file-archive-o"
+                    icon="folder_zip"
                     invisible="not has_old_revisions or revision_count == 0"
                 >
                     <field
@@ -44,7 +44,7 @@
                     name="action_back_to_current"
                     type="object"
                     class="oe_stat_button"
-                    icon="fa-reply"
+                    icon="reply"
                     string="Current Revision"
                     invisible="not current_revision_id"
                 />
