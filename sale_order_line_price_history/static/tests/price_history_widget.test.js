@@ -4,6 +4,7 @@ import {PriceHistoryWidget} from "@sale_order_line_price_history/js/sale_line_pr
 function openPriceHistory({qtyInvoiced}) {
     const lineUpdates = [];
     const record = {
+        resId: 1,
         data: {
             product_id: [1, "Product"],
             order_partner_id: [1, "Customer"],
@@ -21,6 +22,7 @@ function openPriceHistory({qtyInvoiced}) {
         },
     });
     return {
+        context: options.additionalContext,
         isViewOnly: options.additionalContext.price_history_readonly,
         lineUpdates,
         choosePrice: (price) => options.onClose(price),
@@ -32,6 +34,13 @@ function openPriceHistory({qtyInvoiced}) {
 }
 
 describe("Viewing a customer's price history", () => {
+    test("The current line is not excluded from its own history", () => {
+        // Given a saved sales order line
+        const history = openPriceHistory({qtyInvoiced: 0});
+        // Then the wizard doesn't receive the line, as it would filter it out
+        expect(history.context).not.toInclude("active_id");
+        expect(history.context).not.toInclude("default_sale_order_line_id");
+    });
     test("An uninvoiced line can use a historical price and discount", () => {
         // Given an uninvoiced sales order line
         const history = openPriceHistory({qtyInvoiced: 0});
