@@ -30,5 +30,5 @@
     ],
     "demo": ["demo/sale_elaboration_demo.xml"],
     "pre_init_hook": "pre_init_hook",
-    "maintainers": ["CarlosRoca13", "rafaelbn", "sergio-teruel", "yajo"],
+    "maintainers": ["carlosdauden", "rafaelbn", "sergio-teruel", "yajo"],
 }
