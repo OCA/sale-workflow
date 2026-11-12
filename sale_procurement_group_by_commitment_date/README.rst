@@ -1,3 +1,7 @@
+.. image:: https://odoo-community.org/readme-banner-image
+   :target: https://odoo-community.org/get-involved?utm_source=readme
+   :alt: Odoo Community Association
+
 =========================================
 Sale Procurement Group by Commitment Date
 =========================================
@@ -13,7 +17,7 @@ Sale Procurement Group by Commitment Date
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fsale--workflow-lightgray.png?logo=github
@@ -42,6 +46,13 @@ Installation
 This module depends on the modules sale_procurement_group_by_line and
 sale_order_line_date.
 
+Configuration
+=============
+
+Go to *Sales > Configuration > Settings* and, in the *Quotations &
+Orders* section, enable *Group Deliveries by Commitment Date*. The
+option is set per company.
+
 Usage
 =====
 
@@ -51,11 +62,9 @@ Usage
 Known issues / Roadmap
 ======================
 
-This module is not compatible with sale_delivery_split_date. A glue
-module will be needed to install sale_delivery_split_date and
-sale_procurement_group_by_commitment_date. This is an already known
-issue:
-https://github.com/OCA/sale-workflow/issues/717#issuecomment-430231334
+- When the option of ``sale_delivery_split_date`` is also enabled on the
+  company, that module takes precedence: deliveries are split by
+  commitment date minus the security lead time.
 
 Bug Tracker
 ===========
@@ -84,6 +93,9 @@ Contributors
 - Darshan Patel <darshan.patel.serpentcs@gmail.com>
 - Pimolnat Suntian <pimolnats@ecosoft.co.th>
 - Juany Davila <juany.davila@forgeflow.com>
+- `Binhex <https://www.binhex.cloud/>`__:
+
+  - Edilio Escalona Almira e.escalona@binhex.cloud
 
 Maintainers
 -----------
