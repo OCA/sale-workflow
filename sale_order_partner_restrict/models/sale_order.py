@@ -10,6 +10,7 @@ class SaleOrder(models.Model):
         related="company_id.sale_order_partner_restrict",
         string="Partner Restriction on Sale Orders",
     )
+    partner_restrict_domain = fields.Binary(compute="_compute_partner_restrict_domain")
 
     def _get_partner_restrict_domain(self):
         partner_restrict_domain = []
@@ -42,18 +43,28 @@ class SaleOrder(models.Model):
             ]
         elif self.sale_order_partner_restrict == "only_contacts":
             partner_restrict_domain = [
+                "&",
+                "|",
                 ("company_id", "=", False),
+                ("company_id", "=", self.company_id.id),
+                "&",
                 ("parent_id", "!=", False),
                 ("type", "=", "contact"),
             ]
         elif self.sale_order_partner_restrict == "only_delivery_addresses":
-            partner_restrict_domain = [("type", "=", "delivery")]
+            partner_restrict_domain = [
+                "&",
+                "|",
+                ("company_id", "=", False),
+                ("company_id", "=", self.company_id.id),
+                ("type", "=", "delivery"),
+            ]
         return partner_restrict_domain
 
-    @api.onchange("sale_order_partner_restrict")
-    def _onchange_sale_order_partner_restrict(self):
-        self.ensure_one()
-        return {"domain": {"partner_id": self._get_partner_restrict_domain()}}
+    @api.depends("sale_order_partner_restrict", "company_id")
+    def _compute_partner_restrict_domain(self):
+        for order in self:
+            order.partner_restrict_domain = order._get_partner_restrict_domain()
 
     @api.constrains("partner_id")
     def _check_order_partner_restrict(self):
@@ -63,6 +74,12 @@ class SaleOrder(models.Model):
                 expression.AND([[("id", "=", order.partner_id.id)], domain])
             ):
                 raise ValidationError(
-                    _("The Customer %s is not available for this company (%s).")
-                    % (order.partner_id.name, order.company_id.name)
+                    _(
+                        "The Customer %(partner)s is not available for this "
+                        "company (%(company)s)."
+                    )
+                    % {
+                        "partner": order.partner_id.name,
+                        "company": order.company_id.name,
+                    }
                 )

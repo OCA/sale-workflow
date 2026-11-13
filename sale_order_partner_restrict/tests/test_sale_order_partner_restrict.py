@@ -1,10 +1,10 @@
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
-from odoo.tests.common import SavepointCase
+from odoo.tests.common import TransactionCase
 
 
 @tagged("post_install", "-at_install")
-class TestSaleOrderPartnerRestrict(SavepointCase):
+class TestSaleOrderPartnerRestrict(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -45,10 +45,44 @@ class TestSaleOrderPartnerRestrict(SavepointCase):
                 "parent_id": cls.partner_parent.id,
             }
         )
+        # Dedicated parent for the company-scoping checks below, kept apart
+        # from partner_parent so Odoo's default shipping address resolution
+        # (which looks up every "delivery" child of the commercial partner)
+        # doesn't pick one of these up for the other tests above.
+        cls.partner_parent_company_scoping = cls.partner_model.create(
+            {"name": "Partner Parent Company Scoping", "type": "contact"}
+        )
+        cls.partner_child_main_company = cls.partner_model.create(
+            {
+                "name": "Partner Child Main Company",
+                "type": "contact",
+                "parent_id": cls.partner_parent_company_scoping.id,
+                "company_id": cls.main_company.id,
+            }
+        )
+        cls.partner_delivery_address_main_company = cls.partner_model.create(
+            {
+                "name": "Partner Delivery Address Main Company",
+                "type": "delivery",
+                "parent_id": cls.partner_parent_company_scoping.id,
+                "company_id": cls.main_company.id,
+            }
+        )
+        # Kept as its own standalone commercial partner (no parent_id): if it
+        # shared a parent with the partners above, Odoo's shipping address
+        # auto-resolution could pick this (wrong-company) delivery address
+        # for orders created with those other partners too.
+        cls.partner_delivery_address_diff_company = cls.partner_model.create(
+            {
+                "name": "Partner Delivery Address Different Company",
+                "type": "delivery",
+                "company_id": cls.second_company.id,
+            }
+        )
 
     def _create_sale_order(self, partner):
         so = self.env["sale.order"].create(
-            {"partner_id": partner.id, "name": "/", "company_id": self.main_company.id}
+            {"partner_id": partner.id, "company_id": self.main_company.id}
         )
         return so
 
@@ -145,6 +179,12 @@ class TestSaleOrderPartnerRestrict(SavepointCase):
             "Contact type partner" "should be available in 'only_contacts' option",
         )
 
+        self.assertTrue(
+            self._create_sale_order(self.partner_child_main_company),
+            "Contact type partner explicitly assigned to the current company "
+            "should be available in 'only_contacts' option",
+        )
+
         # Parent type partner shouldn't be available in 'only_contacts' option
         with self.assertRaises(ValidationError):
             self._create_sale_order(self.partner_parent)
@@ -177,6 +217,17 @@ class TestSaleOrderPartnerRestrict(SavepointCase):
             "should be available in 'only_delivery_addresses' option",
         )
 
+        self.assertTrue(
+            self._create_sale_order(self.partner_delivery_address_main_company),
+            "Delivery address explicitly assigned to the current company "
+            "should be available in 'only_delivery_addresses' option",
+        )
+
+        # A delivery address from another company is already rejected by
+        # Odoo's core multi-company check (_check_company) when creating the
+        # order; the domain-restriction itself is covered in
+        # test_sale_order_partner_restrict_domain_field.
+
         # Contact type partner shouldn't be available in
         # 'only_delivery_addresses' option
         with self.assertRaises(ValidationError):
@@ -195,3 +246,15 @@ class TestSaleOrderPartnerRestrict(SavepointCase):
         # shouldn't be available in 'only_delivery_addresses' option
         with self.assertRaises(ValidationError):
             self._create_sale_order(self.partner_delivery)
+
+    def test_sale_order_partner_restrict_domain_field(self):
+        """The computed domain field used by the view should match the
+        same restriction applied by the server-side constraint."""
+
+        self.main_company.sale_order_partner_restrict = "only_delivery_addresses"
+        order = self._create_sale_order(self.partner_delivery_address_main_company)
+
+        allowed_partners = self.partner_model.search(order.partner_restrict_domain)
+        self.assertIn(self.partner_delivery_address_main_company, allowed_partners)
+        self.assertNotIn(self.partner_delivery_address_diff_company, allowed_partners)
+        self.assertNotIn(self.partner_child, allowed_partners)
