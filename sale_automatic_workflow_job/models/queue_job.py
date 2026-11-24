@@ -9,6 +9,10 @@ class QueueJob(models.Model):
 
     _inherit = "queue.job"
 
+    _identity_key_failed_idx = models.Index(
+        "(identity_key) WHERE state = 'failed' AND identity_key IS NOT NULL"
+    )
+
     def _related_action_sale_automatic_workflow(self):
         obj = self.args[0]
         action = {
