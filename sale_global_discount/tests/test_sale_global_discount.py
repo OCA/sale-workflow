@@ -129,8 +129,6 @@ class TestSaleGlobalDiscount(AccountTestInvoicingCommon):
         # Apply a single 20% global discount
         self.sale.global_discount_ids = self.global_discount_1
         self.sale._compute_tax_totals()
-        # Discount is computed over the base and global taxes are computed
-        # according to it line by line with the core method
         self.assertAlmostEqual(self.sale.amount_global_discount, 50)
         self.assertAlmostEqual(self.sale.amount_untaxed, 199.99)
         self.assertAlmostEqual(self.sale.amount_untaxed_before_global_discounts, 249.99)
@@ -195,6 +193,15 @@ class TestSaleGlobalDiscount(AccountTestInvoicingCommon):
         self.assertAlmostEqual(move.amount_untaxed_before_global_discounts, 249.99)
         self.assertAlmostEqual(move.amount_untaxed, 87.5)
         self.assertAlmostEqual(move.amount_total, 105.01)
+        self.assertEqual(move.state, "draft")
+        self.assertAlmostEqual(self.sale.amount_total, move.amount_total)
+        self.assertAlmostEqual(self.sale.amount_tax, move.amount_tax)
+        self.assertAlmostEqual(
+            self.sale.tax_totals["total_amount_currency"], move.amount_total
+        )
+        self.assertAlmostEqual(
+            self.sale.tax_totals["tax_amount_currency"], move.amount_tax
+        )
         # Expected Journal Entry
         # credit    debit    account
         # ========  =======  =========
@@ -274,3 +281,31 @@ class TestSaleGlobalDiscount(AccountTestInvoicingCommon):
         self.assertAlmostEqual(
             self.get_taxes_widget_total_tax(self.sale), self.sale.amount_tax
         )
+
+    def test_tax_totals_respect_global_rounding(self):
+        self.env.company.tax_calculation_rounding_method = "round_globally"
+        self.global_discount_1.discount = 2
+        tax = self.tax_1.copy({"name": "VAT 21%", "amount": 21})
+        for prices, discount, expected_tax, expected_total in (
+            ((0.03, 0.03), self.global_discount_obj, 0.01, 0.07),
+            ((59.96, 51.67, 246.76), self.global_discount_1, 73.76, 424.98),
+        ):
+            with self.subTest(discount=bool(discount)):
+                sale_form = Form(self.env["sale.order"])
+                sale_form.partner_id = self.partner_1
+                for price in prices:
+                    with sale_form.order_line.new() as line:
+                        line.product_id = self.product_1
+                        line.tax_ids.clear()
+                        line.tax_ids.add(tax)
+                        line.price_unit = price
+                sale = sale_form.save()
+                sale.global_discount_ids = discount
+                self.assertAlmostEqual(sale.amount_tax, expected_tax)
+                self.assertAlmostEqual(sale.amount_total, expected_total)
+                self.assertAlmostEqual(
+                    self.get_taxes_widget_total_tax(sale), expected_tax
+                )
+                self.assertAlmostEqual(
+                    sale.tax_totals["total_amount_currency"], expected_total
+                )
