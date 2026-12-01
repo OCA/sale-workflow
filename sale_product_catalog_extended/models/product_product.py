@@ -169,6 +169,12 @@ class ProductProduct(models.Model):
         return super().search_count(domain, limit=limit)
 
     @api.model
+    def _get_catalog_origin_fields(self):
+        """Display-only fields whose leaves ``_get_catalog_origin_product_ids``
+        resolves into the products of the catalog origin."""
+        return ["catalog_origin_data", "catalog_last_sales", "catalog_history_partner"]
+
+    @api.model
     def _catalog_origin_search_panel_kwargs(self, kwargs):
         """Restrict the search panel computation (categories, filters and their
         counters) to the products of the selected catalog origin.
@@ -178,7 +184,17 @@ class ProductProduct(models.Model):
         ``filter_domain`` for the other sections). Since its search method is a
         no-op, without this the panel would be computed over the whole catalog
         instead of over the products actually shown for the chosen origin.
+
+        The origin products can be costly to get (e.g. the forecasted quantity
+        of every sellable good for the available ones), and the search panel
+        asks for each section on its own. So they are only resolved for the
+        sections whose values depend on the records (with counters, or not
+        expanded, which only show the values found in them). Once resolved, the
+        origin leaves are neutralized, so that the counter of each value does
+        not resolve them again in its own ``search_count``.
         """
+        if kwargs.get("expand") and not kwargs.get("enable_counters"):
+            return kwargs
         domain = (
             kwargs.get("search_domain", [])
             + kwargs.get("category_domain", [])
@@ -187,7 +203,18 @@ class ProductProduct(models.Model):
         product_ids = self._get_catalog_origin_product_ids(domain)
         if product_ids is None:
             return kwargs
+        origin_fields = self._get_catalog_origin_fields()
         kwargs = dict(kwargs)
+        for key in ("search_domain", "category_domain", "filter_domain"):
+            if key in kwargs:
+                kwargs[key] = [
+                    expression.TRUE_LEAF
+                    if isinstance(leaf, list | tuple)
+                    and len(leaf) == 3
+                    and leaf[0] in origin_fields
+                    else leaf
+                    for leaf in kwargs[key]
+                ]
         kwargs["search_domain"] = expression.AND(
             [kwargs.get("search_domain", []), [("id", "in", product_ids)]]
         )
