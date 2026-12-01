@@ -149,10 +149,24 @@ class TestSaleElaboration(AccountTestInvoicingCommon):
     def test_sale_elaboration(self):
         self.order.action_confirm()
         self.order.picking_ids.move_ids.quantity = 10.0
+        self.order.picking_ids.move_ids.picked = True
         self.order.picking_ids._action_done()
         elaboration_lines = self.order.order_line.filtered("is_elaboration")
         self.assertEqual(len(elaboration_lines), 1)
         self.assertEqual(elaboration_lines.price_unit, 50.0)
+
+    def test_sale_elaboration_on_move_done(self):
+        """The elaboration line already exists when the moves are done, so a
+        picking-level hook running after them (invoicing on validation) sees it.
+        """
+        self.order.action_confirm()
+        moves = self.order.picking_ids.move_ids
+        moves.quantity = 10.0
+        moves.picked = True
+        moves._action_done()
+        elaboration_lines = self.order.order_line.filtered("is_elaboration")
+        self.assertEqual(len(elaboration_lines), 1)
+        self.assertEqual(elaboration_lines.product_uom_qty, 10.0)
 
     def test_sale_elaboration_multi(self):
         self.order.order_line.create(
@@ -166,6 +180,7 @@ class TestSaleElaboration(AccountTestInvoicingCommon):
         )
         self.order.action_confirm()
         self.order.picking_ids.move_ids.quantity = 10.0
+        self.order.picking_ids.move_ids.picked = True
         self.order.picking_ids._action_done()
         elaboration_lines = self.order.order_line.filtered("is_elaboration")
         self.assertEqual(len(elaboration_lines), 1)
@@ -220,6 +235,7 @@ class TestSaleElaboration(AccountTestInvoicingCommon):
         move_line_a.quantity = 10.0
         move_line_b = move_ids.filtered(lambda r: r.product_id == product2)
         move_line_b.quantity = 1.0
+        move_ids.picked = True
         self.order.picking_ids._action_done()
         elaboration_lines = self.order.order_line.filtered("is_elaboration")
         self.assertEqual(len(elaboration_lines), 2)
