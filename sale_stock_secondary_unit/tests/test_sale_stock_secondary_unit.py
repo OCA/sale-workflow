@@ -1,7 +1,7 @@
 # Copyright 2019 Tecnativa - Sergio Teruel
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from odoo import Command
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 
 
 @tagged("post_install", "-at_install")
@@ -222,3 +222,65 @@ class TestSaleStockOrderSecondaryUnit(TransactionCase):
 
         self.assertEqual(move_1.secondary_uom_qty, 12.0)
         self.assertEqual(move_2.secondary_uom_qty, 8.0)
+
+    def test_increase_confirmed_line_on_pull_chain(self):
+        """Pieces added to a confirmed line reach every move of a pull chain
+        once: each move procures its own count (the pieces added), not the
+        whole line count again."""
+        self.secondary_unit.dependency_type = "secondary_priority"
+        warehouse = self.warehouse
+        warehouse.delivery_steps = "pick_ship"
+        output = warehouse.wh_output_stock_loc_id
+        route = self.env["stock.route"].create(
+            {
+                "name": "Pick + ship with pull rules",
+                "sale_selectable": True,
+                "rule_ids": [
+                    Command.create(
+                        {
+                            "name": "Stock -> Output",
+                            "action": "pull",
+                            "procure_method": "make_to_stock",
+                            "location_src_id": warehouse.lot_stock_id.id,
+                            "location_dest_id": output.id,
+                            "picking_type_id": warehouse.pick_type_id.id,
+                            "warehouse_id": warehouse.id,
+                        }
+                    ),
+                    Command.create(
+                        {
+                            "name": "Output -> Customers",
+                            "action": "pull",
+                            "procure_method": "make_to_order",
+                            "location_src_id": output.id,
+                            "location_dest_id": self.env.ref(
+                                "stock.stock_location_customers"
+                            ).id,
+                            "picking_type_id": warehouse.out_type_id.id,
+                            "warehouse_id": warehouse.id,
+                        }
+                    ),
+                ],
+            }
+        )
+        line = self.order.order_line
+        line.write(
+            {
+                "secondary_uom_id": self.secondary_unit.id,
+                "secondary_uom_qty": 6,
+                "route_id": route.id,
+            }
+        )
+        line._onchange_helper_product_uom_for_secondary()
+        self.order.action_confirm()
+        self.assertEqual(len(self.order.picking_ids), 2)
+
+        self.env.user.groups_id |= self.env.ref("uom.group_uom")
+        with Form(self.order) as order_form:
+            with order_form.order_line.edit(0) as line_form:
+                line_form.secondary_uom_qty = 10
+
+        moves = self.order.picking_ids.move_ids
+        self.assertEqual(len(moves), 2)
+        self.assertEqual(moves.mapped("secondary_uom_qty"), [10.0, 10.0])
+        self.assertEqual(moves.mapped("product_uom_qty"), [7.0, 7.0])

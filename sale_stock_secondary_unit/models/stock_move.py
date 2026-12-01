@@ -8,6 +8,11 @@ class StockMove(models.Model):
 
     def _prepare_procurement_values(self):
         vals = super()._prepare_procurement_values()
+        if self.secondary_uom_id:
+            # The move procures its own count, already set by
+            # stock_secondary_unit: e.g. only the pieces added to a confirmed
+            # line, never the whole line count again.
+            return vals
         # A multi-step "buy" route procures an intermediate move (e.g. the
         # vendor receipt), which has no sale_line_id of its own - only the
         # eventual delivery move, elsewhere in its chain, is linked to the
@@ -22,7 +27,8 @@ class StockMove(models.Model):
             # it to False/0.0.
             return vals
         vals["secondary_uom_id"] = sale_line.secondary_uom_id.id
+        # Counts procured from a sale line change are keyed by line
         vals["secondary_uom_qty"] = self.env.context.get(
             "procure_secondary_uom_qty", {}
-        ).get(self.id, sale_line.secondary_uom_qty)
+        ).get(sale_line.id, sale_line.secondary_uom_qty)
         return vals
