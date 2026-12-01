@@ -12,7 +12,7 @@ class SaleOrderLine(models.Model):
         compute="_compute_discount3", store=True, readonly=False, precompute=True
     )
 
-    @api.depends("product_id", "product_uom", "product_uom_qty")
+    @api.depends("product_id", "product_uom_id", "product_uom_qty")
     def _compute_discount1(self):
         pricelist_discount = self._get_discount_field_position("pricelist_discount")
         general_discount = self._get_discount_field_position("general_discount")
@@ -25,7 +25,9 @@ class SaleOrderLine(models.Model):
         for line in self:
             if line._check_is_reward_line():
                 continue
-            if pricelist_discount == "discount1":
+            if line.display_type or line.is_downpayment:
+                line.update({"discount1": 0.0})
+            elif pricelist_discount == "discount1":
                 line.update({"discount1": line._get_pricelist_discount()})
             elif (
                 general_discount == "discount1"
@@ -34,7 +36,7 @@ class SaleOrderLine(models.Model):
                 line.update({"discount1": line.order_id.general_discount})
         return
 
-    @api.depends("product_id", "product_uom", "product_uom_qty")
+    @api.depends("product_id", "product_uom_id", "product_uom_qty")
     def _compute_discount2(self):
         pricelist_discount = self._get_discount_field_position("pricelist_discount")
         general_discount = self._get_discount_field_position("general_discount")
@@ -47,7 +49,9 @@ class SaleOrderLine(models.Model):
         for line in self:
             if line._check_is_reward_line():
                 continue
-            if pricelist_discount == "discount2":
+            if line.display_type or line.is_downpayment:
+                line.update({"discount2": 0.0})
+            elif pricelist_discount == "discount2":
                 line.update({"discount2": line._get_pricelist_discount()})
             elif (
                 general_discount == "discount2"
@@ -55,7 +59,7 @@ class SaleOrderLine(models.Model):
             ):
                 line.update({"discount2": line.order_id.general_discount})
 
-    @api.depends("product_id", "product_uom", "product_uom_qty")
+    @api.depends("product_id", "product_uom_id", "product_uom_qty")
     def _compute_discount3(self):
         pricelist_discount = self._get_discount_field_position("pricelist_discount")
         general_discount = self._get_discount_field_position("general_discount")
@@ -68,7 +72,9 @@ class SaleOrderLine(models.Model):
         for line in self:
             if line._check_is_reward_line():
                 continue
-            if pricelist_discount == "discount3":
+            if line.display_type or line.is_downpayment:
+                line.update({"discount3": 0.0})
+            elif pricelist_discount == "discount3":
                 line.update({"discount3": line._get_pricelist_discount()})
             elif (
                 general_discount == "discount3"
