@@ -55,6 +55,22 @@ class StockMove(models.Model):
                         sale_elab.product_uom_qty += qty_difference
         return res or super().write(vals)
 
+    def _action_done(self, cancel_backorder=False):
+        # Add the elaboration lines to the sale order as soon as the moves are
+        # done, before any stock.picking._action_done override that runs after
+        # the core one (e.g. invoicing the order on validation) reads the order.
+        moves = super()._action_done(cancel_backorder=cancel_backorder)
+        for move in moves.filtered(
+            lambda m: m.state == "done"
+            and m.picking_code == "outgoing"
+            and m.sale_line_id.elaboration_ids
+        ):
+            for product in move.sale_line_id.elaboration_ids.product_id:
+                move.sale_line_id.order_id._create_elaboration_line(
+                    product, move.quantity
+                )
+        return moves
+
 
 class StockMoveLine(models.Model):
     _inherit = "stock.move.line"
