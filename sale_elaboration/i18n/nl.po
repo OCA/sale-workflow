@@ -343,7 +343,5 @@ msgstr "Voorraadbeweging"
 msgid "Stock Rule"
 msgstr "Voorraadregel"
 
-#. module: sale_elaboration
-#: model:ir.model,name:sale_elaboration.model_stock_picking
-msgid "Transfer"
-msgstr "Overdracht"
+#~ msgid "Transfer"
+#~ msgstr "Overdracht"

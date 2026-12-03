@@ -343,10 +343,8 @@ msgstr "Movimiento de Stock"
 msgid "Stock Rule"
 msgstr "Regla de Inventario"
 
-#. module: sale_elaboration
-#: model:ir.model,name:sale_elaboration.model_stock_picking
-msgid "Transfer"
-msgstr "Albarán"
+#~ msgid "Transfer"
+#~ msgstr "Albarán"
 
 #~ msgid "Dummy field to be able to find prepared lines"
 #~ msgstr "Campo ficticio para poder encontrar líneas preparadas"

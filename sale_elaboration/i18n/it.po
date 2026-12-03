@@ -345,10 +345,8 @@ msgstr "Movimento di magazzino"
 msgid "Stock Rule"
 msgstr "Regola di giacenza"
 
-#. module: sale_elaboration
-#: model:ir.model,name:sale_elaboration.model_stock_picking
-msgid "Transfer"
-msgstr "Trasferimento"
+#~ msgid "Transfer"
+#~ msgstr "Trasferimento"
 
 #~ msgid "Dummy field to be able to find prepared lines"
 #~ msgstr "Campo di appoggio per poter trovare le righe preparate"

@@ -339,11 +339,6 @@ msgstr ""
 msgid "Stock Rule"
 msgstr ""
 
-#. module: sale_elaboration
-#: model:ir.model,name:sale_elaboration.model_stock_picking
-msgid "Transfer"
-msgstr ""
-
 #~ msgid "Last Modified on"
 #~ msgstr "Zuletzt geändert am"
 
