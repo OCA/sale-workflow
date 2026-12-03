@@ -28,6 +28,32 @@ class SaleOrderLine(models.Model):
         precompute=True,
     )
 
+    @api.constrains("product_id", "lot_id", "product_uom_qty")
+    def _check_product_tracking_serial_qty(self):
+        for line in self.filtered(
+            lambda x: x.lot_id and x.product_tracking == "serial"
+        ):
+            quantity = line.product_uom._compute_quantity(
+                line.product_uom_qty,
+                line.product_id.uom_id,
+            )
+            if (
+                float_compare(
+                    quantity,
+                    1,
+                    precision_rounding=line.product_uom.rounding,
+                )
+                > 0
+            ):
+                raise ValidationError(
+                    self.env._(
+                        "The quantity for product %(product)s "
+                        "with serial/lot %(lot)s must be 1.",
+                        product=line.product_id.display_name,
+                        lot=line.lot_id.display_name,
+                    )
+                )
+
     def _prepare_procurement_values(self, group_id=False):
         vals = super()._prepare_procurement_values(group_id=group_id)
         if self.lot_id:
