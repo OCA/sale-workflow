@@ -187,6 +187,35 @@ class TestInvoicefinishedTask(BaseCommon):
             self.sale_order_policy_delivery.order_line.qty_to_invoice, 10.0
         )
 
+    def test_write_stage_invoiceable(self):
+        # Kanban drag and drop saves the new stage without running the onchange
+        self.sale_order.action_confirm()
+        project_user = new_test_user(
+            self.env, login="test-project-user", groups="project.group_project_user"
+        )
+        task = self.sale_order.order_line.task_ids
+        self.env["account.analytic.line"].create(
+            self._prepare_timesheet_vals(task, 10.5)
+        )
+        task.with_user(project_user).stage_id = self.stage_invoiceable
+        self.assertTrue(task.invoiceable)
+        self.assertEqual(self.sale_order.order_line.qty_to_invoice, 10.5)
+
+    def test_write_same_stage_keeps_invoiceable(self):
+        self.sale_order.action_confirm()
+        task = self.sale_order.order_line.task_ids
+        task.stage_id = self.stage_invoiceable
+        task.toggle_invoiceable()
+        task.write({"stage_id": self.stage_invoiceable.id})
+        self.assertFalse(task.invoiceable)
+
+    def test_write_stage_locked_order_not_invoiceable(self):
+        self.sale_order.action_confirm()
+        self.sale_order.action_lock()
+        task = self.sale_order.order_line.task_ids
+        task.stage_id = self.stage_invoiceable
+        self.assertFalse(task.invoiceable)
+
     def test_create_task_stage_invoiceable(self):
         self.sale_order.action_confirm()
         task = self.env["project.task"].create(
