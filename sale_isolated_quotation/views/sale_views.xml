@@ -22,12 +22,18 @@
                         class="oe_highlight"
                         type="object"
                         string="Convert to Order"
+                        invisible="order_id or state not in ('draft', 'sent')"
                     />
-                    <button name="action_cancel" type="object" string="Cancel" />
+                    <button
+                        name="action_cancel"
+                        type="object"
+                        string="Cancel"
+                        invisible="locked or state not in ('draft', 'sent')"
+                    />
                     <field
                         name="quotation_state"
                         widget="statusbar"
-                        statusbar_visible="draft,done"
+                        statusbar_visible="draft,sent,done"
                         invisible="context.get('order_sequence', False)"
                     />
                 </header>

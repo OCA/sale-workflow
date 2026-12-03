@@ -26,10 +26,26 @@ class SaleOrder(models.Model):
         help="For Quotation, this field references to its Sales Order",
     )
     quotation_state = fields.Selection(
+        selection=[
+            ("draft", "Quotation"),
+            ("sent", "Quotation Sent"),
+            ("done", "Converted to Order"),
+            ("sale", "Sales Order"),
+            ("cancel", "Cancelled"),
+        ],
         string="Quotation Status",
-        related="state",
-        help="Only relative quotation states",
+        compute="_compute_quotation_state",
+        help="Only relative quotation states. A quotation converted to an "
+        "order is shown as 'done' (Odoo 18 has no 'done' state anymore).",
     )
+
+    @api.depends("state", "order_id")
+    def _compute_quotation_state(self):
+        for order in self:
+            if order.order_id and order.state in ("draft", "sent"):
+                order.quotation_state = "done"
+            else:
+                order.quotation_state = order.state
 
     @api.model
     def is_using_quotation_number(self, vals):
@@ -53,8 +69,9 @@ class SaleOrder(models.Model):
             raise UserError(_("Only quotation can convert to order"))
         order = self.copy(self._prepare_order_from_quotation())
         self.order_id = order.id  # Reference from this quotation to order
-        if self.state == "draft":
-            self.action_done()
+        if self.state in ("draft", "sent"):
+            # Odoo 18 has no 'done' state: lock the converted quotation
+            self.action_lock()
         return self.open_duplicated_sale_order()
 
     def open_duplicated_sale_order(self):
