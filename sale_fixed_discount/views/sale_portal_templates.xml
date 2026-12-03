@@ -33,7 +33,7 @@
                 t-if="line.discount &gt;= 0 or line.fixed_discount &gt;= 0"
                 t-field="line.price_unit"
                 t-att-style="(line.discount or line.discount_fixed) and 'text-decoration: line-through' or None"
-                t-att-class="((line.discount or line.discount_fixed) and 'text-danger' or '') + ' text-right'"
+                t-att-class="((line.discount or line.discount_fixed) and 'text-danger' or '') + ' text-end'"
             />
             <div t-if="line.discount_fixed">
                 <t

@@ -15,7 +15,7 @@
                             <field name="event_type_id" widget="selection" />
                             <field name="week_list" />
                             <div />
-                            <div class="ml-auto mt16">
+                            <div class="ms-auto mt16">
                                 <button
                                     name="action_get_lines"
                                     type="object"

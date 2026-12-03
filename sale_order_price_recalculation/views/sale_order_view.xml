@@ -8,7 +8,7 @@
             <field name="state" position="before">
                 <button
                     name="action_update_prices"
-                    class="ml-2 btn btn-default"
+                    class="ms-2 btn btn-default"
                     string="Recalculate prices"
                     Help="Apply the current pricelist"
                     type="object"
@@ -16,7 +16,7 @@
                 />
                 <button
                     name="action_update_names"
-                    class="ml-2 btn btn-default"
+                    class="ms-2 btn btn-default"
                     string="Reset descriptions"
                     Help="Erase custom descriptions of all lines"
                     type="object"
