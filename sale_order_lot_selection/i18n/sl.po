@@ -92,6 +92,12 @@ msgstr "Premik zaloge"
 
 #. module: sale_order_lot_selection
 #. odoo-python
+#: code:addons/sale_order_lot_selection/models/sale_order_line.py:0
+msgid "The quantity for product %(product)s with serial/lot %(lot)s must be 1."
+msgstr ""
+
+#. module: sale_order_lot_selection
+#. odoo-python
 #: code:addons/sale_order_lot_selection/models/sale_order.py:0
 msgid "The serial number %(serial)s is not available"
 msgstr "Serijska številka %(serial)s ni na voljo"
