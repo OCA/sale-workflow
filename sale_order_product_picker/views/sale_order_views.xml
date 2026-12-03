@@ -275,7 +275,7 @@
                                 <t t-name="kanban-box">
                                     <div class="oe_kanban_card oe_kanban_global_click">
                                         <t>
-                                            <div class="row no-gutters">
+                                            <div class="row g-0">
                                                 <div
                                                     class="col-2"
                                                     style="padding-right: 0;"
@@ -314,7 +314,7 @@
                                                                 Quantity:
                                                             </span>
                                                             <span
-                                                                t-attf-class="#{record.product_uom_qty.raw_value ? 'font-weight-bold' : 'text-muted'}"
+                                                                t-attf-class="#{record.product_uom_qty.raw_value ? 'fw-bold' : 'text-muted'}"
                                                             >
                                                                 <field
                                                                     name="product_uom_qty"
@@ -334,7 +334,7 @@
                                                     </div>
                                                     <div class="row">
                                                         <div
-                                                            class="col-12 font-weight-bold price_picker"
+                                                            class="col-12 fw-bold price_picker"
                                                         >
                                                             <div>
                                                                 <field

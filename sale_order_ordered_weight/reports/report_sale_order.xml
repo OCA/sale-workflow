@@ -35,7 +35,7 @@
             position="after"
         >
             <t t-if="display_line_weight_on_sale_report">
-                <th class="text-right">Weight</th>
+                <th class="text-end">Weight</th>
             </t>
         </xpath>
 
@@ -44,7 +44,7 @@
             position="after"
         >
             <t t-if="display_line_weight_on_sale_report">
-                <td class="text-right">
+                <td class="text-end">
                     <t t-set="line_weight" t-value="line.total_ordered_weight" />
                     <t t-if="line_weight">
                         <span
