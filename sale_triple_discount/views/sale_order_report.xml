@@ -25,6 +25,7 @@
                 class="text-end"
                 groups="sale.group_discount_per_so_line"
             >
+                <t t-set="colspan_count" t-value="(colspan_count or 0) + 1" />
                 <span>Disc. 1 (%)</span>
             </th>
             <th
@@ -32,6 +33,7 @@
                 class="text-end"
                 groups="sale.group_discount_per_so_line"
             >
+                <t t-set="colspan_count" t-value="(colspan_count or 0) + 1" />
                 <span>Disc. 2 (%)</span>
             </th>
             <th
@@ -39,6 +41,7 @@
                 class="text-end"
                 groups="sale.group_discount_per_so_line"
             >
+                <t t-set="colspan_count" t-value="(colspan_count or 0) + 1" />
                 <span>Disc. 3 (%)</span>
             </th>
         </xpath>
