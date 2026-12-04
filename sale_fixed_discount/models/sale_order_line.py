@@ -97,4 +97,9 @@ class SaleOrderLine(models.Model):
     def _prepare_invoice_line(self, **optional_values):
         res = super()._prepare_invoice_line(**optional_values)
         res.update({"discount_fixed": self.discount_fixed})
+        if self.discount_fixed:
+            # The fixed discount onchange is not called when invoice lines are
+            # created from a sale order. Ensure the invoice tax computation gets
+            # the equivalent percentage discount as well.
+            res["discount"] = self._get_discount_from_fixed_discount()
         return res
