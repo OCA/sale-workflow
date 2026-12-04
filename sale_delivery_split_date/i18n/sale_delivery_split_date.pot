@@ -14,6 +14,27 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: sale_delivery_split_date
+#: model:ir.model,name:sale_delivery_split_date.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: sale_delivery_split_date
+#: model:ir.model,name:sale_delivery_split_date.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: sale_delivery_split_date
+#: model_terms:ir.ui.view,arch_db:sale_delivery_split_date.res_config_settings_view_form
+msgid "Create one delivery per commitment date of the order lines"
+msgstr ""
+
+#. module: sale_delivery_split_date
+#: model:ir.model.fields,help:sale_delivery_split_date.field_res_company__sale_delivery_split_date
+#: model:ir.model.fields,help:sale_delivery_split_date.field_res_config_settings__sale_delivery_split_date
+msgid "Create one delivery per commitment date of the sale order lines."
+msgstr ""
+
+#. module: sale_delivery_split_date
 #: model:ir.model,name:sale_delivery_split_date.model_sale_order_line
 msgid "Sales Order Line"
 msgstr ""
@@ -21,4 +42,10 @@ msgstr ""
 #. module: sale_delivery_split_date
 #: model_terms:ir.ui.view,arch_db:sale_delivery_split_date.view_picking_internal_search
 msgid "Scheduled Date"
+msgstr ""
+
+#. module: sale_delivery_split_date
+#: model:ir.model.fields,field_description:sale_delivery_split_date.field_res_company__sale_delivery_split_date
+#: model:ir.model.fields,field_description:sale_delivery_split_date.field_res_config_settings__sale_delivery_split_date
+msgid "Split Deliveries by Date"
 msgstr ""
