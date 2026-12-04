@@ -21,11 +21,6 @@ msgstr ""
 
 #. module: sale_triple_discount
 #: model_terms:ir.ui.view,arch_db:sale_triple_discount.report_saleorder_document_triple_discount
-msgid "<span>Disc. 1 (%)</span>"
-msgstr ""
-
-#. module: sale_triple_discount
-#: model_terms:ir.ui.view,arch_db:sale_triple_discount.report_saleorder_document_triple_discount
 msgid "<span>Disc. 2 (%)</span>"
 msgstr ""
 
@@ -37,6 +32,16 @@ msgstr ""
 #. module: sale_triple_discount
 #: model:ir.model.fields.selection,name:sale_triple_discount.selection__sale_order_line__discounting_type__additive
 msgid "Additive"
+msgstr ""
+
+#. module: sale_triple_discount
+#: model_terms:ir.ui.view,arch_db:sale_triple_discount.report_saleorder_document_triple_discount
+msgid "Disc. (%)"
+msgstr ""
+
+#. module: sale_triple_discount
+#: model_terms:ir.ui.view,arch_db:sale_triple_discount.report_saleorder_document_triple_discount
+msgid "Disc. 1 (%)"
 msgstr ""
 
 #. module: sale_triple_discount

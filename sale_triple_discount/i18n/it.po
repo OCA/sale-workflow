@@ -21,11 +21,6 @@ msgstr ""
 
 #. module: sale_triple_discount
 #: model_terms:ir.ui.view,arch_db:sale_triple_discount.report_saleorder_document_triple_discount
-msgid "<span>Disc. 1 (%)</span>"
-msgstr "<span>Sconto 1 (%)</span>"
-
-#. module: sale_triple_discount
-#: model_terms:ir.ui.view,arch_db:sale_triple_discount.report_saleorder_document_triple_discount
 msgid "<span>Disc. 2 (%)</span>"
 msgstr "<span>Sconto 2 (%)</span>"
 
@@ -38,6 +33,16 @@ msgstr "<span>Sconto 3 (%)</span>"
 #: model:ir.model.fields.selection,name:sale_triple_discount.selection__sale_order_line__discounting_type__additive
 msgid "Additive"
 msgstr "Additivo"
+
+#. module: sale_triple_discount
+#: model_terms:ir.ui.view,arch_db:sale_triple_discount.report_saleorder_document_triple_discount
+msgid "Disc. (%)"
+msgstr ""
+
+#. module: sale_triple_discount
+#: model_terms:ir.ui.view,arch_db:sale_triple_discount.report_saleorder_document_triple_discount
+msgid "Disc. 1 (%)"
+msgstr ""
 
 #. module: sale_triple_discount
 #: model:ir.model.fields,field_description:sale_triple_discount.field_sale_order_line__discount1
@@ -96,6 +101,9 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale_triple_discount.sale_order_triple_discount_form_view
 msgid "Total discount"
 msgstr "Sconto totale"
+
+#~ msgid "<span>Disc. 1 (%)</span>"
+#~ msgstr "<span>Sconto 1 (%)</span>"
 
 #~ msgid "Discount 1 (%)"
 #~ msgstr "Sconto 1 (%)"
