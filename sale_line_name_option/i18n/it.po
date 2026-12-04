@@ -30,6 +30,7 @@ msgstr "Impostazioni configurazione"
 #: model:ir.model.fields,field_description:sale_line_name_option.field_product_product__display_name
 #: model:ir.model.fields,field_description:sale_line_name_option.field_res_company__display_name
 #: model:ir.model.fields,field_description:sale_line_name_option.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sale_line_name_option.field_sale_order_line__display_name
 msgid "Display Name"
 msgstr "Nome visualizzato"
 
@@ -37,6 +38,7 @@ msgstr "Nome visualizzato"
 #: model:ir.model.fields,field_description:sale_line_name_option.field_product_product__id
 #: model:ir.model.fields,field_description:sale_line_name_option.field_res_company__id
 #: model:ir.model.fields,field_description:sale_line_name_option.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sale_line_name_option.field_sale_order_line__id
 msgid "ID"
 msgstr "ID"
 
@@ -62,3 +64,8 @@ msgstr "Escludi il codice prodotto dal nome nella riga vendita"
 #: model:ir.model,name:sale_line_name_option.model_product_product
 msgid "Product Variant"
 msgstr "Variante prodotto"
+
+#. module: sale_line_name_option
+#: model:ir.model,name:sale_line_name_option.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
