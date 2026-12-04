@@ -6,17 +6,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 16:57+0000\n"
+"PO-Revision-Date: 2026-12-04 16:57+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
-
-#. module: sale_triple_discount
-#: model_terms:ir.ui.view,arch_db:sale_triple_discount.report_saleorder_document_triple_discount
-msgid "<span>Disc. 1 (%)</span>"
-msgstr ""
 
 #. module: sale_triple_discount
 #: model_terms:ir.ui.view,arch_db:sale_triple_discount.report_saleorder_document_triple_discount
@@ -31,6 +28,16 @@ msgstr ""
 #. module: sale_triple_discount
 #: model:ir.model.fields.selection,name:sale_triple_discount.selection__sale_order_line__discounting_type__additive
 msgid "Additive"
+msgstr ""
+
+#. module: sale_triple_discount
+#: model_terms:ir.ui.view,arch_db:sale_triple_discount.report_saleorder_document_triple_discount
+msgid "Disc. (%)"
+msgstr ""
+
+#. module: sale_triple_discount
+#: model_terms:ir.ui.view,arch_db:sale_triple_discount.report_saleorder_document_triple_discount
+msgid "Disc. 1 (%)"
 msgstr ""
 
 #. module: sale_triple_discount

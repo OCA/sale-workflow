@@ -28,7 +28,8 @@
                 class="text-end"
                 groups="product.group_discount_per_so_line"
             >
-                <span>Disc. 1 (%)</span>
+                <span t-if="display_discount2 or display_discount3">Disc. 1 (%)</span>
+                <span t-else="">Disc. (%)</span>
             </th>
             <th
                 t-if="display_discount2"
