@@ -25,6 +25,20 @@
                         invisible="order_id or state not in ('draft', 'sent')"
                     />
                     <button
+                        name="action_quotation_send"
+                        type="object"
+                        string="Send by Email"
+                        data-hotkey="g"
+                        context="{'validate_analytic': True, 'check_document_layout': True}"
+                        invisible="not id or order_id or locked or state not in ('draft', 'sent')"
+                    />
+                    <button
+                        name="action_preview_sale_order"
+                        type="object"
+                        string="Preview"
+                        invisible="not id or order_id or locked or state not in ('draft', 'sent')"
+                    />
+                    <button
                         name="action_cancel"
                         type="object"
                         string="Cancel"

@@ -39,6 +39,42 @@ class TestSaleIsolatedQuotation(TransactionCase):
         self.assertTrue(self.quotation.order_id.order_sequence)
         self.assertEqual(self.quotation.order_id.quote_id, self.quotation)
 
+    def test_send_quotation_by_email(self):
+        """The quotation is sent with the sale template, with the PDF named after
+        the quotation, and is marked as sent."""
+        self.quotation.write(
+            {
+                "order_line": [
+                    (0, 0, {"product_id": self.product.id, "product_uom_qty": 1})
+                ]
+            }
+        )
+        action = self.quotation.action_quotation_send()
+        self.assertEqual(action["res_model"], "mail.compose.message")
+        ctx = action["context"]
+        self.assertEqual(ctx["default_res_ids"], self.quotation.ids)
+        self.assertTrue(ctx["default_template_id"])
+        composer = (
+            self.env["mail.compose.message"]
+            .with_context(**ctx)
+            .create({"partner_ids": [(6, 0, self.partner.ids)]})
+        )
+        composer._action_send_mail()
+        self.assertEqual(self.quotation.state, "sent")
+        self.assertEqual(self.quotation.quotation_state, "sent")
+        self.assertFalse(self.quotation.order_sequence)
+        message = self.quotation.message_ids[0]
+        self.assertTrue(
+            any(
+                self.quotation.name.replace("/", "_") in name
+                for name in message.attachment_ids.mapped("name")
+            )
+        )
+
+    def test_preview_quotation(self):
+        action = self.quotation.action_preview_sale_order()
+        self.assertEqual(action["type"], "ir.actions.act_url")
+
     def test_uninstall_hook(self):
         """ "Test uninstall_hook"""
         actions = [
@@ -72,6 +108,7 @@ class TestSaleIsolatedQuotation(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.partner = cls.env.ref("base.res_partner_2")
+        cls.product = cls.env["product.product"].create({"name": "Test service"})
         vals = {
             "partner_id": cls.partner.id,
             "order_sequence": False,

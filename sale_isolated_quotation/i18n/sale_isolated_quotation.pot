@@ -4,8 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 16.0\n"
+"Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 09:38+0000\n"
+"PO-Revision-Date: 2026-12-04 09:38+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -19,8 +21,18 @@ msgid "Cancel"
 msgstr ""
 
 #. module: sale_isolated_quotation
+#: model:ir.model.fields.selection,name:sale_isolated_quotation.selection__sale_order__quotation_state__cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: sale_isolated_quotation
 #: model_terms:ir.ui.view,arch_db:sale_isolated_quotation.view_order_form
 msgid "Convert to Order"
+msgstr ""
+
+#. module: sale_isolated_quotation
+#: model:ir.model.fields.selection,name:sale_isolated_quotation.selection__sale_order__quotation_state__done
+msgid "Converted to Order"
 msgstr ""
 
 #. module: sale_isolated_quotation
@@ -36,13 +48,14 @@ msgstr ""
 #. module: sale_isolated_quotation
 #. odoo-python
 #: code:addons/sale_isolated_quotation/models/sale.py:0
-#, python-format
 msgid "Only quotation can convert to order"
 msgstr ""
 
 #. module: sale_isolated_quotation
 #: model:ir.model.fields,help:sale_isolated_quotation.field_sale_order__quotation_state
-msgid "Only relative quotation states"
+msgid ""
+"Only relative quotation states. A quotation converted to an order is shown "
+"as 'done' (Odoo 18 has no 'done' state anymore)."
 msgstr ""
 
 #. module: sale_isolated_quotation
@@ -56,8 +69,19 @@ msgid "Order Sequence"
 msgstr ""
 
 #. module: sale_isolated_quotation
+#: model_terms:ir.ui.view,arch_db:sale_isolated_quotation.view_order_form
+msgid "Preview"
+msgstr ""
+
+#. module: sale_isolated_quotation
 #: model:ir.model.fields,field_description:sale_isolated_quotation.field_sale_order__quote_id
+#: model:ir.model.fields.selection,name:sale_isolated_quotation.selection__sale_order__quotation_state__draft
 msgid "Quotation"
+msgstr ""
+
+#. module: sale_isolated_quotation
+#: model:ir.model.fields.selection,name:sale_isolated_quotation.selection__sale_order__quotation_state__sent
+msgid "Quotation Sent"
 msgstr ""
 
 #. module: sale_isolated_quotation
@@ -69,6 +93,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/sale_isolated_quotation/models/sale.py:0
 #: model:ir.model,name:sale_isolated_quotation.model_sale_order
-#, python-format
+#: model:ir.model.fields.selection,name:sale_isolated_quotation.selection__sale_order__quotation_state__sale
 msgid "Sales Order"
+msgstr ""
+
+#. module: sale_isolated_quotation
+#: model_terms:ir.ui.view,arch_db:sale_isolated_quotation.view_order_form
+msgid "Send by Email"
 msgstr ""

@@ -1,18 +1,15 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# * sale_isolated_quotation
+# 	* sale_isolated_quotation
 #
-# Translators:
-# OCA Transbot <transbot@odoo-community.org>, 2017
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 16.0\n"
+"Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2017-11-23 01:51+0000\n"
-"PO-Revision-Date: 2017-11-23 01:51+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2017\n"
-"Language-Team: Portuguese (Brazil) (https://www.transifex.com/oca/"
-"teams/23907/pt_BR/)\n"
+"POT-Creation-Date: 2026-12-04 09:38+0000\n"
+"PO-Revision-Date: 2026-12-04 09:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,63 +19,86 @@ msgstr ""
 #. module: sale_isolated_quotation
 #: model_terms:ir.ui.view,arch_db:sale_isolated_quotation.view_order_form
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
+
+#. module: sale_isolated_quotation
+#: model:ir.model.fields.selection,name:sale_isolated_quotation.selection__sale_order__quotation_state__cancel
+msgid "Cancelled"
+msgstr "Cancelada"
 
 #. module: sale_isolated_quotation
 #: model_terms:ir.ui.view,arch_db:sale_isolated_quotation.view_order_form
 msgid "Convert to Order"
-msgstr ""
+msgstr "Converter em pedido"
+
+#. module: sale_isolated_quotation
+#: model:ir.model.fields.selection,name:sale_isolated_quotation.selection__sale_order__quotation_state__done
+msgid "Converted to Order"
+msgstr "Convertida em pedido"
 
 #. module: sale_isolated_quotation
 #: model:ir.model.fields,help:sale_isolated_quotation.field_sale_order__order_id
 msgid "For Quotation, this field references to its Sales Order"
-msgstr ""
+msgstr "Na cotação, este campo referencia o seu pedido de venda"
 
 #. module: sale_isolated_quotation
 #: model:ir.model.fields,help:sale_isolated_quotation.field_sale_order__quote_id
 msgid "For Sales Order, this field references to its Quotation"
-msgstr ""
+msgstr "No pedido de venda, este campo referencia a sua cotação"
 
 #. module: sale_isolated_quotation
+#. odoo-python
 #: code:addons/sale_isolated_quotation/models/sale.py:0
-#, python-format
 msgid "Only quotation can convert to order"
-msgstr ""
+msgstr "Somente uma cotação pode ser convertida em pedido"
 
 #. module: sale_isolated_quotation
 #: model:ir.model.fields,help:sale_isolated_quotation.field_sale_order__quotation_state
-msgid "Only relative quotation states"
-msgstr ""
+msgid ""
+"Only relative quotation states. A quotation converted to an order is shown "
+"as 'done' (Odoo 18 has no 'done' state anymore)."
+msgstr "Somente os estados relativos à cotação. Uma cotação convertida em pedido aparece como 'concluída' (o Odoo 18 não tem mais o estado 'concluído')."
 
 #. module: sale_isolated_quotation
 #: model:ir.model.fields,field_description:sale_isolated_quotation.field_sale_order__order_id
-#, fuzzy
 msgid "Order"
-msgstr "Pedido de Venda"
+msgstr "Pedido"
 
 #. module: sale_isolated_quotation
 #: model:ir.model.fields,field_description:sale_isolated_quotation.field_sale_order__order_sequence
 msgid "Order Sequence"
-msgstr ""
+msgstr "Sequência de pedido"
+
+#. module: sale_isolated_quotation
+#: model_terms:ir.ui.view,arch_db:sale_isolated_quotation.view_order_form
+msgid "Preview"
+msgstr "Visualizar"
 
 #. module: sale_isolated_quotation
 #: model:ir.model.fields,field_description:sale_isolated_quotation.field_sale_order__quote_id
+#: model:ir.model.fields.selection,name:sale_isolated_quotation.selection__sale_order__quotation_state__draft
 msgid "Quotation"
-msgstr ""
+msgstr "Cotação"
+
+#. module: sale_isolated_quotation
+#: model:ir.model.fields.selection,name:sale_isolated_quotation.selection__sale_order__quotation_state__sent
+msgid "Quotation Sent"
+msgstr "Cotação enviada"
 
 #. module: sale_isolated_quotation
 #: model:ir.model.fields,field_description:sale_isolated_quotation.field_sale_order__quotation_state
 msgid "Quotation Status"
-msgstr ""
+msgstr "Situação da cotação"
 
 #. module: sale_isolated_quotation
+#. odoo-python
 #: code:addons/sale_isolated_quotation/models/sale.py:0
 #: model:ir.model,name:sale_isolated_quotation.model_sale_order
-#, python-format
+#: model:ir.model.fields.selection,name:sale_isolated_quotation.selection__sale_order__quotation_state__sale
 msgid "Sales Order"
-msgstr "Pedido de Venda"
+msgstr "Pedido de venda"
 
-#, fuzzy
-#~| msgid "Sales Order"
-#~ msgid "Sale Order"
-#~ msgstr "Pedido de Venda"
+#. module: sale_isolated_quotation
+#: model_terms:ir.ui.view,arch_db:sale_isolated_quotation.view_order_form
+msgid "Send by Email"
+msgstr "Enviar por e-mail"
