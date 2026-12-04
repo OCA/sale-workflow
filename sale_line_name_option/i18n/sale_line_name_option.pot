@@ -27,6 +27,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_line_name_option.field_product_product__display_name
 #: model:ir.model.fields,field_description:sale_line_name_option.field_res_company__display_name
 #: model:ir.model.fields,field_description:sale_line_name_option.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sale_line_name_option.field_sale_order_line__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -34,6 +35,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_line_name_option.field_product_product__id
 #: model:ir.model.fields,field_description:sale_line_name_option.field_res_company__id
 #: model:ir.model.fields,field_description:sale_line_name_option.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sale_line_name_option.field_sale_order_line__id
 msgid "ID"
 msgstr ""
 
@@ -56,4 +58,9 @@ msgstr ""
 #. module: sale_line_name_option
 #: model:ir.model,name:sale_line_name_option.model_product_product
 msgid "Product Variant"
+msgstr ""
+
+#. module: sale_line_name_option
+#: model:ir.model,name:sale_line_name_option.model_sale_order_line
+msgid "Sales Order Line"
 msgstr ""
