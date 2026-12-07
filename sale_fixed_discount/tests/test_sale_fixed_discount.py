@@ -102,8 +102,27 @@ class TestSaleFixedDiscount(TransactionCase):
         self.sale._create_invoices()
 
         self.assertEqual(self.sale.invoice_ids.invoice_line_ids.discount_fixed, 20.0)
+        self.assertEqual(self.sale.invoice_ids.invoice_line_ids.discount, 10.0)
+        self.assertEqual(self.sale.invoice_ids.amount_untaxed, 180.0)
+        self.assertEqual(self.sale.invoice_ids.amount_tax, 27.0)
+        self.assertEqual(self.sale.invoice_ids.amount_total, 207.0)
 
-    def test_04_fixed_discount_without_price(self):
+    def test_04_fixed_discount_invoice_without_onchange(self):
+        """Invoice preparation must derive the percentage from the fixed discount."""
+        self.sale.order_line.write({"discount_fixed": 20.0})
+
+        self.sale.action_confirm()
+        self.sale._create_invoices()
+
+        invoice = self.sale.invoice_ids
+        invoice_line = invoice.invoice_line_ids
+        self.assertEqual(invoice_line.discount_fixed, 20.0)
+        self.assertEqual(invoice_line.discount, 10.0)
+        self.assertEqual(invoice.amount_untaxed, 180.0)
+        self.assertEqual(invoice.amount_tax, 27.0)
+        self.assertEqual(invoice.amount_total, 207.0)
+
+    def test_05_fixed_discount_without_price(self):
         with Form(self.sale) as sale_order:
             with sale_order.order_line.edit(0) as line:
                 line.product_uom_qty = 1.0
