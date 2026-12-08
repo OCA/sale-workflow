@@ -7,13 +7,22 @@
     scheduled action reserves stock and validates the delivery once every
     product is fully reserved, then posts a note on the order and the
     delivery.
-4.  To hold a delivery (damaged stock, customer asking to wait, combining
-    shipments), untick *Auto-ship* on it. The order gets a note and the
-    delivery is left alone. Tick it again to resume.
-5.  Turning *Allow auto-ship* off on a warehouse pauses all its auto-ship
+4.  Once all its deliveries are done, the same run invoices the order and
+    confirms the invoice. For products invoiced on delivered quantities,
+    the invoice matches what was shipped. This also applies when the
+    warehouse validated the delivery by hand.
+5.  To hold a delivery (damaged stock, customer asking to wait, combining
+    shipments), untick *Auto-ship* on it. The order gets a note, the
+    delivery is left alone and the order is not invoiced automatically.
+    Tick it again to resume.
+6.  Turning *Allow auto-ship* off on a warehouse pauses all its auto-ship
     deliveries; turning it back on resumes them.
-6.  In *Inventory \> Operations \> Transfers*, use the *Auto-ship* filter or
+7.  In *Inventory \> Operations \> Transfers*, use the *Auto-ship* filter or
     show the optional *Auto-ship* column.
+8.  If automatic invoicing fails, the order gets a note with the error and
+    the salesperson a to-do. Invoice it by hand; it is not retried. The
+    *Auto-invoicing Failed* filter on sales orders lists those still to
+    invoice.
 
 Everything manual keeps working as usual: editing, *Check Availability*,
 validating fully or partly, and cancelling. A backorder keeps the *Auto-ship*

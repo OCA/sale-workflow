@@ -23,7 +23,8 @@
                 >
                     <strong>Auto-ship:</strong>
                     this delivery will be validated automatically once all products
-                    are reserved. Untick Auto-ship to handle it by hand.
+                    are reserved, and the order will be invoiced. Untick Auto-ship to
+                    handle it by hand.
                 </div>
             </sheet>
             <field name="origin" position="after">

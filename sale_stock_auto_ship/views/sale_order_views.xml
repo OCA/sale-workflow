@@ -9,7 +9,28 @@
         <field name="arch" type="xml">
             <group name="order_details" position="inside">
                 <field name="auto_ship" readonly="state not in ('draft', 'sent')" />
+                <field
+                    name="auto_ship_invoice_failed"
+                    invisible="not auto_ship_invoice_failed"
+                    decoration-danger="auto_ship_invoice_failed"
+                />
             </group>
+        </field>
+    </record>
+
+    <record id="view_sales_order_filter" model="ir.ui.view">
+        <field name="name">sale.order.search - sale_stock_auto_ship</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter" />
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator />
+                <filter
+                    name="auto_ship_invoice_failed"
+                    string="Auto-invoicing Failed"
+                    domain="[('auto_ship_invoice_failed', '=', True), ('invoice_status', '=', 'to invoice')]"
+                />
+            </xpath>
         </field>
     </record>
 </odoo>

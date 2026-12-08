@@ -62,6 +62,7 @@ class TestAutoShipJob(AutoShipCommon):
         self._run_job()
         self.assertEqual(picking.state, "confirmed")  # shown as "Waiting"
         self.assertFalse(self._notes(order, NOTE_5))
+        self.assertFalse(order.invoice_ids)  # B-T7
 
         self._add_stock(5)
         self._run_job()
@@ -142,11 +143,14 @@ class TestAutoShipJob(AutoShipCommon):
         self.assertEqual(picking.state, "done")
         self.assertEqual(order.order_line.qty_delivered, 5)
 
-        snapshot = self._snapshot(order, picking)
+        snapshot = self._snapshot(picking)
         self._run_job()
-        self.assertEqual(self._snapshot(order, picking), snapshot)
+        self.assertEqual(self._snapshot(picking), snapshot)
         self.assertFalse(self._notes(order, NOTE_5))
         self.assertFalse(self._notes(picking, NOTE_6))
+        # Part B still invoices it (B-T2), but nothing claims it was shipped
+        # automatically.
+        self.assertEqual(order.invoice_status, "invoiced")
 
     def test_a_t13_running_twice(self):
         self._add_stock(5)

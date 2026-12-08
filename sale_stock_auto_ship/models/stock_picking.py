@@ -48,7 +48,7 @@ class StockPicking(models.Model):
             else:
                 body = self.env._(
                     "Auto-ship turned off on delivery %(picking)s. "
-                    "Validate it by hand.",
+                    "Validate it and invoice the order by hand.",
                     picking=picking._get_html_link(),
                 )
             # Warehouse users may not have access to sales orders.
@@ -67,8 +67,9 @@ class StockPicking(models.Model):
 
     @api.model
     def _cron_auto_ship(self):
-        """Hourly job (scheduled action "Auto-ship")."""
-        self._auto_ship_deliveries()
+        """Hourly job (scheduled action "Auto-ship"): ship, then invoice."""
+        if self._auto_ship_deliveries():
+            self.env["sale.order"]._auto_ship_invoice_orders()
 
     @api.model
     def _auto_ship_deliveries(self):

@@ -55,6 +55,11 @@ class TestAutoShipSetup(AutoShipCommon):
         self._run_job()
         self.assertNotEqual(picking.state, "done")
         self.assertFalse(self._notes(order, NOTE_5))
+        # B-T7: nothing invoiced, even once shipped by hand.
+        picking.action_assign()
+        picking.button_validate()
+        self._run_job()
+        self.assertFalse(order.invoice_ids)
 
     def test_a_t04_normal_order(self):
         self._add_stock(10)
@@ -70,6 +75,10 @@ class TestAutoShipSetup(AutoShipCommon):
         self.assertEqual(self._snapshot(order, picking), snapshot)
         self.assertEqual(picking.state, "assigned")
         self.assertFalse(self._notes(picking, NOTE_6))
+        # B-T7: nothing invoiced, even once shipped by hand.
+        picking.button_validate()
+        self._run_job()
+        self.assertFalse(order.invoice_ids)
 
     def test_a_t05_warehouse_rule(self):
         two_steps = self.env["stock.warehouse"].create(

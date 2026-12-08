@@ -375,21 +375,27 @@ ul.auto-toc {
 !! source digest: sha256:7839abf55ab4c60910d96d7ae583f1ffbd6986521abc33dee91a114306029a6a
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 <p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/sale-workflow/tree/19.0/sale_stock_auto_ship"><img alt="OCA/sale-workflow" src="https://img.shields.io/badge/github-OCA%2Fsale--workflow-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/sale-workflow-19-0/sale-workflow-19-0-sale_stock_auto_ship"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/sale-workflow&amp;target_branch=19.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
-<p>Ships routine orders of regular customers without anyone clicking
-Validate.</p>
+<p>Ships and invoices routine orders of regular customers without anyone
+clicking.</p>
 <p>Customers marked <em>Auto-ship orders</em> get auto-ship sales orders. When
 such an order is confirmed in a warehouse that allows auto-ship, its
 delivery is marked <em>Auto-ship</em>. An hourly scheduled action reserves
 these deliveries, like the <em>Check Availability</em> button, and validates
 the ones where every product is fully reserved. Deliveries waiting for
 stock are retried at the next run.</p>
+<p>In the same run, auto-ship orders whose deliveries are all done (by the
+system or by hand) and still marked <em>Auto-ship</em> are invoiced, exactly
+like <em>Create Invoice</em> (regular invoice) then <em>Confirm</em>. If invoicing
+fails, the order gets a note and a to-do for the salesperson, and it is
+not retried.</p>
 <p>The warehouse stays in control: it chooses which warehouses ship
 automatically and can untick <em>Auto-ship</em> on any delivery to handle it by
 hand. Everything the automation does, and every time someone turns it
 off or on, is written as an internal note in the order and delivery
 history. Customers receive no extra emails.</p>
 <p>Out of scope: partial deliveries (the module never creates a backorder),
-multi-step deliveries, products tracked by lot or serial number.</p>
+multi-step deliveries, products tracked by lot or serial number, down
+payments, sending invoices by email, payments, multi-company.</p>
 <p><strong>Table of contents</strong></p>
 <div class="contents local topic" id="contents">
 <ul class="simple">
@@ -434,13 +440,22 @@ by hand.</li>
 <em>Auto-ship</em> scheduled action reserves stock and validates the
 delivery once every product is fully reserved, then posts a note on
 the order and the delivery.</li>
+<li>Once all its deliveries are done, the same run invoices the order and
+confirms the invoice. For products invoiced on delivered quantities,
+the invoice matches what was shipped. This also applies when the
+warehouse validated the delivery by hand.</li>
 <li>To hold a delivery (damaged stock, customer asking to wait, combining
-shipments), untick <em>Auto-ship</em> on it. The order gets a note and the
-delivery is left alone. Tick it again to resume.</li>
+shipments), untick <em>Auto-ship</em> on it. The order gets a note, the
+delivery is left alone and the order is not invoiced automatically.
+Tick it again to resume.</li>
 <li>Turning <em>Allow auto-ship</em> off on a warehouse pauses all its auto-ship
 deliveries; turning it back on resumes them.</li>
 <li>In <em>Inventory &gt; Operations &gt; Transfers</em>, use the <em>Auto-ship</em> filter
 or show the optional <em>Auto-ship</em> column.</li>
+<li>If automatic invoicing fails, the order gets a note with the error
+and the salesperson a to-do. Invoice it by hand; it is not retried.
+The <em>Auto-invoicing Failed</em> filter on sales orders lists those still
+to invoice.</li>
 </ol>
 <p>Everything manual keeps working as usual: editing, <em>Check Availability</em>,
 validating fully or partly, and cancelling. A backorder keeps the
