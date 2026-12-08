@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-sale-workflow"
-version = "19.0.20261208.1"
+version = "19.0.20261208.2"
 dependencies = [
     "odoo-addon-partner_contact_sale_info_propagation==19.0.*",
     "odoo-addon-partner_sale_pivot==19.0.*",
@@ -23,6 +23,7 @@ dependencies = [
     "odoo-addon-sale_confirm_group==19.0.*",
     "odoo-addon-sale_delivery_split_date==19.0.*",
     "odoo-addon-sale_delivery_state==19.0.*",
+    "odoo-addon-sale_discount_display_amount==19.0.*",
     "odoo-addon-sale_elaboration==19.0.*",
     "odoo-addon-sale_elaboration_brand==19.0.*",
     "odoo-addon-sale_exception==19.0.*",
