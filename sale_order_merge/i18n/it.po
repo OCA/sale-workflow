@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: sale-workflow (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-11-22 23:35+0000\n"
-"PO-Revision-Date: 2023-05-24 10:09+0000\n"
+"PO-Revision-Date: 2026-12-08 10:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: Italian (http://www.transifex.com/oca/OCA-sale-workflow-8-0/"
 "language/it/)\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.17\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_order_merge
 #. odoo-python
@@ -27,6 +27,8 @@ msgid ""
 "\n"
 "Company - Orders"
 msgstr ""
+"\n"
+"Azienda - Ordini"
 
 #. module: sale_order_merge
 #. odoo-python
@@ -36,6 +38,8 @@ msgid ""
 "\n"
 "Currency - Orders"
 msgstr ""
+"\n"
+"Valuta - Ordini"
 
 #. module: sale_order_merge
 #. odoo-python
@@ -45,6 +49,8 @@ msgid ""
 "\n"
 "Delivery address - Orders"
 msgstr ""
+"\n"
+"Indirizzo di consegna - Ordini"
 
 #. module: sale_order_merge
 #. odoo-python
@@ -54,6 +60,8 @@ msgid ""
 "\n"
 "Partner - Orders"
 msgstr ""
+"\n"
+"Partner - Ordini"
 
 #. module: sale_order_merge
 #. odoo-python
@@ -63,6 +71,8 @@ msgid ""
 "\n"
 "State - Orders"
 msgstr ""
+"\n"
+"Stato - Ordini"
 
 #. module: sale_order_merge
 #. odoo-python
@@ -72,6 +82,8 @@ msgid ""
 "\n"
 "Warehouse - Orders"
 msgstr ""
+"\n"
+"Magazzino - Ordini"
 
 #. module: sale_order_merge
 #. odoo-python
@@ -81,6 +93,8 @@ msgid ""
 "\n"
 " %(company)s:  %(orders)s"
 msgstr ""
+"\n"
+" %(company)s:  %(orders)s"
 
 #. module: sale_order_merge
 #. odoo-python
@@ -90,6 +104,8 @@ msgid ""
 "\n"
 " %(currency)s:  %(orders)s"
 msgstr ""
+"\n"
+" %(currency)s:  %(orders)s"
 
 #. module: sale_order_merge
 #. odoo-python
@@ -99,6 +115,8 @@ msgid ""
 "\n"
 " %(delivery)s:  %(orders)s"
 msgstr ""
+"\n"
+" %(delivery)s:  %(orders)s"
 
 #. module: sale_order_merge
 #. odoo-python
@@ -108,6 +126,8 @@ msgid ""
 "\n"
 " %(partner)s:  %(orders)s"
 msgstr ""
+"\n"
+" %(partner)s:  %(orders)s"
 
 #. module: sale_order_merge
 #. odoo-python
@@ -117,6 +137,8 @@ msgid ""
 "\n"
 " %(state)s:  %(orders)s"
 msgstr ""
+"\n"
+" %(state)s:  %(orders)s"
 
 #. module: sale_order_merge
 #. odoo-python
@@ -126,6 +148,8 @@ msgid ""
 "\n"
 " %(warehouse)s:  %(orders)s"
 msgstr ""
+"\n"
+" %(warehouse)s:  %(orders)s"
 
 #. module: sale_order_merge
 #: model_terms:ir.ui.view,arch_db:sale_order_merge.sale_order_merge_form
@@ -135,17 +159,21 @@ msgid ""
 "are marked to have their\n"
 "                        pickings merged will be cancelled and not merged."
 msgstr ""
+") non è confermato,\n"
+"                        notare che gli ordini confermati (Ordine di vendita) "
+"contrassegnati per l'unione dei\n"
+"                        prelievi verranno annullati e non uniti."
 
 #. module: sale_order_merge
 #: model_terms:ir.ui.view,arch_db:sale_order_merge.res_config_settings_view_form
 msgid "Allow merging confirmed orders"
-msgstr ""
+msgstr "Consenti l'unione di ordini confermati"
 
 #. module: sale_order_merge
 #: model:ir.model.fields,field_description:sale_order_merge.field_sale_order__merge_with_ids
 #: model:ir.model.fields,field_description:sale_order_merge.field_sale_order_merge__mergeable_ids
 msgid "Can be merged with"
-msgstr ""
+msgstr "Può essere unito con"
 
 #. module: sale_order_merge
 #: model_terms:ir.ui.view,arch_db:sale_order_merge.sale_order_merge_form
@@ -155,7 +183,7 @@ msgstr "Annulla"
 #. module: sale_order_merge
 #: model:ir.model,name:sale_order_merge.model_res_config_settings
 msgid "Config Settings"
-msgstr ""
+msgstr "Impostazioni di configurazione"
 
 #. module: sale_order_merge
 #: model:ir.model.fields,field_description:sale_order_merge.field_sale_order_merge__create_uid
@@ -175,7 +203,7 @@ msgstr "Nome visualizzato"
 #. module: sale_order_merge
 #: model:ir.model.fields,field_description:sale_order_merge.field_sale_order__merge_ok
 msgid "Has candidates to merge with"
-msgstr ""
+msgstr "Ha candidati con cui unirsi"
 
 #. module: sale_order_merge
 #: model:ir.model.fields,field_description:sale_order_merge.field_sale_order_merge__id
@@ -196,17 +224,17 @@ msgstr "Ultimo aggiornamento il"
 #: model_terms:ir.ui.view,arch_db:sale_order_merge.sale_order_merge_form
 #: model_terms:ir.ui.view,arch_db:sale_order_merge.view_order_form
 msgid "Merge"
-msgstr ""
+msgstr "Unisci"
 
 #. module: sale_order_merge
 #: model:ir.model.fields,field_description:sale_order_merge.field_res_config_settings__merge_order_confirm
 msgid "Merge confirmed orders"
-msgstr ""
+msgstr "Unisci ordini confermati"
 
 #. module: sale_order_merge
 #: model:ir.model.fields,field_description:sale_order_merge.field_sale_order_merge__order_id
 msgid "Merge into"
-msgstr ""
+msgstr "Unisci in"
 
 #. module: sale_order_merge
 #. odoo-python
@@ -215,43 +243,43 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale_order_merge.sale_order_merge_form
 #, python-format
 msgid "Merge sale orders"
-msgstr ""
+msgstr "Unisci ordini di vendita"
 
 #. module: sale_order_merge
 #: model:ir.actions.server,name:sale_order_merge.action_merge_selected_orders
 msgid "Merge selected orders"
-msgstr ""
+msgstr "Unisci ordini selezionati"
 
 #. module: sale_order_merge
 #. odoo-python
 #: code:addons/sale_order_merge/wizards/wizard_sale_order_merge.py:0
 #, python-format
 msgid "Merged into %(order)s"
-msgstr ""
+msgstr "Unito in %(order)s"
 
 #. module: sale_order_merge
 #: model:ir.model.fields,field_description:sale_order_merge.field_sale_order_merge__message_alert
 msgid "Message Alert"
-msgstr ""
+msgstr "Avviso messaggio"
 
 #. module: sale_order_merge
 #. odoo-python
 #: code:addons/sale_order_merge/models/sale_order.py:0
 #, python-format
 msgid "Operation not supported: %(operator)s %(value)s"
-msgstr ""
+msgstr "Operazione non supportata: %(operator)s %(value)s"
 
 #. module: sale_order_merge
 #. odoo-python
 #: code:addons/sale_order_merge/wizards/wizard_sale_order_merge.py:0
 #, python-format
 msgid "Order(s) %(orders)s merged into this one"
-msgstr ""
+msgstr "Ordini %(orders)s uniti in questo"
 
 #. module: sale_order_merge
 #: model:ir.model.fields,field_description:sale_order_merge.field_sale_order_merge__to_merge_ids
 msgid "Orders to merge"
-msgstr ""
+msgstr "Ordini da unire"
 
 #. module: sale_order_merge
 #: model:ir.model,name:sale_order_merge.model_sale_order
@@ -269,18 +297,23 @@ msgid ""
 "the %(states)s statuses), detailed below:\n"
 "%(message)s"
 msgstr ""
+"Alcuni ordini selezionati non soddisfano i criteri di unione (partner, "
+"indirizzo di consegna, magazzino, azienda, valuta, stato ordine) con "
+"l'ordine di destinazione %(order_target)s (il primo creato tra gli ordini "
+"selezionati in uno degli stati %(states)s), come indicato di seguito:\n"
+"%(message)s"
 
 #. module: sale_order_merge
 #: model_terms:ir.ui.view,arch_db:sale_order_merge.sale_order_merge_form
 msgid "The target order ("
-msgstr ""
+msgstr "L'ordine di destinazione ("
 
 #. module: sale_order_merge
 #. odoo-python
 #: code:addons/sale_order_merge/wizards/wizard_sale_order_merge.py:0
 #, python-format
 msgid "Unlock the orders %(orders)s before merging them."
-msgstr ""
+msgstr "Sbloccare gli ordini %(orders)s prima di unirli."
 
 #~ msgid "Last Modified on"
 #~ msgstr "Ultima modifica il"
