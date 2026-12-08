@@ -145,17 +145,37 @@ class TestSaleOrder(TransactionCase):
             places=2,
         )
 
-    def test_05_automatic_recompute_on_rate_change(self):
-        """Test rate change triggers recomputation of amount_total_curr."""
-        self.sale_order.currency_id = self.currency_eur
-        self._set_currency_rate(self.currency_eur, 0.5)
-        self.sale_order.flush_recordset(["amount_total_curr"])
-        first_total_curr = self.sale_order.amount_total_curr
-
-        # Change the rate and check if amount_total_curr is updated automatically
-        self._set_currency_rate(self.currency_eur, 0.25)
-        self.sale_order.flush_recordset(["amount_total_curr"])
-
-        self.assertNotEqual(self.sale_order.amount_total_curr, first_total_curr)
-        expected = self.sale_order.amount_total / 0.25
-        self.assertAlmostEqual(self.sale_order.amount_total_curr, expected, places=2)
+    def test_05_recompute_on_date_change(self):
+        """currency_rate is stored on the order and only depends on its
+        currency, company and date: changing the date recomputes it, and
+        amount_total_curr follows."""
+        Rate = self.env["res.currency.rate"]
+        for day, rate in (("2025-01-10", 0.5), ("2025-02-10", 0.25)):
+            Rate.search(
+                [
+                    ("currency_id", "=", self.currency_eur.id),
+                    ("company_id", "=", self.company.id),
+                    ("name", "=", day),
+                ]
+            ).unlink()
+            Rate.create(
+                {
+                    "currency_id": self.currency_eur.id,
+                    "company_id": self.company.id,
+                    "name": day,
+                    "rate": rate,
+                }
+            )
+        self.sale_order.write(
+            {"currency_id": self.currency_eur.id, "date_order": "2025-01-10 10:00:00"}
+        )
+        # The total may include taxes depending on the installed modules:
+        # assert the conversion relative to it (a multiplication by the rate
+        # would give a half / a quarter of it)
+        self.assertEqual(
+            self.sale_order.amount_total_curr, self.sale_order.amount_total * 2
+        )
+        self.sale_order.date_order = "2025-02-10 10:00:00"
+        self.assertEqual(
+            self.sale_order.amount_total_curr, self.sale_order.amount_total * 4
+        )
