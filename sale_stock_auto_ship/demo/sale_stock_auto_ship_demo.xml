@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Goodahead
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Ready-to-try setup on a fresh database: the main warehouse ships
+         automatically, one regular customer and one product with no stock. -->
+    <record id="stock.warehouse0" model="stock.warehouse">
+        <field name="auto_ship_allowed" eval="True" />
+    </record>
+
+    <record id="res_partner_auto_ship_demo" model="res.partner">
+        <field name="name">Northwind Service Garage (Auto-ship demo)</field>
+        <field name="is_company" eval="True" />
+        <field name="auto_ship" eval="True" />
+        <field name="city">Springfield</field>
+    </record>
+
+    <record id="product_auto_ship_demo" model="product.product">
+        <field name="name">Oil Filter 10 mm (Auto-ship demo)</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True" />
+        <field name="invoice_policy">delivery</field>
+        <field name="list_price">12.50</field>
+        <field name="standard_price">7.00</field>
+    </record>
+</odoo>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Goodahead
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_picking_form" model="ir.ui.view">
+        <field name="name">stock.picking.form - sale_stock_auto_ship</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form" />
+        <field name="arch" type="xml">
+            <sheet position="before">
+                <div
+                    class="alert alert-warning mb-0"
+                    role="alert"
+                    invisible="not auto_ship_error or state in ('done', 'cancel')"
+                >
+                    <strong>Auto-ship could not validate this delivery:</strong>
+                    <field name="auto_ship_error" class="d-inline" />
+                </div>
+                <div
+                    class="alert alert-info mb-0"
+                    role="status"
+                    invisible="not auto_ship or not auto_ship_allowed or state in ('done', 'cancel')"
+                >
+                    <strong>Auto-ship:</strong>
+                    this delivery will be validated automatically once all products
+                    are reserved. Untick Auto-ship to handle it by hand.
+                </div>
+            </sheet>
+            <field name="origin" position="after">
+                <field name="auto_ship_allowed" invisible="1" />
+                <field
+                    name="auto_ship"
+                    invisible="picking_type_code != 'outgoing'"
+                    readonly="state in ('done', 'cancel')"
+                    groups="stock.group_stock_user"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="vpicktree" model="ir.ui.view">
+        <field name="name">stock.picking.list - sale_stock_auto_ship</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree" />
+        <field name="arch" type="xml">
+            <field name="backorder_id" position="after">
+                <field name="auto_ship" optional="hide" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_picking_internal_search" model="ir.ui.view">
+        <field name="name">stock.picking.search - sale_stock_auto_ship</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search" />
+        <field name="arch" type="xml">
+            <filter name="backorder" position="after">
+                <separator />
+                <filter
+                    name="auto_ship"
+                    string="Auto-ship"
+                    domain="[('auto_ship', '=', True)]"
+                />
+            </filter>
+        </field>
+    </record>
+</odoo>
