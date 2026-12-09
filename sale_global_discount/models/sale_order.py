@@ -149,7 +149,7 @@ class SaleOrder(models.Model):
 
     def _compute_tax_totals(self):
         res = super()._compute_tax_totals()
-        for order in self:
+        for order in self.filtered("global_discount_ids"):
             amount_discount_by_group = {}
             cumulative_discount_rate = 1.0
             currency = order.currency_id
