@@ -175,6 +175,14 @@
                     width="50px"
                     optional="show"
                 />
+                <!-- Stored amount, so it is summed when grouping, as in 15.0. Also
+                needed by the analytic_distribution widget (amount_field) -->
+                <field
+                    name="price_subtotal"
+                    optional="show"
+                    invisible="is_downpayment"
+                    sum="Total Untaxed Amount"
+                />
                 <!-- There are 2 "Amount" fields (price_subtotal + price_total), and they are shown according to the option defined in the company in the account_price_include field, we don't want to show always 2 columns and only 1 has the right data, therefore, the new company_price_amount field reflects the right data of each row. !-->
                 <field
                     name="company_price_amount"
@@ -189,8 +197,6 @@
                     invisible="is_downpayment"
                     string="Total"
                 />
-                <!-- Needed by the analytic_distribution widget (amount_field) -->
-                <field name="price_subtotal" column_invisible="1" />
                 <field name="currency_id" column_invisible="1" />
             </list>
         </field>

@@ -74,3 +74,12 @@ class TestSaleOrderLineInput(BaseCommon):
             self.partner,
             "Order ID should be assigned correctly",
         )
+
+    def test_group_aggregates(self):
+        """Grouped lists sum the amounts, not the unit prices or discounts."""
+        fields_info = self.env["sale.order.line"].fields_get(
+            ["price_unit", "discount", "price_subtotal"], ["aggregator"]
+        )
+        self.assertNotIn("aggregator", fields_info["price_unit"])
+        self.assertNotIn("aggregator", fields_info["discount"])
+        self.assertEqual(fields_info["price_subtotal"]["aggregator"], "sum")

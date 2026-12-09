@@ -8,6 +8,9 @@ from odoo import api, fields, models
 class SaleOrderLine(models.Model):
     _inherit = "sale.order.line"
 
+    # Summing unit prices or discount percentages in grouped lists makes no sense
+    price_unit = fields.Float(aggregator=None)
+    discount = fields.Float(aggregator=None)
     pricelist_id = fields.Many2one(related="order_id.pricelist_id")
     force_company_id = fields.Many2one(
         comodel_name="res.company",
