@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 KMEE
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template id="method_form" inherit_id="account_payment_installment.method_form">
+        <xpath expr="//t[@t-set='installment_options']" position="attributes">
+            <attribute
+                name="t-value"
+            >mode == 'payment' and provider_sudo._get_document_installment_options(pm_sudo, amount, currency, invoice_id=invoice_id, sale_order_id=sale_order_id) or []</attribute>
+        </xpath>
+    </template>
+</odoo>
