@@ -17,15 +17,13 @@ class SaleOrder(models.Model):
         # the method _compute_delivery_status already exist in odoo sale_stock
         compute="_compute_oca_delivery_status",
         store=True,
-        # Respect the same order as in sale_stock
-        # Including the 'started' state
-        # that is not used here but we compute it
-        # if pickings are available, to be compatible.
+        # Respect the same selection as in sale_stock
         selection=[
             ("pending", "Not Delivered"),
             ("started", "Started"),
             ("partial", "Partially Delivered"),
             ("full", "Fully Delivered"),
+            ("cancel", "Cancelled"),
         ],
     )
 
