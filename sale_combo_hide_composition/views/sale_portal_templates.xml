@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Tecnativa - Carlos Dauden
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Same as the printed quotation, for the mobile and desktop layouts -->
+    <template
+        id="sale_order_portal_content"
+        inherit_id="sale.sale_order_portal_content"
+    >
+        <!-- Mobile layout -->
+        <xpath
+            expr="//t[@t-as='section_line']//span[@t-field='line.section_qty']"
+            position="before"
+        >
+            <span
+                t-if="line.product_type == 'combo'"
+                t-field="line.product_uom_qty"
+                t-options="{'min_precision': 0}"
+            />
+        </xpath>
+        <xpath
+            expr="//t[@t-as='section_line']//span[@t-field='line.section_qty']"
+            position="attributes"
+        >
+            <attribute name="t-if">line.product_type != 'combo'</attribute>
+        </xpath>
+        <xpath
+            expr="//t[@t-as='section_line']//span[@t-field='line.section_uom_id']"
+            position="attributes"
+        >
+            <attribute name="t-if">line.product_type != 'combo'</attribute>
+        </xpath>
+        <xpath
+            expr="//t[@t-as='section_line']//span[@t-field='line.section_uom_id']"
+            position="after"
+        >
+            <span t-if="line.product_type == 'combo'" t-field="line.product_uom_id" />
+        </xpath>
+        <xpath
+            expr="//t[@t-as='section_line']//span[contains(@t-out, 'line.section_qty')]"
+            position="attributes"
+        >
+            <attribute name="t-out">
+                section_line['price_subtotal'] / ((line.product_uom_qty or 1) if line.product_type == 'combo' else line.section_qty)
+            </attribute>
+        </xpath>
+        <!-- Desktop layout -->
+        <xpath
+            expr="//tr[@name='tr_section_group']/td[@name='td_section_group_quantity']/span[@t-field='line.section_qty']"
+            position="before"
+        >
+            <span
+                t-if="line.product_type == 'combo'"
+                t-field="line.product_uom_qty"
+                t-options="{'min_precision': 0}"
+            />
+        </xpath>
+        <xpath
+            expr="//tr[@name='tr_section_group']/td[@name='td_section_group_quantity']/span[@t-field='line.section_qty']"
+            position="attributes"
+        >
+            <attribute name="t-if">line.product_type != 'combo'</attribute>
+        </xpath>
+        <xpath
+            expr="//tr[@name='tr_section_group']/td[@name='td_section_group_quantity']/span[@t-field='line.section_uom_id']"
+            position="attributes"
+        >
+            <attribute name="t-if">line.product_type != 'combo'</attribute>
+        </xpath>
+        <xpath
+            expr="//tr[@name='tr_section_group']/td[@name='td_section_group_quantity']/span[@t-field='line.section_uom_id']"
+            position="after"
+        >
+            <span t-if="line.product_type == 'combo'" t-field="line.product_uom_id" />
+        </xpath>
+        <xpath
+            expr="//tr[@name='tr_section_group']/td[@name='td_section_group_priceunit']/span"
+            position="attributes"
+        >
+            <attribute name="t-out">
+                section_line['price_subtotal'] / ((line.product_uom_qty or 1) if line.product_type == 'combo' else line.section_qty)
+            </attribute>
+        </xpath>
+    </template>
+</odoo>
