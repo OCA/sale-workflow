@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2024 Tecnativa - Sergio Teruel
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
@@ -18,7 +18,7 @@
                 <field name="elaboration_ids" widget="many2many_tags" />
                 <field name="elaboration_note" />
                 <field name="product_uom_qty" />
-                <field name="product_uom" />
+                <field name="uom_id" />
                 <field
                     name="state"
                     widget="badge"

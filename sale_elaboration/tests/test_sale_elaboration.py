@@ -19,13 +19,13 @@ class TestSaleElaboration(AccountTestInvoicingCommon):
         cls.category_1 = cls.env["product.category"].create({"name": "Meat"})
         cls.category_2 = cls.env["product.category"].create({"name": "Fish"})
         cls.product = cls.env["product.product"].create(
-            {"name": "test", "tracking": "none", "list_price": 1000}
+            {"name": "test", "list_price": 1000}
         )
         cls.product_2 = cls.env["product.product"].create(
-            {"name": "test 2", "tracking": "none", "list_price": 1000}
+            {"name": "test 2", "list_price": 1000}
         )
         cls.product_3 = cls.env["product.product"].create(
-            {"name": "test 2", "tracking": "none", "list_price": 1000}
+            {"name": "test 2", "list_price": 1000}
         )
         cls.product.categ_id = cls.category_1
         cls.product_2.categ_id = cls.category_2
@@ -48,20 +48,7 @@ class TestSaleElaboration(AccountTestInvoicingCommon):
                 "is_elaboration": True,
             }
         )
-        cls.pricelist = cls.env["product.pricelist"].create(
-            {
-                "name": "Test pricelist",
-                "item_ids": [
-                    Command.create(
-                        {
-                            "applied_on": "3_global",
-                            "compute_price": "formula",
-                            "base": "list_price",
-                        },
-                    )
-                ],
-            }
-        )
+        cls.pricelist = cls.env["product.pricelist"].create({"name": "Test pricelist"})
         cls.partner = cls.env["res.partner"].create(
             {"name": "test - partner", "property_product_pricelist": cls.pricelist.id}
         )
@@ -122,8 +109,8 @@ class TestSaleElaboration(AccountTestInvoicingCommon):
         self.assertEqual(self.order.order_line.elaboration_note, "Some details")
 
     def test_sale_elaboration_onchange_disallow_auto_notes(self):
-        self.env["ir.config_parameter"].sudo().set_param(
-            "sale_elaboration.auto_notes", "0"
+        self.env["ir.config_parameter"].sudo().set_bool(
+            "sale_elaboration.auto_notes", False
         )
         order_form = Form(self.order)
         with order_form.order_line.new() as line_form:
@@ -194,12 +181,11 @@ class TestSaleElaboration(AccountTestInvoicingCommon):
 
     def test_multi_elaboration_per_line(self):
         product2 = self.env["product.product"].create({"name": "product 2"})
-        with Form(self.order) as order_form:
-            with order_form.order_line.new() as line_form:
-                line_form.product_id = product2
-                line_form.product_uom_qty = 1
-                line_form.elaboration_ids.add(self.elaboration_a)
-                line_form.elaboration_ids.add(self.elaboration_b)
+        with Form(self.order) as order_form, order_form.order_line.new() as line_form:
+            line_form.product_id = product2
+            line_form.product_uom_qty = 1
+            line_form.elaboration_ids.add(self.elaboration_a)
+            line_form.elaboration_ids.add(self.elaboration_b)
         self.order.action_confirm()
         move_ids = self.order.picking_ids.move_ids
         move_line_a = move_ids.filtered(lambda r: r.product_id == self.product)
@@ -248,3 +234,70 @@ class TestSaleElaboration(AccountTestInvoicingCommon):
         elaboration_lines = self.order.order_line.filtered("is_elaboration")
         self.assertEqual(len(elaboration_lines), 1)
         self.assertEqual(elaboration_lines.product_uom_qty, 15.0)
+
+    def test_extra_coverage(self):
+        # pre_init_hook
+        from ..hooks import pre_init_hook
+
+        pre_init_hook(self.env)
+        # Product template create/compute/inverse elaboration_profile_id
+        tmpl = self.env["product.template"].create(
+            {
+                "name": "Template Elab",
+                "elaboration_profile_id": self.elaboration_profile_a.id,
+            }
+        )
+        self.assertEqual(tmpl.elaboration_profile_id, self.elaboration_profile_a)
+        # Multi-variant template -> elaboration_profile_id = False
+        attr = self.env["product.attribute"].create({"name": "Size"})
+        val1 = self.env["product.attribute.value"].create(
+            {"name": "S", "attribute_id": attr.id}
+        )
+        val2 = self.env["product.attribute.value"].create(
+            {"name": "M", "attribute_id": attr.id}
+        )
+        tmpl_multi = self.env["product.template"].create(
+            {
+                "name": "Multi Variant",
+                "attribute_line_ids": [
+                    Command.create(
+                        {
+                            "attribute_id": attr.id,
+                            "value_ids": [Command.set([val1.id, val2.id])],
+                        }
+                    )
+                ],
+            }
+        )
+        self.assertFalse(tmpl_multi.elaboration_profile_id)
+        # Sale order line elaboration_price_unit with pricelist
+        self.order.pricelist_id = self.pricelist
+        self.assertGreaterEqual(self.order.order_line[0].elaboration_price_unit, 0.0)
+        # Stock move computed fields & zero qty_difference on done move
+        self.order.action_confirm()
+        move = self.order.picking_ids.move_ids
+        self.assertEqual(move.sale_id, self.order)
+        self.assertEqual(move.salesman_id, self.order.user_id)
+        self.assertTrue(move.order_date)
+        self.assertTrue(move.sequence_code)
+        move.quantity = 10.0
+        move.picked = True
+        self.order.picking_ids._action_done()
+        move.write({"quantity": 10.0})
+        # Stock rule without sale_line_id
+        rule = self.env["stock.rule"].search([], limit=1)
+        if rule:
+            vals = rule._get_stock_move_values(
+                self.product,
+                1.0,
+                self.product.uom_id,
+                self.order.warehouse_id.lot_stock_id,
+                "Test",
+                "Test",
+                self.order.company_id,
+                {
+                    "warehouse_id": self.order.warehouse_id,
+                    "date_planned": self.order.date_order,
+                },
+            )
+            self.assertNotIn("elaboration_ids", vals)

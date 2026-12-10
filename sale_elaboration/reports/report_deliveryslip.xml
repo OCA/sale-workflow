@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2018 Tecnativa - Sergio Teruel
      Copyright 2024 Moduon Team S.L. <info@moduon.team>
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
@@ -36,10 +36,9 @@
             <t
                 t-if="move.picking_code != 'incoming'"
                 t-call="sale_elaboration.elaboration_notes"
+                record="move"
                 groups="sale_elaboration.group_elaboration_note_on_delivery_slip"
-            >
-                <t t-set="record" t-value="move" />
-            </t>
+            />
         </xpath>
     </template>
 
@@ -51,10 +50,9 @@
             <t
                 t-if="move_line.picking_code != 'incoming'"
                 t-call="sale_elaboration.elaboration_notes"
+                record="move_line"
                 groups="sale_elaboration.group_elaboration_note_on_delivery_slip"
-            >
-                <t t-set="record" t-value="move_line" />
-            </t>
+            />
         </xpath>
     </template>
 </odoo>
