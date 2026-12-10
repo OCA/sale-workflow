@@ -1,0 +1,4 @@
+- David Vidal ([Moduon](https://www.moduon.team/))
+- Jairo Llopis ([Moduon](https://www.moduon.team/))
+- Eduardo de Miguel ([Moduon](https://www.moduon.team/))
+- Kevin Kahumba <kevkamaa96@gmail.com>
