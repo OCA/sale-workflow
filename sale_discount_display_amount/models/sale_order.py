@@ -20,7 +20,6 @@ class SaleOrder(models.Model):
     )
     discount_subtotal = fields.Monetary(
         compute="_compute_discount_total",
-        string="Discount Subtotal",
         currency_field="currency_id",
         store=True,
     )
