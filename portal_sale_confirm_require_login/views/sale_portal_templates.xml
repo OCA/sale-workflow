@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <template
         id="sale_order_portal_template"
@@ -19,8 +20,8 @@
                         and sale_order.state != 'cancel'
                     )
                 )"
-                role="button"
                 class="btn btn-primary d-block"
+                role="button"
                 t-att-href="'/my/account?order_id=%s&amp;redirect=%s' % (sale_order.id, sale_order.get_portal_url())"
             >
                 <i class="fa fa-check" />
@@ -59,53 +60,46 @@
             </attribute>
         </xpath>
         <xpath
-            expr="//div[@name='sale_order_actions']/t[@t-if='sale_order._has_to_be_signed()']/div[1]"
+            expr="//div[@id='quote_content']//t[@t-if='sale_order._has_to_be_signed()']/a[@data-bs-target='#modalaccept']"
             position="attributes"
         >
             <attribute name="t-if">
-                sale_order._has_to_be_signed()
-                and sale_order._check_partner_mandatory_fields(sale_order.partner_id)
+                sale_order._check_partner_mandatory_fields(sale_order.partner_id)
             </attribute>
         </xpath>
         <xpath
-            expr="//div[@name='sale_order_actions']/t[@t-if='sale_order._has_to_be_signed()']/div[1]"
-            position="after"
-        >
-            <div
-                t-elif="not sale_order._check_partner_mandatory_fields(sale_order.partner_id)
-                    and sale_order._has_to_be_signed()"
-                class="col-sm-auto mt8"
-            >
-                <a
-                    role="button"
-                    class="btn btn-primary"
-                    t-att-href="'/my/account?order_id=%s&amp;redirect=%s' % (
-                        sale_order.id, sale_order.get_portal_url()
-                    )"
-                >
-                    <i class="fa fa-check" />
-                    <t t-if="sale_order._has_to_be_paid()"> Sign &amp; Pay</t>
-                    <t t-else=""> Accept &amp; Sign</t>
-                </a>
-            </div>
-        </xpath>
-        <xpath
-            expr="//div[@name='sale_order_actions']/div[@t-elif='sale_order._has_to_be_paid()']/a"
-            position="attributes"
-        >
-            <attribute name="t-if">
-                sale_order._has_to_be_paid()
-                and sale_order._check_partner_mandatory_fields(sale_order.partner_id)
-            </attribute>
-        </xpath>
-        <xpath
-            expr="//div[@name='sale_order_actions']/div[@t-elif='sale_order._has_to_be_paid()']/a"
+            expr="//div[@id='quote_content']//t[@t-if='sale_order._has_to_be_signed()']/a[@data-bs-target='#modalaccept']"
             position="after"
         >
             <a
-                t-elif="not sale_order._check_partner_mandatory_fields(sale_order.partner_id)"
+                t-else=""
+                class="btn btn-primary btn-lg"
                 role="button"
-                class="btn btn-primary"
+                t-att-href="'/my/account?order_id=%s&amp;redirect=%s' % (
+                    sale_order.id, sale_order.get_portal_url()
+                )"
+            >
+                <i class="oi" data-icon="check" />
+                <t t-if="sale_order._has_to_be_paid()">Sign &amp; Pay</t>
+                <t t-else="">Accept &amp; Sign</t>
+            </a>
+        </xpath>
+        <xpath
+            expr="//div[@id='quote_content']//t[@t-elif='sale_order._has_to_be_paid()']/a"
+            position="attributes"
+        >
+            <attribute name="t-if">
+                sale_order._check_partner_mandatory_fields(sale_order.partner_id)
+            </attribute>
+        </xpath>
+        <xpath
+            expr="//div[@id='quote_content']//t[@t-elif='sale_order._has_to_be_paid()']/a"
+            position="after"
+        >
+            <a
+                t-else=""
+                class="btn btn-primary btn-lg"
+                role="button"
                 t-att-href="'/my/account?order_id=%s&amp;redirect=%s' % (
                     sale_order.id, sale_order.get_portal_url()
                 )"

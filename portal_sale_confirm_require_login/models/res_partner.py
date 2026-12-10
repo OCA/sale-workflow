@@ -8,9 +8,7 @@ class ResPartner(models.Model):
 
     def can_edit_vat(self):
         # If VAT is not available, allow it to be completed.
-        if not self.vat:
-            return True
-        return super().can_edit_vat()
+        return not self.vat
 
     def _can_edit_country(self):
         # Allow completing country only if it is missing.
@@ -18,3 +16,9 @@ class ResPartner(models.Model):
         if not self.country_id:
             return True
         return super()._can_edit_country()
+
+    def _get_mandatory_address_fields(self, country_sudo):
+        mandatory_fields = super()._get_mandatory_address_fields(country_sudo)
+        if self.env.user.partner_id.can_edit_vat():
+            mandatory_fields.add("vat")
+        return mandatory_fields

@@ -18,13 +18,6 @@ class CustomerPortal(CustomerPortal):
         )
         return f"/web/signup?{query_string}"
 
-    def _get_mandatory_billing_address_fields(self, country_sudo):
-        mandatory_fields = super()._get_mandatory_billing_address_fields(country_sudo)
-        partner = request.env.user.partner_id
-        if partner.can_edit_vat():
-            mandatory_fields.add("vat")
-        return mandatory_fields
-
     @http.route()
     def portal_order_page(
         self,
@@ -42,11 +35,10 @@ class CustomerPortal(CustomerPortal):
         login_required = (
             request.env["ir.config_parameter"]
             .sudo()
-            .get_param(
+            .get_bool(
                 "portal_sale_confirm_require_login.portal_sale_access_login_required",
             )
         )
-        login_required = login_required == "True"
         if not login_required:
             return super().portal_order_page(
                 order_id,
