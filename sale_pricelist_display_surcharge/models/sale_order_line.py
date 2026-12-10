@@ -19,7 +19,6 @@ class SaleOrderLine(models.Model):
             ):
                 pricelist_price = line._get_pricelist_price()
                 base_price = line._get_pricelist_price_before_discount()
-
                 if base_price != 0:  # Avoid division by zero
                     line.discount = (base_price - pricelist_price) / base_price * 100
         return res
