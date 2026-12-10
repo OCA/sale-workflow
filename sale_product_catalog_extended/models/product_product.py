@@ -11,11 +11,12 @@ class ProductProduct(models.Model):
 
     # Display-only search panel fields. Their default can be set as any other
     # field through Default Values (ir.default), also from the Sales settings.
-    # Cards shown by the catalog: the products when empty, or the ones other
-    # modules add (e.g. the vendor cards of sale_product_catalog_supplierinfo)
-    # through their ``_get_product_picker_data_<key>`` method.
+    # Cards shown by the catalog (the "Products" section): all the products when
+    # empty, the available ones, or the ones other modules add (e.g. the vendor
+    # cards of sale_product_catalog_supplierinfo) through their
+    # ``_get_product_picker_data_<key>`` method.
     catalog_origin_data = fields.Selection(
-        selection=[],
+        selection=[("available", "Available")],
         store=False,
         search="_search_catalog_origin_data",
     )
@@ -168,6 +169,12 @@ class ProductProduct(models.Model):
         return super().search_count(domain, limit=limit)
 
     @api.model
+    def _get_catalog_origin_fields(self):
+        """Display-only fields whose leaves ``_get_catalog_origin_product_ids``
+        resolves into the products of the catalog origin."""
+        return ["catalog_origin_data", "catalog_last_sales", "catalog_history_partner"]
+
+    @api.model
     def _catalog_origin_search_panel_kwargs(self, kwargs):
         """Restrict the search panel computation (categories, filters and their
         counters) to the products of the selected catalog origin.
@@ -177,7 +184,17 @@ class ProductProduct(models.Model):
         ``filter_domain`` for the other sections). Since its search method is a
         no-op, without this the panel would be computed over the whole catalog
         instead of over the products actually shown for the chosen origin.
+
+        The origin products can be costly to get (e.g. the forecasted quantity
+        of every sellable good for the available ones), and the search panel
+        asks for each section on its own. So they are only resolved for the
+        sections whose values depend on the records (with counters, or not
+        expanded, which only show the values found in them). Once resolved, the
+        origin leaves are neutralized, so that the counter of each value does
+        not resolve them again in its own ``search_count``.
         """
+        if kwargs.get("expand") and not kwargs.get("enable_counters"):
+            return kwargs
         domain = (
             kwargs.get("search_domain", [])
             + kwargs.get("category_domain", [])
@@ -186,7 +203,18 @@ class ProductProduct(models.Model):
         product_ids = self._get_catalog_origin_product_ids(domain)
         if product_ids is None:
             return kwargs
+        origin_fields = self._get_catalog_origin_fields()
         kwargs = dict(kwargs)
+        for key in ("search_domain", "category_domain", "filter_domain"):
+            if key in kwargs:
+                kwargs[key] = [
+                    expression.TRUE_LEAF
+                    if isinstance(leaf, list | tuple)
+                    and len(leaf) == 3
+                    and leaf[0] in origin_fields
+                    else leaf
+                    for leaf in kwargs[key]
+                ]
         kwargs["search_domain"] = expression.AND(
             [kwargs.get("search_domain", []), [("id", "in", product_ids)]]
         )
@@ -228,6 +256,19 @@ class ProductProduct(models.Model):
     def _search_catalog_sort(self, operator, value):
         # Display-only field: resolved in search_fetch
         return []
+
+    @api.model
+    def _get_product_picker_data_available(self):
+        """Return the ids of the sellable goods with a positive forecasted
+        quantity, in the default product order.
+
+        The quantity is computed with the catalog context, so it is the one of
+        the order warehouse (see ``sale_stock``). Only the sellable goods are
+        computed, instead of every product as a ``virtual_available`` domain
+        would.
+        """
+        products = self.search([("sale_ok", "=", True), ("is_storable", "=", True)])
+        return products.filtered(lambda product: product.virtual_available > 0).ids
 
     @api.model
     def _get_catalog_history_partner_id(self):
