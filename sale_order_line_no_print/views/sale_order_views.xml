@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2025 Moduon Team S.L.
      License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0) -->
 <odoo>
@@ -6,13 +6,12 @@
         <field name="name">sale.order.form</field>
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form" />
-        <field name="priority">99</field>
+        <field name="priority" eval="99" />
         <field name="arch" type="xml">
             <xpath
-                expr="//field[@name='order_line']/list//field[@name='price_subtotal']"
-                position="after"
+                expr="//field[@name='order_line']/list[@name='sol_list']/widget[@name='section_state']"
+                position="before"
             >
-                <field name="price_total" invisible="1" />
                 <field
                     name="display_in_report"
                     widget="boolean_toggle"
