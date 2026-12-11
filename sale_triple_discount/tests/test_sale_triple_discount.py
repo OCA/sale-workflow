@@ -6,6 +6,8 @@
 
 from unittest import skip
 
+from lxml import etree
+
 from odoo import Command
 from odoo.exceptions import ValidationError
 
@@ -329,6 +331,28 @@ class TestSaleOrder(SaleTripleDiscountCommon):
         self.assertEqual(self.so_line1.discount1, 5)
         self.assertEqual(self.so_line1.discount2, 9)
         self.assertEqual(self.so_line1.discount3, 13)
+
+    def test_16_report_section_spans_discount_columns(self) -> None:
+        self.so_line1.write({"discount1": 10.0, "discount2": 5.0, "discount3": 2.0})
+        self.env["sale.order.line"].create(
+            {
+                "order_id": self.order.id,
+                "display_type": "line_section",
+                "name": "Section",
+                "sequence": 0,
+            }
+        )
+        html = self.env["ir.actions.report"]._render_qweb_html(
+            "sale.report_saleorder", self.order.ids
+        )[0]
+        table = etree.fromstring(html, etree.HTMLParser()).xpath(
+            "//table[contains(@class, 'o_main_table')]"
+        )[0]
+        section = table.xpath(".//tr[contains(@class, 'o_line_section')]")[0]
+        self.assertEqual(
+            sum(int(td.get("colspan", 1)) for td in section.xpath("./td")),
+            len(table.xpath("./thead/tr/th")),
+        )
 
 
 class TestSaleOrderCombo(BaseCommon):
