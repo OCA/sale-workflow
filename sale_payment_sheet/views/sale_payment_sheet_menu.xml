@@ -18,7 +18,13 @@
                 <field name="partner_id" optional="show" />
                 <field name="ref" optional="hide" />
                 <field name="invoice_user_id" optional="hide" string="Sales Person" />
-                <field name="invoice_date_due" optional="show" />
+                <field
+                    name="invoice_date_due"
+                    widget="remaining_days"
+                    optional="show"
+                    attrs="{'invisible': [('payment_state', 'in', ('paid', 'in_payment', 'reversed'))]}"
+                />
+                <field name="payment_state" invisible="1" />
                 <field
                     name="amount_untaxed_signed"
                     string="Tax Excluded"
