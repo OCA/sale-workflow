@@ -4,7 +4,7 @@
         <field name="name">sale.order.form</field>
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form" />
-        <field name="priority">99</field>
+        <field name="priority" eval="99" />
         <field name="arch" type="xml">
             <xpath expr="//field[@name='tax_totals']" position="after">
                 <div class="d-flex justify-content-between py-1">
