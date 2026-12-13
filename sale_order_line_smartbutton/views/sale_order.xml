@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="view_order_form_inherit_smartbutton" model="ir.ui.view">
         <field name="name">sale.order.form.inherit.smartbutton</field>
@@ -10,7 +10,7 @@
                     name="action_view_order_lines"
                     type="object"
                     class="oe_stat_button"
-                    icon="fa-list-ul"
+                    icon="format_list_bulleted"
                 >
                     <field
                         name="order_line_count"
