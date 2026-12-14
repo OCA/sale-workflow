@@ -6,16 +6,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_pricelist_item_advanced
 #: model_terms:ir.ui.view,arch_db:sale_pricelist_item_advanced.product_pricelist_item_form_view
+#, fuzzy
 msgid ""
 "<span attrs=\"{'invisible':[('base', '!=', 'list_price')]}\">\n"
 "                                Sales Price  -\n"
@@ -27,6 +30,17 @@ msgid ""
 "                                Other Pricelist  -\n"
 "                            </span>"
 msgstr ""
+"<span attrs=\"{'invisible':[('base', '!=', 'list_price')]}\">\n"
+"                                Prezo de venda  -\n"
+"                            </span>\n"
+"                            <span attrs=\"{'invisible':[('base', '!=', "
+"'standard_price')]}\">\n"
+"                                Custo  -\n"
+"                            </span>\n"
+"                            <span attrs=\"{'invisible':[('base', '!=', "
+"'pricelist')]}\">\n"
+"                                Outra tarifa -\n"
+"                            </span>"
 
 #. module: sale_pricelist_item_advanced
 #: model_terms:ir.ui.view,arch_db:sale_pricelist_item_advanced.product_pricelist_item_form_view
@@ -35,54 +49,66 @@ msgstr ""
 
 #. module: sale_pricelist_item_advanced
 #: model_terms:ir.ui.view,arch_db:sale_pricelist_item_advanced.product_pricelist_item_form_view
+#, fuzzy
 msgid "Compute Price"
-msgstr ""
+msgstr "Calcular o prezo"
 
 #. module: sale_pricelist_item_advanced
 #: model_terms:ir.ui.view,arch_db:sale_pricelist_item_advanced.product_pricelist_item_form_view
+#, fuzzy
 msgid "Max. Margin"
-msgstr ""
+msgstr "Marxe máx."
 
 #. module: sale_pricelist_item_advanced
 #: model_terms:ir.ui.view,arch_db:sale_pricelist_item_advanced.product_pricelist_item_form_view
+#, fuzzy
 msgid "Min. Margin"
-msgstr ""
+msgstr "Marxe mín."
 
 #. module: sale_pricelist_item_advanced
 #: model_terms:ir.ui.view,arch_db:sale_pricelist_item_advanced.product_pricelist_item_form_view
+#, fuzzy
 msgid "New Price ="
-msgstr ""
+msgstr "Novo prezo ="
 
 #. module: sale_pricelist_item_advanced
 #: model_terms:ir.ui.view,arch_db:sale_pricelist_item_advanced.product_pricelist_item_revision_tree_view
+#, fuzzy
 msgid "Percent"
-msgstr ""
+msgstr "Porcentaxe"
 
 #. module: sale_pricelist_item_advanced
 #: model_terms:ir.ui.view,arch_db:sale_pricelist_item_advanced.product_pricelist_item_form_view
+#, fuzzy
 msgid "Price Computation"
-msgstr ""
+msgstr "Cálculo do prezo"
 
 #. module: sale_pricelist_item_advanced
 #: model_terms:ir.ui.view,arch_db:sale_pricelist_item_advanced.product_pricelist_item_form_view
+#, fuzzy
 msgid "Pricelist"
-msgstr ""
+msgstr "Tarifa"
 
 #. module: sale_pricelist_item_advanced
 #: model:ir.actions.act_window,name:sale_pricelist_item_advanced.product_pricelist_item_action
 #: model:ir.ui.menu,name:sale_pricelist_item_advanced.menu_product_pricelist_item_action
 #: model_terms:ir.ui.view,arch_db:sale_pricelist_item_advanced.product_pricelist_item_form_view
+#, fuzzy
 msgid "Pricelist Items"
-msgstr ""
+msgstr "Elementos de tarifa"
 
 #. module: sale_pricelist_item_advanced
 #: model_terms:ir.ui.view,arch_db:sale_pricelist_item_advanced.product_pricelist_item_form_view
+#, fuzzy
 msgid "Rounding Method"
-msgstr ""
+msgstr "Método de redondeo"
 
 #. module: sale_pricelist_item_advanced
 #: model_terms:ir.ui.view,arch_db:sale_pricelist_item_advanced.product_pricelist_item_form_view
+#, fuzzy
 msgid ""
 "The computed price is expressed in the default Unit of\n"
 "                            Measure of the product."
 msgstr ""
+"O prezo calculado exprésase na unidade de\n"
+"                            medida do produto."
