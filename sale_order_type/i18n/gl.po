@@ -9,56 +9,67 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-01-20 22:37+0000\n"
-"PO-Revision-Date: 2018-01-27 03:53+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2017\n"
+"PO-Revision-Date: 2026-12-14 13:51+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__analytic_distribution
+#, fuzzy
 msgid "Analytic Distribution"
-msgstr ""
+msgstr "Distribución analítica"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__analytic_precision
+#, fuzzy
 msgid "Analytic Precision"
-msgstr ""
+msgstr "Precisión analítica"
 
 #. module: sale_order_type
 #: model_terms:ir.ui.view,arch_db:sale_order_type.sot_sale_order_type_form_view
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__journal_id
 #: model_terms:ir.ui.view,arch_db:sale_order_type.sot_sale_order_type_search_view
+#, fuzzy
 msgid "Billing Journal"
-msgstr ""
+msgstr "Diario de facturación"
 
 #. module: sale_order_type
 #: model_terms:ir.ui.view,arch_db:sale_order_type.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Check this if you want the sale order type required on sale order forms."
 msgstr ""
+"Marque isto se desexa que o tipo de pedido de venda sexa obrigatorio nos "
+"formularios de pedido de venda."
 
 #. module: sale_order_type
 #: model_terms:ir.actions.act_window,help:sale_order_type.sot_sale_order_type_action
+#, fuzzy
 msgid "Click to set a new type for sale order."
-msgstr ""
+msgstr "Prema para establecer un novo tipo de pedido de venda."
 
 #. module: sale_order_type
 #: model:ir.model,name:sale_order_type.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__company_id
@@ -67,13 +78,15 @@ msgstr "Compañía"
 
 #. module: sale_order_type
 #: model:ir.model,name:sale_order_type.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_order_type
 #: model:ir.model,name:sale_order_type.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__create_uid
@@ -87,8 +100,9 @@ msgstr "Creado en"
 
 #. module: sale_order_type
 #: model:ir.model,name:sale_order_type.model_res_currency
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__description
@@ -97,19 +111,22 @@ msgstr "Descrición"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__distribution_analytic_account_ids
+#, fuzzy
 msgid "Distribution Analytic Account"
-msgstr ""
+msgstr "Conta analítica de distribución"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__sequence_id
 #: model_terms:ir.ui.view,arch_db:sale_order_type.sot_sale_order_type_search_view
+#, fuzzy
 msgid "Entry Sequence"
-msgstr ""
+msgstr "Secuencia de asento"
 
 #. module: sale_order_type
 #: model_terms:ir.ui.view,arch_db:sale_order_type.sot_sale_order_type_search_view
@@ -125,40 +142,50 @@ msgstr "ID"
 #: model:ir.model.fields,help:sale_order_type.field_res_company__sale_order_type_required
 #: model:ir.model.fields,help:sale_order_type.field_res_config_settings__sale_order_type_required
 #: model:ir.model.fields,help:sale_order_type.field_sale_order__order_type_required
+#, fuzzy
 msgid "If checked, the sale orders will require a type."
-msgstr ""
+msgstr "Se está marcado, os pedidos de venda requirirán un tipo."
 
 #. module: sale_order_type
 #: model:ir.model.fields,help:sale_order_type.field_sale_order__picking_policy
+#, fuzzy
 msgid ""
 "If you deliver all products at once, the delivery order will be scheduled "
 "based on the greatest product lead time. Otherwise, it will be based on the "
 "shortest."
 msgstr ""
+"Se entrega todos os produtos á vez, o albará programarase tendo en conta o "
+"prazo de entrega máis longo. Do contrario, programarase segundo o máis curto."
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order__incoterm
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__incoterm_id
 #: model_terms:ir.ui.view,arch_db:sale_order_type.sot_sale_order_type_search_view
+#, fuzzy
 msgid "Incoterm"
-msgstr ""
+msgstr "Incoterm"
 
 #. module: sale_order_type
 #: model:ir.model.fields,help:sale_order_type.field_sale_order__incoterm
+#, fuzzy
 msgid ""
 "International Commercial Terms are a series of predefined commercial terms "
 "used in international transactions."
 msgstr ""
+"Os termos de comercio internacional son unha serie de condicións comerciais "
+"usadas nas transaccións internacionais."
 
 #. module: sale_order_type
 #: model:ir.model,name:sale_order_type.model_account_invoice_report
+#, fuzzy
 msgid "Invoices Statistics"
-msgstr ""
+msgstr "Estatísticas de facturas"
 
 #. module: sale_order_type
 #: model:ir.model,name:sale_order_type.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__write_uid
@@ -178,46 +205,54 @@ msgstr "Nome"
 #. module: sale_order_type
 #. odoo-python
 #: code:addons/sale_order_type/models/sale.py:0
+#, fuzzy
 msgid "New"
-msgstr ""
+msgstr "Novo"
 
 #. module: sale_order_type
 #: model:sale.order.type,name:sale_order_type.normal_sale_type
+#, fuzzy
 msgid "Normal Order"
-msgstr ""
+msgstr "Pedido normal"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__payment_term_id
 #: model_terms:ir.ui.view,arch_db:sale_order_type.sot_sale_order_type_search_view
+#, fuzzy
 msgid "Payment Term"
-msgstr ""
+msgstr "Condicións de pagamento"
 
 #. module: sale_order_type
 #: model_terms:ir.ui.view,arch_db:sale_order_type.sot_sale_order_type_search_view
+#, fuzzy
 msgid "Price List"
-msgstr ""
+msgstr "Tarifa"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__pricelist_id
+#, fuzzy
 msgid "Pricelist"
-msgstr ""
+msgstr "Tarifa"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__quotation_validity_days
+#, fuzzy
 msgid "Quotation Validity (Days)"
-msgstr ""
+msgstr "Validez do orzamento (días)"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_line__route_id
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__route_id
+#, fuzzy
 msgid "Route"
-msgstr ""
+msgstr "Ruta"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_res_partner__effective_pricelist_id
 #: model:ir.model.fields,field_description:sale_order_type.field_res_users__effective_pricelist_id
+#, fuzzy
 msgid "Sale Effective Pricelist"
-msgstr ""
+msgstr "Tarifa efectiva de venda"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_account_invoice_report__sale_type_id
@@ -225,67 +260,78 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_order_type.field_res_users__sale_type
 #: model_terms:ir.ui.view,arch_db:sale_order_type.view_account_invoice_report_search
 #: model_terms:ir.ui.view,arch_db:sale_order_type.view_order_product_search
+#, fuzzy
 msgid "Sale Order Type"
-msgstr ""
+msgstr "Tipo de pedido de venda"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_res_company__sale_order_type_required
 #: model:ir.model.fields,field_description:sale_order_type.field_res_config_settings__sale_order_type_required
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order__order_type_required
+#, fuzzy
 msgid "Sale Order Type Required"
-msgstr ""
+msgstr "Tipo de pedido de venda obrigatorio"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_account_bank_statement_line__sale_type_id
 #: model:ir.model.fields,field_description:sale_order_type.field_account_move__sale_type_id
 #: model_terms:ir.ui.view,arch_db:sale_order_type.sot_invoice_search
+#, fuzzy
 msgid "Sale Type"
-msgstr ""
+msgstr "Tipo de venda"
 
 #. module: sale_order_type
 #: model:ir.model,name:sale_order_type.model_sale_advance_payment_inv
+#, fuzzy
 msgid "Sales Advance Payment Invoice"
-msgstr ""
+msgstr "Pagamento anticipado para factura de vendas"
 
 #. module: sale_order_type
 #: model:ir.model,name:sale_order_type.model_sale_report
+#, fuzzy
 msgid "Sales Analysis Report"
-msgstr ""
+msgstr "Informe de análise de vendas"
 
 #. module: sale_order_type
 #: model:ir.model,name:sale_order_type.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_order_type
 #: model:ir.model,name:sale_order_type.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_order_type
 #: model:ir.actions.act_window,name:sale_order_type.sot_sale_order_type_action
 #: model:ir.ui.menu,name:sale_order_type.sot_sale_order_type_menu
+#, fuzzy
 msgid "Sales Order Types"
-msgstr ""
+msgstr "Tipos de pedido de venda"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__team_id
 #: model_terms:ir.ui.view,arch_db:sale_order_type.sot_sale_order_type_search_view
+#, fuzzy
 msgid "Sales Team"
-msgstr ""
+msgstr "Equipo de vendas"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__user_id
 #: model_terms:ir.ui.view,arch_db:sale_order_type.sot_sale_order_type_search_view
+#, fuzzy
 msgid "Salesperson"
-msgstr ""
+msgstr "Comercial"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order__picking_policy
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__picking_policy
 #: model_terms:ir.ui.view,arch_db:sale_order_type.sot_sale_order_type_search_view
+#, fuzzy
 msgid "Shipping Policy"
-msgstr ""
+msgstr "Política de envío"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order__type_id
@@ -298,21 +344,26 @@ msgstr "Tipo"
 
 #. module: sale_order_type
 #: model:ir.model,name:sale_order_type.model_sale_order_type
+#, fuzzy
 msgid "Type of sale order"
-msgstr ""
+msgstr "Tipo de pedido de venda"
 
 #. module: sale_order_type
 #: model:ir.model.fields,field_description:sale_order_type.field_sale_order_type__warehouse_id
 #: model_terms:ir.ui.view,arch_db:sale_order_type.sot_sale_order_type_search_view
+#, fuzzy
 msgid "Warehouse"
-msgstr ""
+msgstr "Almacén"
 
 #. module: sale_order_type
 #: model_terms:ir.ui.view,arch_db:sale_order_type.res_partner_sale_type_form_view
+#, fuzzy
 msgid ""
 "When creating a Sales Order, above pricelist will be replaced by the one set "
 "on the sales order type:"
 msgstr ""
+"Ao crear un pedido de venda, a tarifa anterior substituirase pola definida "
+"no tipo de pedido de venda:"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Modificado por última vez o"
