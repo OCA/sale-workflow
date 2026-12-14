@@ -6,89 +6,112 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 23:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_validity_auto_cancel
 #: model_terms:ir.ui.view,arch_db:sale_validity_auto_cancel.res_config_settings_view_form
+#, fuzzy
 msgid "<span style=\"margin-left: 5px;\">Days</span>"
-msgstr ""
+msgstr "<span style=\"margin-left: 5px;\">Días</span>"
 
 #. module: sale_validity_auto_cancel
 #: model:ir.model.fields,field_description:sale_validity_auto_cancel.field_sale_order__auto_cancel_expired_so
+#, fuzzy
 msgid "Auto Cancel"
-msgstr ""
+msgstr "Cancelación automática"
 
 #. module: sale_validity_auto_cancel
 #: model:ir.model.fields,field_description:sale_validity_auto_cancel.field_res_partner__auto_cancel_expired_so
 #: model:ir.model.fields,field_description:sale_validity_auto_cancel.field_res_users__auto_cancel_expired_so
+#, fuzzy
 msgid "Auto Cancel Expired SaleOrder"
-msgstr ""
+msgstr "Cancelar automaticamente os pedidos de venda vencidos"
 
 #. module: sale_validity_auto_cancel
 #: model:ir.model.fields,field_description:sale_validity_auto_cancel.field_res_company__sale_validity_auto_cancel_days
 #: model:ir.model.fields,field_description:sale_validity_auto_cancel.field_res_config_settings__sale_validity_auto_cancel_days
+#, fuzzy
 msgid "Auto-cancel expired quotations after (days)"
-msgstr ""
+msgstr "Cancelar automaticamente os orzamentos vencidos ao cabo de (días)"
 
 #. module: sale_validity_auto_cancel
 #: model:ir.actions.server,name:sale_validity_auto_cancel.cron_sale_validity_auto_cancel_ir_actions_server
 #: model:ir.cron,cron_name:sale_validity_auto_cancel.cron_sale_validity_auto_cancel
+#, fuzzy
 msgid "Cancel Expired Quotations"
-msgstr ""
+msgstr "Cancelar orzamentos vencidos"
 
 #. module: sale_validity_auto_cancel
 #: model:ir.model,name:sale_validity_auto_cancel.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: sale_validity_auto_cancel
 #: model:ir.model,name:sale_validity_auto_cancel.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_validity_auto_cancel
 #: model:ir.model,name:sale_validity_auto_cancel.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: sale_validity_auto_cancel
 #: model:ir.model.fields,help:sale_validity_auto_cancel.field_res_partner__auto_cancel_expired_so
 #: model:ir.model.fields,help:sale_validity_auto_cancel.field_res_users__auto_cancel_expired_so
 #: model:ir.model.fields,help:sale_validity_auto_cancel.field_sale_order__auto_cancel_expired_so
+#, fuzzy
 msgid ""
 "If unchecked, you will be able to restrict \n"
 "this contact's expired SO from being auto-canceled."
 msgstr ""
+"Se non se marca, poderá impedir \n"
+"que os pedidos de venda vencidos deste contacto se cancelen automaticamente."
 
 #. module: sale_validity_auto_cancel
 #: model_terms:ir.ui.view,arch_db:sale_validity_auto_cancel.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Quotations will be automatically cancelled after the expiration date plus "
 "the number of days specified."
 msgstr ""
+"Os orzamentos cancelaranse automaticamente despois da data de vencemento "
+"máis o número de días especificado."
 
 #. module: sale_validity_auto_cancel
 #: model:ir.model.fields,help:sale_validity_auto_cancel.field_res_company__sale_validity_auto_cancel_days
 #: model:ir.model.fields,help:sale_validity_auto_cancel.field_res_config_settings__sale_validity_auto_cancel_days
+#, fuzzy
 msgid ""
 "Quotations will be cancelled after the specified number of days since the "
 "expiration date."
 msgstr ""
+"Os orzamentos cancelaranse despois do número de días especificado desde a "
+"data de vencemento."
 
 #. module: sale_validity_auto_cancel
 #: model:ir.model,name:sale_validity_auto_cancel.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_validity_auto_cancel
 #: model:ir.model.constraint,message:sale_validity_auto_cancel.constraint_res_company_sale_validity_auto_cancel_days_positive
+#, fuzzy
 msgid ""
 "The value of the field 'Auto-cancel expired quotations after' must be "
 "positive or 0."
 msgstr ""
+"O valor do campo 'Cancelar automaticamente os orzamentos vencidos ao cabo "
+"de' debe ser positivo ou 0."
