@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 15:58+0000\n"
+"PO-Revision-Date: 2026-12-14 15:31+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,38 +14,48 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_order_carrier_auto_assign
 #: model_terms:ir.ui.view,arch_db:sale_order_carrier_auto_assign.res_config_settings_view_form_sale
+#, fuzzy
 msgid "Assigns automatically delivery carrier on sale order confirmation."
 msgstr ""
+"Asigna automaticamente o transportista de entrega na confirmación do pedido "
+"de venda."
 
 #. module: sale_order_carrier_auto_assign
 #: model:ir.model.fields,field_description:sale_order_carrier_auto_assign.field_res_company__carrier_auto_assign
 #: model:ir.model.fields,field_description:sale_order_carrier_auto_assign.field_res_config_settings__carrier_auto_assign
+#, fuzzy
 msgid "Carrier Auto Assign"
-msgstr ""
+msgstr "Asignación automática do transportista"
 
 #. module: sale_order_carrier_auto_assign
 #: model_terms:ir.ui.view,arch_db:sale_order_carrier_auto_assign.res_config_settings_view_form_sale
+#, fuzzy
 msgid "Carrier auto assign"
-msgstr ""
+msgstr "Asignación automática do transportista"
 
 #. module: sale_order_carrier_auto_assign
 #: model:ir.model,name:sale_order_carrier_auto_assign.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: sale_order_carrier_auto_assign
 #: model:ir.model,name:sale_order_carrier_auto_assign.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_order_carrier_auto_assign
 #: model:ir.model.fields,help:sale_order_carrier_auto_assign.field_res_config_settings__carrier_auto_assign
+#, fuzzy
 msgid "Enable carrier auto assign on sale order confirmation."
 msgstr ""
+"Active a asignación automática do transportista na confirmación do pedido de "
+"venda."
 
 #. module: sale_order_carrier_auto_assign
 #: model:ir.model,name:sale_order_carrier_auto_assign.model_sale_order
