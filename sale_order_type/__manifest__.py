@@ -8,7 +8,7 @@
 
 {
     "name": "Sale Order Type",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Sales Management",
     "author": "Grupo Vermon,"
     "AvanzOSC,"

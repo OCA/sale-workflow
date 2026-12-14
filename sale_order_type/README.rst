@@ -73,6 +73,11 @@ To configure Sale Order Types you need to:
    sale order types. The first matching type for the current company is
    used as the default when no partner or context default applies.
 
+The warehouse of a sale order type can belong to another company, the
+same way the sale order itself allows it since 20.0. It is what lets a
+company sell the stock of another one without picking the warehouse by
+hand on every order.
+
 Usage
 =====
 
