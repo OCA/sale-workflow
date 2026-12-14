@@ -6,13 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_pricelist_triple_discount
 #: model_terms:ir.ui.view,arch_db:sale_pricelist_triple_discount.product_pricelist_view_form_discount
@@ -21,55 +23,66 @@ msgstr ""
 
 #. module: sale_pricelist_triple_discount
 #: model:ir.model.fields,field_description:sale_pricelist_triple_discount.field_sale_order_line__discount2
+#, fuzzy
 msgid "Disc2 %"
-msgstr ""
+msgstr "Desc. 2 %"
 
 #. module: sale_pricelist_triple_discount
 #: model:ir.model.fields,field_description:sale_pricelist_triple_discount.field_sale_order_line__discount3
+#, fuzzy
 msgid "Disc3 %"
-msgstr ""
+msgstr "Desc. 3 %"
 
 #. module: sale_pricelist_triple_discount
 #: model_terms:ir.ui.view,arch_db:sale_pricelist_triple_discount.product_pricelist_view_form_discount
+#, fuzzy
 msgid "Discount 2"
-msgstr ""
+msgstr "Desconto 2"
 
 #. module: sale_pricelist_triple_discount
 #: model:ir.model.fields,field_description:sale_pricelist_triple_discount.field_product_pricelist_item__discount2
+#, fuzzy
 msgid "Discount 2 (%)"
-msgstr ""
+msgstr "Desconto 2 (%)"
 
 #. module: sale_pricelist_triple_discount
 #: model_terms:ir.ui.view,arch_db:sale_pricelist_triple_discount.product_pricelist_view_form_discount
+#, fuzzy
 msgid "Discount 3"
-msgstr ""
+msgstr "Desconto 3"
 
 #. module: sale_pricelist_triple_discount
 #: model:ir.model.fields,field_description:sale_pricelist_triple_discount.field_product_pricelist_item__discount3
+#, fuzzy
 msgid "Discount 3 (%)"
-msgstr ""
+msgstr "Desconto 3 (%)"
 
 #. module: sale_pricelist_triple_discount
 #: model:ir.model,name:sale_pricelist_triple_discount.model_product_pricelist_item
+#, fuzzy
 msgid "Pricelist Rule"
-msgstr ""
+msgstr "Regra da tarifa"
 
 #. module: sale_pricelist_triple_discount
 #: model:ir.model,name:sale_pricelist_triple_discount.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_pricelist_triple_discount
 #: model:ir.model,name:sale_pricelist_triple_discount.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_pricelist_triple_discount
 #: model:ir.model.fields,help:sale_pricelist_triple_discount.field_product_pricelist_item__discount2
+#, fuzzy
 msgid "Second discount applied on a sale order line."
-msgstr ""
+msgstr "Segundo desconto aplicado nunha liña de pedido de venda."
 
 #. module: sale_pricelist_triple_discount
 #: model:ir.model.fields,help:sale_pricelist_triple_discount.field_product_pricelist_item__discount3
+#, fuzzy
 msgid "Third discount applied on a sale order line."
-msgstr ""
+msgstr "Terceiro desconto aplicado nunha liña de pedido de venda."
