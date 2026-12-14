@@ -6,74 +6,89 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_order_country_allowed_product
 #: model_terms:ir.ui.view,arch_db:sale_order_country_allowed_product.sale_order_country_allowed_product_template_form_view
+#, fuzzy
 msgid "Country Availability"
-msgstr ""
+msgstr "Dispoñibilidade por país"
 
 #. module: sale_order_country_allowed_product
 #: model:ir.model.fields,field_description:sale_order_country_allowed_product.field_sale_order_line__country_available
+#, fuzzy
 msgid "Country Available"
-msgstr ""
+msgstr "Dispoñible no país"
 
 #. module: sale_order_country_allowed_product
 #: model:res.groups,name:sale_order_country_allowed_product.ignore_country_sale
+#, fuzzy
 msgid "Ignore products sale countries"
-msgstr ""
+msgstr "Ignorar os países de venda dos produtos"
 
 #. module: sale_order_country_allowed_product
 #: model:ir.model,name:sale_order_country_allowed_product.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: sale_order_country_allowed_product
 #: model:ir.model,name:sale_order_country_allowed_product.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: sale_order_country_allowed_product
 #: model:ir.model.fields,field_description:sale_order_country_allowed_product.field_product_product__sale_allowed_country_ids
 #: model:ir.model.fields,field_description:sale_order_country_allowed_product.field_product_template__sale_allowed_country_ids
+#, fuzzy
 msgid "Sale Allowed Countries"
-msgstr ""
+msgstr "Países permitidos para a venda"
 
 #. module: sale_order_country_allowed_product
 #. odoo-python
 #: code:addons/sale_order_country_allowed_product/models/sale_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Sale order cannot be validated as some products are not available in the "
 "shipping country."
 msgstr ""
+"O pedido de venda non se pode validar porque algúns produtos non están "
+"dispoñibles no país de envío."
 
 #. module: sale_order_country_allowed_product
 #: model:ir.model,name:sale_order_country_allowed_product.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_order_country_allowed_product
 #: model:ir.model,name:sale_order_country_allowed_product.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_order_country_allowed_product
 #. odoo-python
 #: code:addons/sale_order_country_allowed_product/models/sale_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The following products are not available in the shipping country: "
 "%(products_list)s"
 msgstr ""
+"Os seguintes produtos non están dispoñibles no país de envío: %"
+"(products_list)s"
 
 #. module: sale_order_country_allowed_product
 #: model:ir.model.fields,field_description:sale_order_country_allowed_product.field_sale_order__unavailable_product_msg
+#, fuzzy
 msgid "Unavailable Product Msg"
-msgstr ""
+msgstr "Mensaxe de produto non dispoñible"
