@@ -9,19 +9,21 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-11-23 01:51+0000\n"
-"PO-Revision-Date: 2017-11-23 01:51+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2017\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_order__all_qty_delivered
+#, fuzzy
 msgid "All quantities delivered"
-msgstr ""
+msgstr "Todas as cantidades entregadas"
 
 #. module: sale_automatic_workflow
 #: model:ir.actions.act_window,name:sale_automatic_workflow.act_sale_workflow_process_form
@@ -29,33 +31,41 @@ msgstr ""
 #: model:ir.ui.menu,name:sale_automatic_workflow.menu_act_sale_workflow_process_form
 #: model:ir.ui.menu,name:sale_automatic_workflow.menu_sale_workflow_parent
 #: model_terms:ir.ui.view,arch_db:sale_automatic_workflow.sale_workflow_process_view_form
+#, fuzzy
 msgid "Automatic Workflow"
-msgstr ""
+msgstr "Fluxo automático"
 
 #. module: sale_automatic_workflow
 #: model:ir.actions.server,name:sale_automatic_workflow.ir_cron_automatic_workflow_job_ir_actions_server
+#, fuzzy
 msgid "Automatic Workflow Job"
-msgstr ""
+msgstr "Tarefa de fluxo automático"
 
 #. module: sale_automatic_workflow
 #: model_terms:ir.ui.view,arch_db:sale_automatic_workflow.sale_order_view_form
+#, fuzzy
 msgid "Automation Information"
-msgstr ""
+msgstr "Información de automatización"
 
 #. module: sale_automatic_workflow
 #: model:sale.workflow.process,warning:sale_automatic_workflow.automatic_validation
+#, fuzzy
 msgid ""
 "Be careful, if you save the order with this setting, it could be auto-"
 "confirmed, even if you are editing it."
 msgstr ""
+"Teña coidado: se garda o pedido con este axuste, pode confirmarse "
+"automaticamente aínda que o estea editando."
 
 #. module: sale_automatic_workflow
 #: model:ir.model,name:sale_automatic_workflow.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,help:sale_automatic_workflow.field_res_config_settings__sale_workflow_copy_mode
+#, fuzzy
 msgid ""
 "Controls whether the automatic workflow is propagated when a sale order is "
 "duplicated (this includes order splits):\n"
@@ -64,32 +74,46 @@ msgid ""
 "- Copy if auto-assign finds none: auto-assign runs first; the origin "
 "workflow is copied only when no workflow could be auto-assigned."
 msgstr ""
+"Controla se o fluxo automático se propaga cando se duplica un pedido de "
+"venda (isto inclúe as divisións de pedidos):\n"
+"- Non copiar: o fluxo volve derivarse só a partir das regras de asignación "
+"automática.\n"
+"- Copiar: o fluxo de orixe cópiase sempre e a asignación automática non se "
+"volve executar.\n"
+"- Copiar se a asignación automática non atopa ningún: a asignación "
+"automática execútase primeiro; o fluxo de orixe só se copia cando non se "
+"puido asignar automaticamente ningún fluxo."
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields.selection,name:sale_automatic_workflow.selection__res_config_settings__sale_workflow_copy_mode__copy
+#, fuzzy
 msgid "Copy"
-msgstr ""
+msgstr "Copiar"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_res_config_settings__sale_workflow_copy_mode
 #: model_terms:ir.ui.view,arch_db:sale_automatic_workflow.res_config_settings_view_form
+#, fuzzy
 msgid "Copy workflow on duplication"
-msgstr ""
+msgstr "Copiar o fluxo ao duplicar"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__create_invoice
+#, fuzzy
 msgid "Create Invoice"
-msgstr ""
+msgstr "Crear factura"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__create_invoice_filter_id
+#, fuzzy
 msgid "Create Invoice Filter"
-msgstr ""
+msgstr "Filtro de creación de factura"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__create_invoice_filter_domain
+#, fuzzy
 msgid "Create Invoice Filter Domain"
-msgstr ""
+msgstr "Dominio do filtro de creación de factura"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_automatic_workflow_job__create_uid
@@ -106,23 +130,27 @@ msgstr "Creado en"
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_automatic_workflow_job__display_name
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__payment_filter_domain
+#, fuzzy
 msgid "Domain"
-msgstr ""
+msgstr "Dominio"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields.selection,name:sale_automatic_workflow.selection__res_config_settings__sale_workflow_copy_mode__no_copy
+#, fuzzy
 msgid "Don't copy"
-msgstr ""
+msgstr "Non copiar"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__invoice_date_is_order_date
+#, fuzzy
 msgid "Force Invoice Date"
-msgstr ""
+msgstr "Forzar a data da factura"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_automatic_workflow_job__id
@@ -132,31 +160,40 @@ msgstr "ID"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,help:sale_automatic_workflow.field_sale_workflow_process__warning
+#, fuzzy
 msgid ""
 "If set, displays the message when an userselects the process on a sale order"
 msgstr ""
+"Se está definido, amosa a mensaxe cando un usuario selecciona o proceso no "
+"pedido de venda"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,help:sale_automatic_workflow.field_sale_workflow_process__invoice_service_delivery
+#, fuzzy
 msgid ""
 "If this box is checked, when the first invoice is created The service sale "
 "order lines will be included and will be marked as delivered"
 msgstr ""
+"Se esta caixa está marcada, cando se crea a primeira factura, as liñas do "
+"pedido de venda de servizos incluiranse e marcaranse como entregadas"
 
 #. module: sale_automatic_workflow
 #: model_terms:ir.ui.view,arch_db:sale_automatic_workflow.sale_workflow_process_view_form
+#, fuzzy
 msgid "Invoice Options"
-msgstr ""
+msgstr "Opcións de factura"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__invoice_service_delivery
+#, fuzzy
 msgid "Invoice Service on delivery"
-msgstr ""
+msgstr "Facturar servizos na entrega"
 
 #. module: sale_automatic_workflow
 #: model:ir.model,name:sale_automatic_workflow.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_automatic_workflow_job__write_uid
@@ -177,152 +214,187 @@ msgstr "Nome"
 
 #. module: sale_automatic_workflow
 #: model_terms:ir.ui.view,arch_db:sale_automatic_workflow.sale_workflow_process_view_form
+#, fuzzy
 msgid "Order Configuration"
-msgstr ""
+msgstr "Configuración do pedido"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__order_filter_id
+#, fuzzy
 msgid "Order Filter"
-msgstr ""
+msgstr "Filtro de pedido"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__order_filter_domain
+#, fuzzy
 msgid "Order Filter Domain"
-msgstr ""
+msgstr "Dominio do filtro de pedido"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__property_payment_journal_id
+#, fuzzy
 msgid "Payment Journal"
-msgstr ""
+msgstr "Diario de pagamento"
 
 #. module: sale_automatic_workflow
 #: model_terms:ir.ui.view,arch_db:sale_automatic_workflow.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Propagate the automatic workflow when a sale order is duplicated (this "
 "includes order splits)."
 msgstr ""
+"Propagar o fluxo automático cando se duplica un pedido de venda (isto inclúe "
+"as divisións de pedidos)."
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__register_payment
+#, fuzzy
 msgid "Register Payment"
-msgstr ""
+msgstr "Rexistrar pagamento"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__payment_filter_id
+#, fuzzy
 msgid "Register Payment Invoice Filter"
-msgstr ""
+msgstr "Filtro de rexistro de pagamento de facturas"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__sale_done
+#, fuzzy
 msgid "Sale Done"
-msgstr ""
+msgstr "Pedido feito"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__sale_done_filter_id
+#, fuzzy
 msgid "Sale Done Filter"
-msgstr ""
+msgstr "Filtro de pedido feito"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__sale_done_filter_domain
+#, fuzzy
 msgid "Sale Done Filter Domain"
-msgstr ""
+msgstr "Dominio do filtro de pedido feito"
 
 #. module: sale_automatic_workflow
 #: model:ir.model,name:sale_automatic_workflow.model_sale_workflow_process
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_account_bank_statement_line__workflow_process_id
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_account_move__workflow_process_id
+#, fuzzy
 msgid "Sale Workflow Process"
-msgstr ""
+msgstr "Proceso do fluxo de venda"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__property_journal_id
+#, fuzzy
 msgid "Sales Journal"
-msgstr ""
+msgstr "Diario de vendas"
 
 #. module: sale_automatic_workflow
 #: model:ir.model,name:sale_automatic_workflow.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__team_id
+#, fuzzy
 msgid "Sales Team"
-msgstr ""
+msgstr "Equipo de vendas"
 
 #. module: sale_automatic_workflow
 #: model:ir.model,name:sale_automatic_workflow.model_automatic_workflow_job
+#, fuzzy
 msgid ""
 "Scheduler that will play automatically the validation of invoices, "
 "pickings..."
 msgstr ""
+"Programador que executará automaticamente a validación de facturas, "
+"albarás..."
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__send_order_confirmation_mail
+#, fuzzy
 msgid "Send Order Confirmation Mail"
-msgstr ""
+msgstr "Enviar correo de confirmación do pedido"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,help:sale_automatic_workflow.field_sale_workflow_process__property_journal_id
+#, fuzzy
 msgid "Set default journal to use on invoice"
-msgstr ""
+msgstr "Estableza o diario predeterminado que se vai usar nas facturas"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,help:sale_automatic_workflow.field_sale_workflow_process__property_payment_journal_id
+#, fuzzy
 msgid "Set default journal to use on payment"
-msgstr ""
+msgstr "Definir o diario predeterminado que se vai usar no pagamento"
 
 #. module: sale_automatic_workflow
 #: model_terms:ir.ui.view,arch_db:sale_automatic_workflow.sale_workflow_process_view_form
+#, fuzzy
 msgid "Set selection based on a search filter:"
-msgstr ""
+msgstr "Establecer a selección baseada nun filtro de busca:"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__validate_invoice
+#, fuzzy
 msgid "Validate Invoice"
-msgstr ""
+msgstr "Validar factura"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__validate_invoice_filter_id
+#, fuzzy
 msgid "Validate Invoice Filter"
-msgstr ""
+msgstr "Filtro de validación de factura"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__validate_invoice_filter_domain
+#, fuzzy
 msgid "Validate Invoice Filter Domain"
-msgstr ""
+msgstr "Dominio do filtro de validación de facturas"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__validate_order
+#, fuzzy
 msgid "Validate Order"
-msgstr ""
+msgstr "Validar pedido"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,field_description:sale_automatic_workflow.field_sale_workflow_process__warning
+#, fuzzy
 msgid "Warning Message"
-msgstr ""
+msgstr "Mensaxe de advertencia"
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,help:sale_automatic_workflow.field_sale_workflow_process__send_order_confirmation_mail
+#, fuzzy
 msgid ""
 "When checked, after order confirmation, a confirmation email will be sent "
 "(if not already sent)."
 msgstr ""
+"Se está marcada, tras a confirmación do pedido enviarase un correo "
+"electrónico de confirmación (se non se enviou xa)."
 
 #. module: sale_automatic_workflow
 #: model:ir.model.fields,help:sale_automatic_workflow.field_sale_workflow_process__invoice_date_is_order_date
+#, fuzzy
 msgid "When checked, the invoice date will be the same than the order's date"
 msgstr ""
+"Cando está marcado, a data da factura será a mesma que a do pedido de venda"
 
 #. module: sale_automatic_workflow
 #: model_terms:ir.ui.view,arch_db:sale_automatic_workflow.sale_workflow_process_view_form
+#, fuzzy
 msgid "Workflow Options"
-msgstr ""
+msgstr "Opcións do fluxo"
 
 #. module: sale_automatic_workflow
 #. odoo-python
 #: code:addons/sale_automatic_workflow/models/sale_order.py:0
+#, fuzzy
 msgid "Workflow Warning"
-msgstr ""
+msgstr "Aviso do fluxo"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Modificado por última vez o"
