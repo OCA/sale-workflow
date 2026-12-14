@@ -9,17 +9,21 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestSaleOrderPriceRecalculation(BaseCommon):
+    # Groups of the user BaseCommon runs each test as
+    _test_user_groups = (
+        "sales_team.group_sale_manager",
+        "sale.group_discount_per_so_line",
+    )
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        # Enable group_discount_per_so_line for admin user
-        group = cls.env.ref("sale.group_discount_per_so_line")
-        group.user_ids = [Command.link(cls.env.user.id)]
         uom_id = cls.env.ref("uom.product_uom_kgm")
         cls.product = cls.env["product.product"].create(
             {
                 "name": "Jacket - Color: Black - Size: XL",
                 "uom_id": uom_id.id,
+                "list_price": 100.0,
             }
         )
         cls.pricelist = cls.env["product.pricelist"].create(
@@ -29,8 +33,9 @@ class TestSaleOrderPriceRecalculation(BaseCommon):
                     Command.create(
                         {
                             "applied_on": "3_global",
-                            "compute_price": "formula",
+                            "compute_price": "discount",
                             "base": "list_price",
+                            "price_discount": 10.0,
                         },
                     ),
                 ],
@@ -54,6 +59,27 @@ class TestSaleOrderPriceRecalculation(BaseCommon):
             "order_id": cls.sale_order.id,
         }
         cls.sale_order_line = cls.env["sale.order.line"].create(line_vals)
+
+    def test_price_recalculation(self):
+        self.sale_order_line.write({"price_unit": 150.0, "discount": 0.0})
+        self.assertEqual(self.sale_order_line.price_subtotal, 150.0)
+        self.sale_order.action_update_prices()
+        # List price 100.0 minus the 10% pricelist discount, whether the
+        # discount is shown on the line or already applied to the unit price
+        self.assertAlmostEqual(self.sale_order_line.price_subtotal, 90.0)
+        message = self.sale_order.message_ids[0]
+        self.assertIn("Product prices have been recomputed", message.body)
+        self.assertIn(self.pricelist.name, message.body)
+
+    def test_price_recalculation_without_pricelist(self):
+        self.sale_order.pricelist_id = False
+        self.sale_order_line.write({"price_unit": 150.0, "discount": 0.0})
+        self.sale_order.action_update_prices()
+        # Without pricelist, the product sales price applies
+        self.assertAlmostEqual(self.sale_order_line.price_subtotal, 100.0)
+        message = self.sale_order.message_ids[0]
+        self.assertIn("Product prices have been recomputed.", message.body)
+        self.assertNotIn(self.pricelist.name, message.body)
 
     def test_name_recalculation(self):
         self.sale_order_line.price_unit = 150.0

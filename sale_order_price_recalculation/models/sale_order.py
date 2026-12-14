@@ -11,6 +11,25 @@ from odoo import models
 class SaleOrder(models.Model):
     _inherit = "sale.order"
 
+    def action_update_prices(self):
+        """Recompute the prices of the order lines with the current pricelist.
+
+        Odoo 20.0 removed this action from core (the price update is now only
+        triggered by the pricelist onchange), so it is provided here to keep
+        the "Recalculate prices" button working.
+        """
+        for order in self:
+            order._recompute_prices()
+            if order.pricelist_id:
+                message = self.env._(
+                    "Product prices have been recomputed according to pricelist %s.",
+                    order.pricelist_id._get_html_link(),
+                )
+            else:
+                message = self.env._("Product prices have been recomputed.")
+            order.message_post(body=message)
+        return True
+
     def action_update_names(self):
         lines = self.mapped("order_line")
         lines._compute_name()
