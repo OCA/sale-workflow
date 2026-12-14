@@ -1,2 +1,4 @@
 - [Tecnativa](https://www.tecnativa.com):
   - Carlos Lopez
+- [ACSONE](https://www.acsone.eu):
+  - Stéphane Mangin \<<stephane.mangin@acsone.eu>\>
