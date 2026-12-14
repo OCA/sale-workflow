@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 15:58+0000\n"
+"PO-Revision-Date: 2026-12-14 15:31+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,20 +14,24 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_tier_validation
 #: model_terms:ir.ui.view,arch_db:sale_tier_validation.sale_config_settings_form_view
+#, fuzzy
 msgid "Block Printing of Unvalidated Quotations"
-msgstr ""
+msgstr "Bloquear a impresión de orzamentos non validados"
 
 #. module: sale_tier_validation
 #: model:ir.model.fields,help:sale_tier_validation.field_res_company__sale_report_print_block
 #: model:ir.model.fields,help:sale_tier_validation.field_res_config_settings__sale_report_print_block
 #: model_terms:ir.ui.view,arch_db:sale_tier_validation.sale_config_settings_form_view
+#, fuzzy
 msgid ""
 "Block the printing of the sale order report if the order is not validated."
 msgstr ""
+"Bloquea a impresión do informe do pedido de venda se o pedido non está "
+"validado."
 
 #. module: sale_tier_validation
 #: model:ir.model.fields,field_description:sale_tier_validation.field_sale_order__can_review
@@ -36,13 +40,15 @@ msgstr "Pode Revisar"
 
 #. module: sale_tier_validation
 #: model:ir.model,name:sale_tier_validation.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: sale_tier_validation
 #: model:ir.model,name:sale_tier_validation.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_tier_validation
 #: model:ir.model.fields,field_description:sale_tier_validation.field_sale_order__has_comment
@@ -51,8 +57,9 @@ msgstr "Ten Comentario"
 
 #. module: sale_tier_validation
 #: model:ir.model.fields,field_description:sale_tier_validation.field_sale_order__is_reevaluation_required
+#, fuzzy
 msgid "Is Reevaluation Required"
-msgstr ""
+msgstr "É necesaria a reavaliación"
 
 #. module: sale_tier_validation
 #: model_terms:ir.ui.view,arch_db:sale_tier_validation.view_sale_order_filter
@@ -77,9 +84,9 @@ msgstr "Seguinte revisión"
 #. module: sale_tier_validation
 #. odoo-python
 #: code:addons/sale_tier_validation/reports/sale_report.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Quotation printing is blocked until the order is approved."
-msgstr ""
+msgstr "A impresión do orzamento está bloqueada ata que se aprobe o pedido."
 
 #. module: sale_tier_validation
 #: model:ir.model.fields,field_description:sale_tier_validation.field_sale_order__rejected
@@ -103,14 +110,16 @@ msgstr "Sos validadas e preparadas para ser confirmadas"
 
 #. module: sale_tier_validation
 #: model:ir.model,name:sale_tier_validation.model_report_sale_report_saleorder
+#, fuzzy
 msgid "Sale Order Report"
-msgstr ""
+msgstr "Informe do pedido de venda"
 
 #. module: sale_tier_validation
 #: model:ir.model.fields,field_description:sale_tier_validation.field_res_company__sale_report_print_block
 #: model:ir.model.fields,field_description:sale_tier_validation.field_res_config_settings__sale_report_print_block
+#, fuzzy
 msgid "Sale Report Print Block"
-msgstr ""
+msgstr "Bloqueo de impresión do informe de venda"
 
 #. module: sale_tier_validation
 #: model:ir.model,name:sale_tier_validation.model_sale_order
