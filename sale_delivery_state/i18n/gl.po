@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 15:58+0000\n"
+"PO-Revision-Date: 2026-12-14 15:31+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_delivery_state
 #: model:ir.model.fields,help:sale_delivery_state.field_sale_order__force_delivery_state
@@ -27,13 +27,15 @@ msgstr ""
 
 #. module: sale_delivery_state
 #: model:ir.model,name:sale_delivery_state.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: sale_delivery_state
 #: model:ir.model,name:sale_delivery_state.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_delivery_state
 #: model:ir.model.fields,field_description:sale_delivery_state.field_sale_order__delivery_status
@@ -57,10 +59,14 @@ msgstr "Totalmente Entregado"
 
 #. module: sale_delivery_state
 #: model_terms:ir.ui.view,arch_db:sale_delivery_state.sale_delivery_state_res_config_settings_view_form
+#, fuzzy
 msgid ""
 "If active, sale order lines containing Service products will not be "
 "evaluated by default when determining the Delivery State."
 msgstr ""
+"Se está activo, as liñas de pedido de venda que conteñen produtos de tipo "
+"Servizo non se avaliarán de xeito predeterminado ao determinar o estado de "
+"entrega."
 
 #. module: sale_delivery_state
 #: model:ir.model.fields.selection,name:sale_delivery_state.selection__sale_order__delivery_status__pending
@@ -79,24 +85,28 @@ msgstr "Orde de venda"
 
 #. module: sale_delivery_state
 #: model:ir.model,name:sale_delivery_state.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_delivery_state
 #: model:ir.model.fields,field_description:sale_delivery_state.field_sale_order_line__skip_sale_delivery_state
+#, fuzzy
 msgid "Skip Delivery State"
-msgstr ""
+msgstr "Omitir o estado de entrega"
 
 #. module: sale_delivery_state
 #: model:ir.model.fields,field_description:sale_delivery_state.field_res_company__skip_service_sale_delivery_state
 #: model:ir.model.fields,field_description:sale_delivery_state.field_res_config_settings__skip_service_sale_delivery_state
+#, fuzzy
 msgid "Skip Service products for Sale Delivery State"
-msgstr ""
+msgstr "Omitir os produtos de tipo Servizo para o estado de entrega de venda"
 
 #. module: sale_delivery_state
 #: model:ir.model.fields.selection,name:sale_delivery_state.selection__sale_order__delivery_status__started
+#, fuzzy
 msgid "Started"
-msgstr ""
+msgstr "Iniciado"
 
 #. module: sale_delivery_state
 #: model_terms:ir.ui.view,arch_db:sale_delivery_state.view_order_form_inherit_delivery_state
