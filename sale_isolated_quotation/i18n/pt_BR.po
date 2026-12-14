@@ -102,3 +102,13 @@ msgstr "Pedido de venda"
 #: model_terms:ir.ui.view,arch_db:sale_isolated_quotation.view_order_form
 msgid "Send by Email"
 msgstr "Enviar por e-mail"
+
+#. module: sale_isolated_quotation
+#. odoo-python
+#: code:addons/sale_isolated_quotation/models/sale.py:0
+msgid ""
+"The customer accepted the quotation online. It stays a quotation until it is "
+"converted to an order."
+msgstr ""
+"O cliente aceitou a cotação pelo portal. Ela continua cotação até ser "
+"convertida em pedido."

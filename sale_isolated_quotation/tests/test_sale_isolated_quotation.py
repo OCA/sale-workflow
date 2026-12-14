@@ -71,6 +71,31 @@ class TestSaleIsolatedQuotation(TransactionCase):
             )
         )
 
+    def test_signed_quotation_stays_quotation(self):
+        """A quotation signed by the customer on the portal is not confirmed:
+        it stays a sent quotation and the salesperson converts it to an order.
+        """
+        self.quotation.write(
+            {
+                "signed_by": "Customer",
+                "order_line": [
+                    (0, 0, {"product_id": self.product.id, "product_uom_qty": 1})
+                ],
+            }
+        )
+        self.quotation._validate_order()
+        self.assertEqual(self.quotation.state, "sent")
+        self.assertEqual(self.quotation.quotation_state, "sent")
+        self.assertFalse(self.quotation.order_id)
+        self.assertIn(
+            "accepted the quotation online", str(self.quotation.message_ids[0].body)
+        )
+        self.quotation.action_convert_to_order()
+        self.assertEqual(self.quotation.quotation_state, "done")
+        order = self.quotation.order_id
+        order._validate_order()
+        self.assertEqual(order.state, "sale")
+
     def test_preview_quotation(self):
         action = self.quotation.action_preview_sale_order()
         self.assertEqual(action["type"], "ir.actions.act_url")

@@ -101,3 +101,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale_isolated_quotation.view_order_form
 msgid "Send by Email"
 msgstr ""
+
+#. module: sale_isolated_quotation
+#. odoo-python
+#: code:addons/sale_isolated_quotation/models/sale.py:0
+msgid ""
+"The customer accepted the quotation online. It stays a quotation until it is "
+"converted to an order."
+msgstr ""

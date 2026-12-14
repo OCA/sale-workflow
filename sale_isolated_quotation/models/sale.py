@@ -74,6 +74,34 @@ class SaleOrder(models.Model):
             self.action_lock()
         return self.open_duplicated_sale_order()
 
+    def _accept_quotation(self):
+        """The customer accepted the quotation online, by signature or payment.
+
+        A quotation is never confirmed: it stays a sent quotation, so that the
+        salesperson can still convert it to an order.
+        """
+        self.filtered(lambda quotation: quotation.state == "draft").write(
+            {"state": "sent"}
+        )
+        for quotation in self:
+            quotation.message_post(
+                body=_(
+                    "The customer accepted the quotation online. It stays a "
+                    "quotation until it is converted to an order."
+                ),
+                author_id=self.env.ref("base.partner_root").id,
+                subtype_xmlid="mail.mt_note",
+            )
+
+    def _validate_order(self):
+        """Accept the quotations instead of confirming them.
+
+        Called when the customer signs the quotation on the portal.
+        """
+        quotations = self.filtered(lambda order: not order.order_sequence)
+        quotations._accept_quotation()
+        return super(SaleOrder, self - quotations)._validate_order()
+
     def open_duplicated_sale_order(self):
         return {
             "name": _("Sales Order"),
