@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 15:58+0000\n"
+"PO-Revision-Date: 2026-12-14 15:31+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_triple_discount
 #: model_terms:ir.ui.view,arch_db:sale_triple_discount.report_saleorder_document_triple_discount
@@ -43,18 +43,21 @@ msgstr ""
 
 #. module: sale_triple_discount
 #: model:ir.model.fields,field_description:sale_triple_discount.field_sale_order_line__discount1
+#, fuzzy
 msgid "Disc1 %"
-msgstr ""
+msgstr "Desc. 1 %"
 
 #. module: sale_triple_discount
 #: model:ir.model.fields,field_description:sale_triple_discount.field_sale_order_line__discount2
+#, fuzzy
 msgid "Disc2 %"
-msgstr ""
+msgstr "Desc. 2 %"
 
 #. module: sale_triple_discount
 #: model:ir.model.fields,field_description:sale_triple_discount.field_sale_order_line__discount3
+#, fuzzy
 msgid "Disc3 %"
-msgstr ""
+msgstr "Desc. 3 %"
 
 #. module: sale_triple_discount
 #: model:ir.model.fields,field_description:sale_triple_discount.field_sale_order_line__discounting_type
@@ -96,8 +99,9 @@ msgstr ""
 #. module: sale_triple_discount
 #: model:ir.model.fields,field_description:sale_triple_discount.field_sale_order_line__discount
 #: model_terms:ir.ui.view,arch_db:sale_triple_discount.sale_order_triple_discount_form_view
+#, fuzzy
 msgid "Total discount"
-msgstr ""
+msgstr "Desconto total"
 
 #~ msgid "Disc. 2 (%)"
 #~ msgstr "Desconto. 2 (%)"
