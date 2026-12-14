@@ -6,24 +6,31 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 23:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_validity
 #: model_terms:ir.ui.view,arch_db:sale_validity.res_config_settings_view_form_sale_order_validity
+#, fuzzy
 msgid ""
 "<span class=\"o_form_label\" style=\"margin-left: 5px;\">\n"
 "                                Days\n"
 "                            </span>"
 msgstr ""
+"<span class=\"o_form_label\" style=\"margin-left: 5px;\">\n"
+"                                Días\n"
+"                            </span>"
 
 #. module: sale_validity
 #: model_terms:ir.ui.view,arch_db:sale_validity.res_config_settings_view_form_sale_order_validity
+#, fuzzy
 msgid ""
 "By default, the validity date of sale orders will be the\n"
 "                            date of the sale order plus the\n"
@@ -31,45 +38,63 @@ msgid ""
 "                            If the value of this field is 0, the sale orders will not\n"
 "                            have a validity date by default."
 msgstr ""
+"Por defecto, a data de validez dos pedidos de venda será a\n"
+"                            data do pedido máis o\n"
+"                            número de días definido neste campo.\n"
+"                            Se o valor deste campo é 0, os pedidos de venda "
+"non\n"
+"                            terán unha data de validez por defecto."
 
 #. module: sale_validity
 #: model:ir.model.fields,help:sale_validity.field_res_company__default_sale_order_validity_days
 #: model:ir.model.fields,help:sale_validity.field_res_config_settings__sale_order_default_validity_days
+#, fuzzy
 msgid ""
 "By default, the validity date of sale orders will be the date of the sale "
 "order plus the number of days defined in this field. If the value of this "
 "field is 0, the sale orders will not have a validity date by default."
 msgstr ""
+"Por defecto, a data de validez dos pedidos de venda será a data do pedido "
+"máis o número de días definido neste campo. Se o valor deste campo é 0, os "
+"pedidos de venda non terán unha data de validez por defecto."
 
 #. module: sale_validity
 #: model:ir.model,name:sale_validity.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: sale_validity
 #: model:ir.model,name:sale_validity.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_validity
 #: model:ir.model.fields,field_description:sale_validity.field_res_company__default_sale_order_validity_days
 #: model:ir.model.fields,field_description:sale_validity.field_res_config_settings__sale_order_default_validity_days
+#, fuzzy
 msgid "Default Validity of Sale Orders"
-msgstr ""
+msgstr "Validez predeterminada dos pedidos de venda"
 
 #. module: sale_validity
 #: model:ir.model.fields,field_description:sale_validity.field_sale_order__validity_date
+#, fuzzy
 msgid "Expiration"
-msgstr ""
+msgstr "Vencemento"
 
 #. module: sale_validity
 #: model:ir.model,name:sale_validity.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_validity
 #: model:ir.model.constraint,message:sale_validity.constraint_res_company_sale_order_validity_days_positive
+#, fuzzy
 msgid ""
 "The value of the field 'Default Validity Duration of Sale Orders' must be "
 "positive or 0."
 msgstr ""
+"O valor do campo 'Duración da validez predeterminada dos pedidos de venda' "
+"debe ser positivo ou 0."
