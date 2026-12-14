@@ -145,7 +145,7 @@
                     <button
                         invisible="line_ids"
                         class="btn-primary"
-                        icon="fa-refresh"
+                        icon="refresh"
                         name="generate_recommendations"
                         string="Get recommendations"
                         type="object"

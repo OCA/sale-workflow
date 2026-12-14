@@ -9,6 +9,11 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class RecommendationCase(BaseCommon):
+    _test_user_groups = (
+        "sales_team.group_sale_manager",
+        "product.group_product_manager",
+    )
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -48,6 +53,7 @@ class RecommendationCase(BaseCommon):
                 "type": "service",
                 "list_price": 25.00,
                 "categ_id": cls.cat_b.id,
+                "default_code": False,
             }
         )
         cls.prod_2 = cls.product_obj.create(
@@ -56,6 +62,7 @@ class RecommendationCase(BaseCommon):
                 "type": "service",
                 "list_price": 50.00,
                 "categ_id": cls.cat_b.id,
+                "default_code": False,
             }
         )
         cls.prod_3 = cls.product_obj.create(
@@ -102,6 +109,7 @@ class RecommendationCase(BaseCommon):
                 ],
             }
         )
+
         cls.order1.order_line[0].write({"price_unit": 24.50})
         cls.order1.order_line[1].write({"price_unit": 49.50})
         cls.order1.order_line[2].write({"price_unit": 74.50})
