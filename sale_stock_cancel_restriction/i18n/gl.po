@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 15:58+0000\n"
+"PO-Revision-Date: 2026-12-14 15:31+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,20 +14,26 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_stock_cancel_restriction
 #: model:ir.model.fields,help:sale_stock_cancel_restriction.field_stock_warehouse__restrict_sale_cancel_after_delivery
+#, fuzzy
 msgid ""
 "\n"
 "    If set, will block cancellation of sale orders if any delivery is done.\n"
 "    Otherwise, it will block cancellation when any transfer is done.\n"
 msgstr ""
+"\n"
+"    Se se define, bloqueará a cancelación dos pedidos de venda se se "
+"realizou algunha entrega.\n"
+"    Se non, bloqueará a cancelación cando se realice algún traslado.\n"
 
 #. module: sale_stock_cancel_restriction
 #: model:ir.model.fields,field_description:sale_stock_cancel_restriction.field_stock_warehouse__restrict_sale_cancel_after_delivery
+#, fuzzy
 msgid "Restrict Sale Cancel After Delivery"
-msgstr ""
+msgstr "Restrinxir a cancelación de vendas despois da entrega"
 
 #. module: sale_stock_cancel_restriction
 #: model:ir.model,name:sale_stock_cancel_restriction.model_sale_order
@@ -36,5 +42,6 @@ msgstr "Pedido de venda"
 
 #. module: sale_stock_cancel_restriction
 #: model:ir.model,name:sale_stock_cancel_restriction.model_stock_warehouse
+#, fuzzy
 msgid "Warehouse"
-msgstr ""
+msgstr "Almacén"
