@@ -6,341 +6,415 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_res_company__allow_sale_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order__allow_sale_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line__allow_sale_multi_warehouse
+#, fuzzy
 msgid "Allow Sale Multi Warehouse"
-msgstr ""
+msgstr "Permitir varios almacéns nos pedidos de venda"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_stock_warehouse__alternative_warehouse_ids
+#, fuzzy
 msgid "Alternative Warehouses"
-msgstr ""
+msgstr "Almacéns alternativos"
 
 #. module: sale_order_line_multi_warehouse
 #. odoo-python
 #: code:addons/sale_order_line_multi_warehouse/models/sale_order_line.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Amount for sale order line with product %(product)s could not be reduced "
 "when automatically adjusting quantitiy as no warehouse line could be "
 "selected."
 msgstr ""
+"Non se puido reducir o importe da liña do pedido de venda co produto %"
+"(product)s ao axustar automaticamente a cantidade, xa que non se puido "
+"seleccionar ningunha liña de almacén."
 
 #. module: sale_order_line_multi_warehouse
 #: model_terms:ir.ui.view,arch_db:sale_order_line_multi_warehouse.so_multi_warehouse_change_wizard_view
+#, fuzzy
 msgid ""
 "Are you sure? Some warehouse distribution lines' warehouses might be "
 "updated."
 msgstr ""
+"Está seguro? Os almacéns dalgunhas liñas de distribución de almacén poderían "
+"actualizarse."
 
 #. module: sale_order_line_multi_warehouse
 #: model_terms:ir.ui.view,arch_db:sale_order_line_multi_warehouse.so_multi_warehouse_change_wizard_view
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: sale_order_line_multi_warehouse
 #: model_terms:ir.ui.view,arch_db:sale_order_line_multi_warehouse.so_line_multi_warehouse_view_order_form
 #: model_terms:ir.ui.view,arch_db:sale_order_line_multi_warehouse.so_multi_warehouse_change_wizard_view
+#, fuzzy
 msgid "Change Warehouse"
-msgstr ""
+msgstr "Cambiar almacén"
 
 #. module: sale_order_line_multi_warehouse
 #: model_terms:ir.ui.view,arch_db:sale_order_line_multi_warehouse.so_multi_warehouse_change_wizard_view
+#, fuzzy
 msgid "Check Incompatibilities"
-msgstr ""
+msgstr "Comprobar incompatibilidades"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model,name:sale_order_line_multi_warehouse.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model,name:sale_order_line_multi_warehouse.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__create_uid
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_line_wizard__create_uid
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__create_date
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_line_wizard__create_date
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_line_wizard__sale_order_line_warehouse_id
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_wizard__current_warehouse_id
+#, fuzzy
 msgid "Current Warehouse"
-msgstr ""
+msgstr "Almacén actual"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,help:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__qty_forecast_uom_id
+#, fuzzy
 msgid "Default unit of measure used for all stock operations."
 msgstr ""
+"Unidade de medida predeterminada utilizada para todas as operacións de "
+"existencias."
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__display_name
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_line_wizard__display_name
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__qty_forecast
+#, fuzzy
 msgid "Forecast Qty."
-msgstr ""
+msgstr "Cant. prevista"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__qty_forecast_uom_id
+#, fuzzy
 msgid "Forecast Qty. UoM"
-msgstr ""
+msgstr "UdM da cant. prevista"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_wizard__has_incompatibilities
+#, fuzzy
 msgid "Has Incompatibilities"
-msgstr ""
+msgstr "Ten incompatibilidades"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__id
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_line_wizard__id
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: sale_order_line_multi_warehouse
 #: model_terms:ir.ui.view,arch_db:sale_order_line_multi_warehouse.so_multi_warehouse_change_wizard_view
+#, fuzzy
 msgid "Incompatibilities"
-msgstr ""
+msgstr "Incompatibilidades"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse____last_update
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_line_wizard____last_update
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_wizard____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__write_uid
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_line_wizard__write_uid
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__write_date
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_line_wizard__write_date
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__move_ids
+#, fuzzy
 msgid "Moves"
-msgstr ""
+msgstr "Movementos"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_res_config_settings__allow_sale_multi_warehouse
+#, fuzzy
 msgid "Multi Warehouse in Sale Orders"
-msgstr ""
+msgstr "Varios almacéns nos pedidos de venda"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_wizard__new_warehouse_id
+#, fuzzy
 msgid "New Warehouse"
-msgstr ""
+msgstr "Novo almacén"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields.selection,name:sale_order_line_multi_warehouse.selection__so_multi_warehouse_change_wizard__has_incompatibilities__no
+#, fuzzy
 msgid "No"
-msgstr ""
+msgstr "Non"
 
 #. module: sale_order_line_multi_warehouse
 #: model_terms:ir.ui.view,arch_db:sale_order_line_multi_warehouse.so_multi_warehouse_change_wizard_view
+#, fuzzy
 msgid ""
 "No incompatibility found in sale order lines warehouse assignments with the "
 "warehouse selected in the \"New Warehouse\" field. It is totally safe to "
 "proceed as no changes in sale order lines warehouse assignments warehouses "
 "will be applied."
 msgstr ""
+"Non se atopou ningunha incompatibilidade nas asignacións de almacén das "
+"liñas do pedido de venda co almacén seleccionado no campo \"Novo almacén\". "
+"É totalmente seguro continuar, xa que non se aplicarán cambios nos almacéns "
+"das asignacións de almacén das liñas do pedido de venda."
 
 #. module: sale_order_line_multi_warehouse
 #. odoo-python
 #: code:addons/sale_order_line_multi_warehouse/models/sale_order_line.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Only one warehouse per line allowed"
-msgstr ""
+msgstr "Só se permite un almacén por liña"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__product_id
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_line_wizard__product_id
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line__qty_assigned_to_warehouse
+#, fuzzy
 msgid "Qty. Assigned to Warehouses"
-msgstr ""
+msgstr "Cant. asignada aos almacéns"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__qty_delivered
+#, fuzzy
 msgid "Qty. Delivered"
-msgstr ""
+msgstr "Cant. entregada"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__product_uom_qty
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_line_wizard__product_uom_qty
+#, fuzzy
 msgid "Quantity"
-msgstr ""
+msgstr "Cantidade"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line__sale_order_line_warehouse_ids
+#, fuzzy
 msgid "SO Line Warehouses"
-msgstr ""
+msgstr "Almacéns da liña do pedido de venda"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_line_wizard__so_multi_warehouse_change_wizard_id
+#, fuzzy
 msgid "SO Multi Warehouse Change Wizard"
-msgstr ""
+msgstr "Asistente de cambio de varios almacéns do pedido de venda"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_wizard__sale_order_id
+#, fuzzy
 msgid "Sale Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__order_line_id
+#, fuzzy
 msgid "Sale Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model,name:sale_order_line_multi_warehouse.model_sale_order_line_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_stock_move__sale_order_line_warehouse_id
+#, fuzzy
 msgid "Sale Order Line Warehouse"
-msgstr ""
+msgstr "Almacén da liña do pedido de venda"
 
 #. module: sale_order_line_multi_warehouse
 #: model_terms:ir.ui.view,arch_db:sale_order_line_multi_warehouse.so_line_multi_warehouse_res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Sale Order Lines can be split into multiple pickings, depending on the "
 "selected warehouse."
 msgstr ""
+"As liñas do pedido de venda pódense dividir en varios albarás, segundo o "
+"almacén seleccionado."
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model,name:sale_order_line_multi_warehouse.model_so_multi_warehouse_change_line_wizard
+#, fuzzy
 msgid "Sale Order Multi Warehouse Change Line Wizard"
-msgstr ""
+msgstr "Asistente de liñas de cambio de varios almacéns do pedido de venda"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model,name:sale_order_line_multi_warehouse.model_so_multi_warehouse_change_wizard
+#, fuzzy
 msgid "Sale Order Multi Warehouse Change Wizard"
-msgstr ""
+msgstr "Asistente de cambio de varios almacéns do pedido de venda"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model,name:sale_order_line_multi_warehouse.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model,name:sale_order_line_multi_warehouse.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_wizard__so_multi_warehouse_change_line_ids
+#, fuzzy
 msgid "So Multi Warehouse Change Line"
-msgstr ""
+msgstr "Liña de cambio de varios almacéns do pedido de venda"
 
 #. module: sale_order_line_multi_warehouse
 #. odoo-python
 #: code:addons/sale_order_line_multi_warehouse/models/sale_order.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Some sale order line assignment lines are not compatible with the selected "
 "warehouse. Quotation %(order)s could not be validated."
 msgstr ""
+"Algunhas liñas de asignación das liñas do pedido de venda non son "
+"compatibles co almacén seleccionado. Non se puido validar o orzamento %"
+"(order)s."
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model,name:sale_order_line_multi_warehouse.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model,name:sale_order_line_multi_warehouse.model_stock_rule
+#, fuzzy
 msgid "Stock Rule"
-msgstr ""
+msgstr "Regra de inventario"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order__suitable_warehouse_ids
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line__suitable_warehouse_ids
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__suitable_warehouse_ids
+#, fuzzy
 msgid "Suitable Warehouses"
-msgstr ""
+msgstr "Almacéns axeitados"
 
 #. module: sale_order_line_multi_warehouse
 #: model_terms:ir.ui.view,arch_db:sale_order_line_multi_warehouse.so_multi_warehouse_change_wizard_view
+#, fuzzy
 msgid ""
 "The following warehouse distribution lines have incompatible warehouses with"
 " the new one. If the warehouse is changed, these lines' warehouses will be "
 "updated to the new warehouse."
 msgstr ""
+"As seguintes liñas de distribución de almacén teñen almacéns incompatibles "
+"co novo. Se se cambia o almacén, os almacéns destas liñas actualizaranse ao "
+"novo almacén."
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_line_wizard__product_uom_id
+#, fuzzy
 msgid "Unit Of Measure"
-msgstr ""
+msgstr "Unidade de medida"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__product_uom_id
+#, fuzzy
 msgid "UoM"
-msgstr ""
+msgstr "UdM"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model,name:sale_order_line_multi_warehouse.model_stock_warehouse
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_sale_order_line_warehouse__warehouse_id
 #: model:ir.model.fields,field_description:sale_order_line_multi_warehouse.field_so_multi_warehouse_change_line_wizard__warehouse_id
+#, fuzzy
 msgid "Warehouse"
-msgstr ""
+msgstr "Almacén"
 
 #. module: sale_order_line_multi_warehouse
 #. odoo-python
 #: code:addons/sale_order_line_multi_warehouse/models/sale_order_line.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Warehouse Distribution"
-msgstr ""
+msgstr "Distribución de almacén"
 
 #. module: sale_order_line_multi_warehouse
 #: model_terms:ir.ui.view,arch_db:sale_order_line_multi_warehouse.sale_order_line_warehouse_view
+#, fuzzy
 msgid "Warehouse Lines"
-msgstr ""
+msgstr "Liñas de almacén"
 
 #. module: sale_order_line_multi_warehouse
 #. odoo-python
 #: code:addons/sale_order_line_multi_warehouse/wizard/so_multi_warehouse_change_wizard.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Warehouse cannot be changed as sale order is in %(state)s state."
 msgstr ""
+"O almacén non se pode cambiar xa que o pedido de venda está no estado %"
+"(state)s."
 
 #. module: sale_order_line_multi_warehouse
 #: model_terms:ir.ui.view,arch_db:sale_order_line_multi_warehouse.so_line_multi_warehouse_view_order_form
+#, fuzzy
 msgid "Warehouses"
-msgstr ""
+msgstr "Almacéns"
 
 #. module: sale_order_line_multi_warehouse
 #: model:ir.model.fields.selection,name:sale_order_line_multi_warehouse.selection__so_multi_warehouse_change_wizard__has_incompatibilities__yes
+#, fuzzy
 msgid "Yes"
-msgstr ""
+msgstr "Si"
