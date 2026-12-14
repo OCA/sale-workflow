@@ -6,147 +6,175 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 23:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard__begin_date
+#, fuzzy
 msgid "Begin Date"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: sale_order_recurrence
 #: model_terms:ir.ui.view,arch_db:sale_order_recurrence.view_sale_order_recurrence_wizard_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard__create_uid
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard_date_line__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard__create_date
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard_date_line__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard_date_line__commitment_date
+#, fuzzy
 msgid "Delivery Date"
-msgstr ""
+msgstr "Data de entrega"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard__display_name
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard_date_line__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: sale_order_recurrence
 #: model_terms:ir.ui.view,arch_db:sale_order_recurrence.view_sale_order_recurrence_wizard_form
+#, fuzzy
 msgid "Duplicate"
-msgstr ""
+msgstr "Duplicar"
 
 #. module: sale_order_recurrence
 #: model_terms:ir.ui.view,arch_db:sale_order_recurrence.view_sale_order_recurrence_wizard_form
+#, fuzzy
 msgid "Duplicate and Open"
-msgstr ""
+msgstr "Duplicar e abrir"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard__id
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard_date_line__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard__include_current_date
+#, fuzzy
 msgid "Include Current Date"
-msgstr ""
+msgstr "Incluír a data actual"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard____last_update
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard_date_line____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard__write_uid
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard_date_line__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard__write_date
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard_date_line__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields.selection,name:sale_order_recurrence.selection__sale_order_recurrence_wizard__recurrence_type__month
+#, fuzzy
 msgid "Monthly"
-msgstr ""
+msgstr "Mensualmente"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard__date_line_ids
+#, fuzzy
 msgid "New Dates"
-msgstr ""
+msgstr "Novas datas"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard__partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard__recurrence_duration
+#, fuzzy
 msgid "Recurrence Duration"
-msgstr ""
+msgstr "Duración da recorrencia"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard__recurrence_type
+#, fuzzy
 msgid "Recurrence Type"
-msgstr ""
+msgstr "Tipo de recorrencia"
 
 #. module: sale_order_recurrence
 #: model:ir.actions.act_window,name:sale_order_recurrence.action_sale_order_recurrence_wizard
+#, fuzzy
 msgid "Recurrence Wizard"
-msgstr ""
+msgstr "Asistente de recorrencia"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard__order_id
+#, fuzzy
 msgid "Sale Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_order_recurrence
 #: model:ir.model,name:sale_order_recurrence.model_sale_order_recurrence_wizard
+#, fuzzy
 msgid "Sale Order Duplication Wizard"
-msgstr ""
+msgstr "Asistente de duplicación de pedidos de venda"
 
 #. module: sale_order_recurrence
 #: model:ir.model,name:sale_order_recurrence.model_sale_order_recurrence_wizard_date_line
+#, fuzzy
 msgid "Sale Order Duplication Wizard Line"
-msgstr ""
+msgstr "Liña do asistente de duplicación de pedidos de venda"
 
 #. module: sale_order_recurrence
 #: model_terms:ir.ui.view,arch_db:sale_order_recurrence.view_sale_order_recurrence_wizard_form
+#, fuzzy
 msgid "Sale to duplicate"
-msgstr ""
+msgstr "Venda para duplicar"
 
 #. module: sale_order_recurrence
 #: model_terms:ir.ui.view,arch_db:sale_order_recurrence.view_sale_order_recurrence_wizard_form
+#, fuzzy
 msgid "Settings"
-msgstr ""
+msgstr "Axustes"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields.selection,name:sale_order_recurrence.selection__sale_order_recurrence_wizard__recurrence_type__week
+#, fuzzy
 msgid "Weekly"
-msgstr ""
+msgstr "Semanalmente"
 
 #. module: sale_order_recurrence
 #: model:ir.model.fields,field_description:sale_order_recurrence.field_sale_order_recurrence_wizard_date_line__wizard_id
+#, fuzzy
 msgid "Wizard"
-msgstr ""
+msgstr "Asistente"
