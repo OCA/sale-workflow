@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <template
         id="report_saleorder_document_sequence"
@@ -13,7 +13,7 @@
             </th>
         </xpath>
         <xpath
-            expr="//tbody[hasclass('sale_tbody')]//td[@name='td_product_name']/span[@t-field='line.name']/.."
+            expr="//tbody[hasclass('sale_tbody')]//td[@name='td_product_name']"
             position="before"
         >
             <td name="td_visible_sequence">

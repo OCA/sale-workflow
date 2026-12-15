@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="view_order_form" model="ir.ui.view">
         <field name="name">sale.order.form</field>
@@ -11,7 +11,7 @@
                 >{'default_sequence': max_line_sequence}</attribute>
             </field>
             <xpath
-                expr="//field[@name='order_line']/list/field[@name='product_id']"
+                expr="//field[@name='order_line']/list/column[@name='product_and_description']"
                 position="before"
             >
                 <field name="visible_sequence" string="#" optional="show" />
