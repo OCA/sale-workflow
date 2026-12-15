@@ -6,32 +6,38 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_order_archive
 #: model:ir.model.fields,field_description:sale_order_archive.field_sale_order__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: sale_order_archive
 #: model_terms:ir.ui.view,arch_db:sale_order_archive.sale_order_archive_form_view
 #: model_terms:ir.ui.view,arch_db:sale_order_archive.sale_order_archive_search_view
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: sale_order_archive
 #. odoo-python
 #: code:addons/sale_order_archive/models/sale_order.py:0
+#, fuzzy
 msgid "Only 'Locked' or 'Canceled' orders can be archived"
-msgstr ""
+msgstr "Só se poden arquivar os pedidos 'Bloqueados' ou 'Cancelados'"
 
 #. module: sale_order_archive
 #: model:ir.model,name:sale_order_archive.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
