@@ -6,41 +6,49 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_mrp_bom
 #: model:res.groups,name:sale_mrp_bom.sale_mrp_bom_group
+#, fuzzy
 msgid "Allows to define a BOM on sale order lines"
-msgstr ""
+msgstr "Permite definir unha lista de materiais nas liñas dos pedidos de venda"
 
 #. module: sale_mrp_bom
 #: model:ir.model.fields,field_description:sale_mrp_bom.field_sale_order_line__bom_id
+#, fuzzy
 msgid "BoM"
-msgstr ""
+msgstr "LdM"
 
 #. module: sale_mrp_bom
 #. odoo-python
 #: code:addons/sale_mrp_bom/models/sale_order_line.py:0
+#, fuzzy
 msgid "Please select a BoM that matches the product %(product)s"
-msgstr ""
+msgstr "Seleccione unha lista de materiais que coincida co produto %(product)s"
 
 #. module: sale_mrp_bom
 #: model:ir.model,name:sale_mrp_bom.model_procurement_group
+#, fuzzy
 msgid "Procurement Group"
-msgstr ""
+msgstr "Grupo de abastecemento"
 
 #. module: sale_mrp_bom
 #: model:ir.model,name:sale_mrp_bom.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_mrp_bom
 #: model:ir.model,name:sale_mrp_bom.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
