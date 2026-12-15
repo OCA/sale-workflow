@@ -6,37 +6,46 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_team_payment_term
 #: model:ir.model.fields,field_description:sale_team_payment_term.field_sale_order__payment_term_id
+#, fuzzy
 msgid "Payment Terms"
-msgstr ""
+msgstr "Condicións de pagamento"
 
 #. module: sale_team_payment_term
 #: model:ir.model.fields,field_description:sale_team_payment_term.field_crm_team__team_payment_term_id
+#, fuzzy
 msgid "Payment term"
-msgstr ""
+msgstr "Condicións de pagamento"
 
 #. module: sale_team_payment_term
 #: model:ir.model,name:sale_team_payment_term.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_team_payment_term
 #: model:ir.model,name:sale_team_payment_term.model_crm_team
+#, fuzzy
 msgid "Sales Team"
-msgstr ""
+msgstr "Equipo de vendas"
 
 #. module: sale_team_payment_term
 #: model:ir.model.fields,help:sale_team_payment_term.field_crm_team__team_payment_term_id
+#, fuzzy
 msgid ""
 "This payment method will be used if none is indicated on the customer "
 "profil, and will apply on sale orders and invoices."
 msgstr ""
+"Este método de pagamento usarase se non se indica ningún no perfil do "
+"cliente, e aplicarase aos pedidos de venda e ás facturas."
