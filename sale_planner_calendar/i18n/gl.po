@@ -6,136 +6,167 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_kanban
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-dollar\"/>\n"
 "                                            <span>Order</span>"
 msgstr ""
+"<i class=\"fa fa-dollar\"/>\n"
+"                                            <span>Pedido</span>"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\">Invoices</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Facturas</span>"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_partner_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\">Planner</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Rutero</span>"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\">Sales</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Vendas</span>"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\">Subtotal</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Base impoñible</span>"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_rating_form
+#, fuzzy
 msgid "Accept"
-msgstr ""
+msgstr "Aceptar"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__advanced_cycle
+#, fuzzy
 msgid "Advanced Cycle"
-msgstr ""
+msgstr "Ciclo avanzado"
 
 #. module: sale_planner_calendar
 #. odoo-python
 #: code:addons/sale_planner_calendar/models/sale_planner_calendar_summary.py:0
+#, fuzzy
 msgid ""
 "Already exists a summary with same user, date and event type\n"
 "Access with 'Sale planner calendar summary' menu option"
 msgstr ""
+"Xa existe un resumo para o mesmo usuario, día e tipo de evento\n"
+"Acceda coa opción de menú 'Resumos de rutero'"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_form
+#, fuzzy
 msgid "Amount"
-msgstr ""
+msgstr "Importe"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_change_hour_form
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_issue_form
+#, fuzzy
 msgid "Apply"
-msgstr ""
+msgstr "Aplicar"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_reassign_wiz
+#, fuzzy
 msgid "Apply changes"
-msgstr ""
+msgstr "Aplicar cambios"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__assign_new_salesperson_to_partner
+#, fuzzy
 msgid "Assign New Salesperson To Partner"
-msgstr ""
+msgstr "Asignar un novo comercial ao cliente"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_reassign_wiz
+#, fuzzy
 msgid "Assign new values to selected lines"
-msgstr ""
+msgstr "Asignar novos valores nas liñas seleccionadas"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.res_config_settings_view_form
+#, fuzzy
 msgid "Backward days to search documents to update subscriptions"
 msgstr ""
+"Días anteriores para a procura de documentos aos que actualizar as "
+"subscricións"
 
 #. module: sale_planner_calendar
 #: model:ir.model,name:sale_planner_calendar.model_calendar_attendee
+#, fuzzy
 msgid "Calendar Attendee Information"
-msgstr ""
+msgstr "Información do calendario de asistentes"
 
 #. module: sale_planner_calendar
 #: model:ir.model,name:sale_planner_calendar.model_calendar_event
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_line_wiz__calendar_event_id
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_wizard__calendar_event_ids
+#, fuzzy
 msgid "Calendar Event"
-msgstr ""
+msgstr "Evento de calendario"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__calendar_issue_type_id
+#, fuzzy
 msgid "Calendar Issue Type"
-msgstr ""
+msgstr "Tipo de incidencia do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__calendar_summary_id
+#, fuzzy
 msgid "Calendar Summary"
-msgstr ""
+msgstr "Resumo do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_res_config_settings__sale_planner_calendar_max_duration
+#, fuzzy
 msgid "Calendar event max duration"
-msgstr ""
+msgstr "Duración máxima do evento do calendario"
 
 #. module: sale_planner_calendar
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_calendar_event_root
+#, fuzzy
 msgid "Calendar events"
-msgstr ""
+msgstr "Eventos do calendario"
 
 #. module: sale_planner_calendar
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_sale_planner_calendar_root
+#, fuzzy
 msgid "Calendar planner"
-msgstr ""
+msgstr "Rutero"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_change_hour_form
@@ -144,87 +175,104 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_rating_form
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_reassign_wiz
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_wizard
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__calendar_event__sale_planner_state__cancel
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_summary__state__cancel
+#, fuzzy
 msgid "Cancelled"
-msgstr ""
+msgstr "Cancelado"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__categ_icons
+#, fuzzy
 msgid "Categ Icons"
-msgstr ""
+msgstr "Iconas de categorías"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_kanban
+#, fuzzy
 msgid "Change calendar event status by adding a previous rating"
 msgstr ""
+"Cambiar o estado dun evento do calendario engadindo unha valoración anterior"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_kanban
+#, fuzzy
 msgid "Change hour"
-msgstr ""
+msgstr "Cambiar a hora"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__partner_city
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_kanban
+#, fuzzy
 msgid "City"
-msgstr ""
+msgstr "Cidade"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_kanban
+#, fuzzy
 msgid "Clock"
-msgstr ""
+msgstr "Reloxo"
 
 #. module: sale_planner_calendar
 #: model:sale.planner.calendar.issue.type,name:sale_planner_calendar.event_planner_issue_type_close
+#, fuzzy
 msgid "Closed"
-msgstr ""
+msgstr "Pechado"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__comment
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__comment
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_form
+#, fuzzy
 msgid "Comment"
-msgstr ""
+msgstr "Comentario"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_kanban
+#, fuzzy
 msgid "Commercial name"
-msgstr ""
+msgstr "Nome comercial"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__partner_commercial_name
+#, fuzzy
 msgid "Commercial partner name"
-msgstr ""
+msgstr "Nome da entidade comercial"
 
 #. module: sale_planner_calendar
 #: model:ir.model,name:sale_planner_calendar.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: sale_planner_calendar
 #: model:ir.model,name:sale_planner_calendar.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_planner_calendar
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_calendar_event_configuration_root
+#, fuzzy
 msgid "Configuration"
-msgstr ""
+msgstr "Configuración"
 
 #. module: sale_planner_calendar
 #: model:ir.model,name:sale_planner_calendar.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_issue_type__create_uid
@@ -232,8 +280,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__create_uid
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__create_uid
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_issue_type__create_date
@@ -241,34 +290,40 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__create_date
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__create_date
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__sale_planner_currency_id
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__currency_id
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: sale_planner_calendar
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_sale_planner_calendar_customers
+#, fuzzy
 msgid "Customers"
-msgstr ""
+msgstr "Clientes"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__cycle_number
+#, fuzzy
 msgid "Cycle Number"
-msgstr ""
+msgstr "Número de ciclos"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__cycle_skip
+#, fuzzy
 msgid "Cycle Skip"
-msgstr ""
+msgstr "Saltar ciclos"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__date
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_issue_type__display_name
@@ -276,13 +331,15 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__display_name
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__display_name
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_form
+#, fuzzy
 msgid "Documents"
-msgstr ""
+msgstr "Documentos"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__calendar_event__sale_planner_state__done
@@ -290,152 +347,182 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_form
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_search
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_form
+#, fuzzy
 msgid "Done"
-msgstr ""
+msgstr "Feito"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_kanban
+#, fuzzy
 msgid "Due"
-msgstr ""
+msgstr "Adeudado"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__invoice_date_due
+#, fuzzy
 msgid "Due Date"
-msgstr ""
+msgstr "Data de vencemento"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event_type__duration
+#, fuzzy
 msgid "Duration"
-msgstr ""
+msgstr "Duración"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_form
+#, fuzzy
 msgid "Effective"
-msgstr ""
+msgstr "Eficaz"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__event_done_count
+#, fuzzy
 msgid "Event Done Count"
-msgstr ""
+msgstr "Conta de eventos realizados"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__event_effective_count
+#, fuzzy
 msgid "Event Effective Count"
-msgstr ""
+msgstr "Conta de eventos efectivos"
 
 #. module: sale_planner_calendar
 #: model:ir.model,name:sale_planner_calendar.model_calendar_event_type
+#, fuzzy
 msgid "Event Meeting Type"
-msgstr ""
+msgstr "Tipo de reunión"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__event_off_planning_count
+#, fuzzy
 msgid "Event Off Planning Count"
-msgstr ""
+msgstr "Conta de eventos non planificados"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_line_wiz__event_start
+#, fuzzy
 msgid "Event Start"
-msgstr ""
+msgstr "Inicio do evento"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__event_total_count
+#, fuzzy
 msgid "Event Total Count"
-msgstr ""
+msgstr "Conta total de eventos"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_res_company__sale_planner_done_on_sale_confirm
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_res_config_settings__sale_planner_done_on_sale_confirm
+#, fuzzy
 msgid "Event done when confirm sale"
-msgstr ""
+msgstr "Evento completado ao confirmar a venda"
 
 #. module: sale_planner_calendar
 #: model:ir.actions.server,name:sale_planner_calendar.action_sale_planner_calendar_summary_today
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_sale_planner_calendar_summary_today
+#, fuzzy
 msgid "Event planner summary today"
-msgstr ""
+msgstr "Resumo para hoxe"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__event_type_id
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__event_type_id
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_wizard__event_type_id
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_search
+#, fuzzy
 msgid "Event type"
-msgstr ""
+msgstr "Tipo de evento"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_form
+#, fuzzy
 msgid "Events"
-msgstr ""
+msgstr "Eventos"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_reassign_wiz
+#, fuzzy
 msgid "Events to update"
-msgstr ""
+msgstr "Eventos a actualizar"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_reassign_wiz
+#, fuzzy
 msgid "Fill events from filter values"
-msgstr ""
+msgstr "Encher eventos a partir dos valores de filtrado"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_reassign_wiz
+#, fuzzy
 msgid "Filter values"
-msgstr ""
+msgstr "Valores de filtrado"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,help:sale_planner_calendar.field_calendar_event_type__icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,help:sale_planner_calendar.field_sale_planner_calendar_reassign_line_wiz__new_event_categ_ids
 #: model:ir.model.fields,help:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__new_event_categ_ids
+#, fuzzy
 msgid ""
 "Forces new tags for the specified period. Leave empty to keep current tags."
 msgstr ""
+"Forzar novas etiquetas para o período especificado. Deixar baleiro para "
+"manter as etiquetas actuais."
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.res_config_settings_view_form
+#, fuzzy
 msgid "Forward months to create calendar events"
-msgstr ""
+msgstr "Meses posteriores para crear eventos de calendario"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_reassign_wiz__week_list__fri
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_wizard__week_list__fri
+#, fuzzy
 msgid "Friday"
-msgstr ""
+msgstr "Venres"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_search
+#, fuzzy
 msgid "Future"
-msgstr ""
+msgstr "Futuro"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_search
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__hour
+#, fuzzy
 msgid "Hour"
-msgstr ""
+msgstr "Hora"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_issue_type__id
@@ -443,87 +530,107 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__id
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__id
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event_type__icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,help:sale_planner_calendar.field_sale_planner_calendar_summary__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,help:sale_planner_calendar.field_sale_planner_calendar_summary__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_reassign_wiz
+#, fuzzy
 msgid ""
 "If the new end field is set, in addition to creating the recurring event assigned to the new commercial,\n"
 "                                a new recurring event will be created from the end date associated with the current commercial."
 msgstr ""
+"Se o campo novo fin está establecido, ademais de crear o evento recorrente "
+"asignado ao novo comercial,\n"
+"                                crearase un novo evento recorrente a partir "
+"da data fin asociado ao comercial actual."
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_kanban
+#, fuzzy
 msgid "Info"
-msgstr ""
+msgstr "Información"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__invoice_amount_residual
+#, fuzzy
 msgid "Invoice amount due"
-msgstr ""
+msgstr "Importe debido"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_kanban
+#, fuzzy
 msgid "Invoices"
-msgstr ""
+msgstr "Facturas"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__is_base_recurrent_event
+#, fuzzy
 msgid "Is Base Recurrent Event"
-msgstr ""
+msgstr "É evento recorrente base"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__is_dynamic_end_date
+#, fuzzy
 msgid "Is Dynamic End Date"
-msgstr ""
+msgstr "É data final dinámica"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_res_partner__is_sale_planner_contact
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_res_users__is_sale_planner_contact
+#, fuzzy
 msgid "Is Sale Planner Contact"
-msgstr ""
+msgstr "Contacto rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,help:sale_planner_calendar.field_calendar_event__target_partner_id
+#, fuzzy
 msgid "Is the partner used in planner"
-msgstr ""
+msgstr "O contacto úsase no rutero"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_kanban
+#, fuzzy
 msgid "Issue"
-msgstr ""
+msgstr "Incidencia"
 
 #. module: sale_planner_calendar
 #: model:ir.actions.act_window,name:sale_planner_calendar.action_sale_planner_calendar_issue_type
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_sale_planner_calendar_issue_type
+#, fuzzy
 msgid "Issue types"
-msgstr ""
+msgstr "Tipos de incidencias"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_form
+#, fuzzy
 msgid "Issues"
-msgstr ""
+msgstr "Incidencias"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_issue_type__write_uid
@@ -531,8 +638,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__write_uid
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__write_uid
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_issue_type__write_date
@@ -540,259 +648,309 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__write_date
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__write_date
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__line_ids
+#, fuzzy
 msgid "Line"
-msgstr ""
+msgstr "Liña"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_kanban
+#, fuzzy
 msgid "Location"
-msgstr ""
+msgstr "Localización"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__location_url
+#, fuzzy
 msgid "Location Url"
-msgstr ""
+msgstr "Localización URL"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_search
+#, fuzzy
 msgid "Meeting"
-msgstr ""
+msgstr "Reunión"
 
 #. module: sale_planner_calendar
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_calendar_event_type
+#, fuzzy
 msgid "Meeting Types"
-msgstr ""
+msgstr "Tipos de reunión"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: sale_planner_calendar
 #: model:sale.planner.calendar.issue.type,name:sale_planner_calendar.event_planner_issue_type_missing
+#, fuzzy
 msgid "Missing"
-msgstr ""
+msgstr "Ausente"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__target_partner_mobile
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_calendar_event_kanban
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_kanban
+#, fuzzy
 msgid "Mobile"
-msgstr ""
+msgstr "Móbil"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_reassign_wiz__week_list__mon
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_wizard__week_list__mon
+#, fuzzy
 msgid "Monday"
-msgstr ""
+msgstr "Luns"
 
 #. module: sale_planner_calendar
 #: model:ir.actions.act_window,name:sale_planner_calendar.action_calendar_event
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_event_calendar
+#, fuzzy
 msgid "My Calendar"
-msgstr ""
+msgstr "O meu calendario"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_search
+#, fuzzy
 msgid "My events"
-msgstr ""
+msgstr "Os meus eventos"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_search
+#, fuzzy
 msgid "My summaries"
-msgstr ""
+msgstr "Os meus resumos"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_issue_type__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__new_end
+#, fuzzy
 msgid "New End"
-msgstr ""
+msgstr "Novo fin"
 
 #. module: sale_planner_calendar
 #. odoo-javascript
 #: code:addons/sale_planner_calendar/static/src/xml/sale_planner_calendar_event_sales.xml:0
+#, fuzzy
 msgid "New Quotation"
-msgstr ""
+msgstr "Novo orzamento"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__new_start
+#, fuzzy
 msgid "New Start"
-msgstr ""
+msgstr "Novo inicio"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_line_wiz__new_user_id
+#, fuzzy
 msgid "New User"
-msgstr ""
+msgstr "Novo comercial"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_kanban
+#, fuzzy
 msgid "New order"
-msgstr ""
+msgstr "Novo pedido"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__new_user_id
+#, fuzzy
 msgid "New salesperson"
-msgstr ""
+msgstr "Novo comercial"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_line_wiz__new_event_categ_ids
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__new_event_categ_ids
+#, fuzzy
 msgid "New tags"
-msgstr ""
+msgstr "Novas etiquetas"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_reassign_wiz
+#, fuzzy
 msgid "New values"
-msgstr ""
+msgstr "Novos valores"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,help:sale_planner_calendar.field_sale_planner_calendar_summary__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,help:sale_planner_calendar.field_sale_planner_calendar_summary__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_wizard
+#, fuzzy
 msgid "OK"
-msgstr ""
+msgstr "Aceptar"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__off_planning
+#, fuzzy
 msgid "Off Planning"
-msgstr ""
+msgstr "Non planeado"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_form
+#, fuzzy
 msgid "Off planning"
-msgstr ""
+msgstr "Non planeado"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_res_company__sale_planner_open_order_form
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_res_config_settings__sale_planner_open_order_form
+#, fuzzy
 msgid "Open new orders in the order form"
-msgstr ""
+msgstr "Abrir os pedidos novos no formulario"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Open the form of a sale order created from a planner event instead of the "
 "product catalog."
 msgstr ""
+"Abrir o formulario do pedido de venda creado desde un evento do rutero en "
+"lugar do catálogo de produtos."
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_reassign_wiz
+#, fuzzy
 msgid "Optional actions"
-msgstr ""
+msgstr "Accións opcionais"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_kanban
+#, fuzzy
 msgid "Order"
-msgstr ""
+msgstr "Pedido"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_form
+#, fuzzy
 msgid "Orders"
-msgstr ""
+msgstr "Pedidos"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_line_wiz__partner_id
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__partner_id
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_kanban
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__partner_contact_name
+#, fuzzy
 msgid "Partner Contact Name"
-msgstr ""
+msgstr "Nome do contacto"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__partner_mobile
+#, fuzzy
 msgid "Partner Mobile"
-msgstr ""
+msgstr "Móbil de contacto"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__partner_name
+#, fuzzy
 msgid "Partner Name"
-msgstr ""
+msgstr "Nome do contacto"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__partner_user_id
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_line_wiz__partner_user_id
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__partner_user_id
+#, fuzzy
 msgid "Partner salesperson"
-msgstr ""
+msgstr "Comercial do cliente"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_search
+#, fuzzy
 msgid "Past"
-msgstr ""
+msgstr "Pasado"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__payment_amount
+#, fuzzy
 msgid "Payment Amount"
-msgstr ""
+msgstr "Importe do pagamento"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__payment_count
+#, fuzzy
 msgid "Payment Count"
-msgstr ""
+msgstr "Número de pagamentos"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_form
+#, fuzzy
 msgid "Payment Sheet"
-msgstr ""
+msgstr "Folla de pagamentos"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__payment_sheet_line_ids
+#, fuzzy
 msgid "Payment Sheet Line"
-msgstr ""
+msgstr "Liñas da folla de pagamentos"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_form
+#, fuzzy
 msgid "Payments"
-msgstr ""
+msgstr "Pagamentos"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__calendar_event__sale_planner_state__pending
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_summary__state__pending
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_form
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_search
+#, fuzzy
 msgid "Pending"
-msgstr ""
+msgstr "Pendente"
 
 #. module: sale_planner_calendar
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_sale_planner_calendar_summary_general
+#, fuzzy
 msgid "Planner"
-msgstr ""
+msgstr "Roteiro"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_line_wiz__event_user_id
@@ -800,170 +958,200 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_issue_tree
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_search
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_tree
+#, fuzzy
 msgid "Planner salesperson"
-msgstr ""
+msgstr "Comercial do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_sale_planner_calendar_product_variant
+#, fuzzy
 msgid "Product Variants"
-msgstr ""
+msgstr "Variantes de produto"
 
 #. module: sale_planner_calendar
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_sale_planner_calendar_product_template
+#, fuzzy
 msgid "Products"
-msgstr ""
+msgstr "Produtos"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_search
+#, fuzzy
 msgid "Rating"
-msgstr ""
+msgstr "Cualificación"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__rating_ids
+#, fuzzy
 msgid "Ratings"
-msgstr ""
+msgstr "Valoracións"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_line_wiz__reassign_wiz_id
+#, fuzzy
 msgid "Reassign Wiz"
-msgstr ""
+msgstr "Asistente de reasignación"
 
 #. module: sale_planner_calendar
 #: model:ir.actions.act_window,name:sale_planner_calendar.action_sale_planner_calendar_reassign_wiz
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_sale_planner_calendar_reassign_wiz
+#, fuzzy
 msgid "Reassignment of salesperson"
-msgstr ""
+msgstr "Reasignación de comercial"
 
 #. module: sale_planner_calendar
 #: model:ir.actions.act_window,name:sale_planner_calendar.calendar_event_tree_primary_only_action
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_calendar_event_tree_primary_only
+#, fuzzy
 msgid "Recurrent calendar events"
-msgstr ""
+msgstr "Eventos de calendario recorrentes"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__partner_ref
+#, fuzzy
 msgid "Reference"
-msgstr ""
+msgstr "Referencia"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__sale_ids
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__sale_ids
+#, fuzzy
 msgid "Sale"
-msgstr ""
+msgstr "Venda"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__sale_order_count
+#, fuzzy
 msgid "Sale Order Count"
-msgstr ""
+msgstr "Nº de pedidos de venda"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__sale_order_subtotal
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__sale_order_subtotal
+#, fuzzy
 msgid "Sale Order Subtotal"
-msgstr ""
+msgstr "Base impoñible do pedido"
 
 #. module: sale_planner_calendar
 #: model:ir.model,name:sale_planner_calendar.model_sale_payment_sheet_line
+#, fuzzy
 msgid "Sale Payment Sheet Line"
-msgstr ""
+msgstr "Liña da folla de pagos de venda"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.res_config_settings_view_form
+#, fuzzy
 msgid "Sale Planner Calendar"
-msgstr ""
+msgstr "Rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_invoice_payment_wiz__sale_planner_calendar_event_id
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_order__sale_planner_calendar_event_id
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_payment_sheet_line__sale_planner_calendar_event_id
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__sale_planner_calendar_event_ids
+#, fuzzy
 msgid "Sale Planner Calendar Event"
-msgstr ""
+msgstr "Eventos do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_res_company__sale_planner_forward_months
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_res_config_settings__sale_planner_forward_months
+#, fuzzy
 msgid "Sale Planner Forward Months"
-msgstr ""
+msgstr "Meses seguintes do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_res_company__sale_planner_order_cut_hour
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_res_config_settings__sale_planner_order_cut_hour
+#, fuzzy
 msgid "Sale Planner Order Cut Hour"
-msgstr ""
+msgstr "Hora de corte dos pedidos do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__sale_planner_rating
+#, fuzzy
 msgid "Sale Planner Rating"
-msgstr ""
+msgstr "Valoración do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__sale_planner_state
+#, fuzzy
 msgid "Sale Planner State"
-msgstr ""
+msgstr "Estado do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.model,name:sale_planner_calendar.model_sale_invoice_payment_wiz
+#, fuzzy
 msgid "Sale invoice payment wizard"
-msgstr ""
+msgstr "Asistente de pagamento de facturas de venda"
 
 #. module: sale_planner_calendar
 #. odoo-python
 #: code:addons/sale_planner_calendar/models/sale_order.py:0
+#, fuzzy
 msgid "Sale off planning"
-msgstr ""
+msgstr "Non planificado"
 
 #. module: sale_planner_calendar
 #: model:ir.model,name:sale_planner_calendar.model_sale_planner_calendar_wizard
+#, fuzzy
 msgid "Sale planner calendar Wizard"
-msgstr ""
+msgstr "Asistente de planificación"
 
 #. module: sale_planner_calendar
 #: model:ir.actions.act_window,name:sale_planner_calendar.action_sale_planner_calendar_change_hour
+#, fuzzy
 msgid "Sale planner calendar change hour"
-msgstr ""
+msgstr "Cambio de hora no calendario do planificador de vendas"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_change_hour_form
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_form
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_issue_form
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_rating_form
+#, fuzzy
 msgid "Sale planner calendar event"
-msgstr ""
+msgstr "Eventos do rutero"
 
 #. module: sale_planner_calendar
 #. odoo-python
 #: code:addons/sale_planner_calendar/models/res_users.py:0
 #: model:ir.actions.act_window,name:sale_planner_calendar.action_sale_planner_calendar_event
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_sale_planner_calendar_event
+#, fuzzy
 msgid "Sale planner calendar events"
-msgstr ""
+msgstr "Eventos do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.actions.act_window,name:sale_planner_calendar.action_sale_planner_calendar_issue
 #: model:ir.actions.act_window,name:sale_planner_calendar.action_sale_planner_calendar_issue_tree
+#, fuzzy
 msgid "Sale planner calendar issue"
-msgstr ""
+msgstr "Incidencia do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.model,name:sale_planner_calendar.model_sale_planner_calendar_issue_type
+#, fuzzy
 msgid "Sale planner calendar issue type"
-msgstr ""
+msgstr "Tipo de incidencia do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.actions.act_window,name:sale_planner_calendar.action_sale_planner_calendar_rating
+#, fuzzy
 msgid "Sale planner calendar rating"
-msgstr ""
+msgstr "Valoración do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.model,name:sale_planner_calendar.model_sale_planner_calendar_reassign_line_wiz
+#, fuzzy
 msgid "Sale planner calendar reassign lines wizard"
-msgstr ""
+msgstr "Asistente de reasignación de liñas do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.model,name:sale_planner_calendar.model_sale_planner_calendar_reassign_wiz
+#, fuzzy
 msgid "Sale planner calendar reassign wizard"
-msgstr ""
+msgstr "Asistente de reasignación do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.actions.act_window,name:sale_planner_calendar.action_sale_planner_calendar_summary
@@ -971,269 +1159,325 @@ msgstr ""
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_sale_planner_calendar_summary
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_sale_planner_calendar_summary_today_non_commercial
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_form
+#, fuzzy
 msgid "Sale planner calendar summary"
-msgstr ""
+msgstr "Resumos do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.actions.server,name:sale_planner_calendar.sale_planner_calendar_wizard_action
 #: model:ir.ui.menu,name:sale_planner_calendar.menu_sale_planner_calendar_wizard
+#, fuzzy
 msgid "Sale planner calendar wizard"
-msgstr ""
+msgstr "Asistente de planificación"
 
 #. module: sale_planner_calendar
 #: model:ir.actions.server,name:sale_planner_calendar.sale_planner_calendar_cron_unsubscribe_ir_actions_server
+#, fuzzy
 msgid "Sale planner calendar: Unsubscribe documents"
-msgstr ""
+msgstr "Rutero: Desubscrición de documentos"
 
 #. module: sale_planner_calendar
 #: model:ir.actions.server,name:sale_planner_calendar.cron_update_dynamic_final_date_ir_actions_server
+#, fuzzy
 msgid "Sale planner calendar: Update dynamic event final date"
-msgstr ""
+msgstr "Rutero: Actualizar a data final dos eventos dinámicos"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__target_partner_id
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_calendar_event_form
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_calendar_event_search
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_search
+#, fuzzy
 msgid "Sale planner partner"
-msgstr ""
+msgstr "Contacto do rutero"
 
 #. module: sale_planner_calendar
 #: model:ir.model,name:sale_planner_calendar.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__user_id
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_wizard__user_id
+#, fuzzy
 msgid "Salesperson"
-msgstr ""
+msgstr "Comercial"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__sanitized_partner_mobile
+#, fuzzy
 msgid "Sanitized Partner Mobile"
-msgstr ""
+msgstr "Móbil de contacto"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_reassign_wiz__week_list__sat
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_wizard__week_list__sat
+#, fuzzy
 msgid "Saturday"
-msgstr ""
+msgstr "Sábado"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.actions.act_window,help:sale_planner_calendar.action_calendar_event
+#, fuzzy
 msgid "Schedule a new calendar event"
-msgstr ""
+msgstr "Planificar un novo evento"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_search
+#, fuzzy
 msgid "Search sale planner calendar events"
-msgstr ""
+msgstr "Busca de eventos do rutero"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_search
+#, fuzzy
 msgid "Search sale planner calendar summary"
-msgstr ""
+msgstr "Busca de resumo do rutero"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_reassign_wiz
+#, fuzzy
 msgid "Select all lines"
-msgstr ""
+msgstr "Seleccionar todas as liñas"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_line_wiz__selected
+#, fuzzy
 msgid "Selected"
-msgstr ""
+msgstr "Seleccionado"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_res_company__sale_planner_mail_to_attendees
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_res_config_settings__sale_planner_mail_to_attendees
+#, fuzzy
 msgid "Send invitation to attendees"
-msgstr ""
+msgstr "Enviar un correo de invitación aos asistentes"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.res_config_settings_view_form
+#, fuzzy
 msgid "Send invitations to attendees when a planner event is created"
 msgstr ""
+"Enviar un correo de invitación aos asistentes cando se crea unha "
+"planificación"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.res_config_settings_view_form
+#, fuzzy
 msgid "Set event as done when related sale order is confirmed."
 msgstr ""
+"Establecer o evento como feito cando se confirma o pedido de venda "
+"relacionado."
 
 #. module: sale_planner_calendar
 #: model:ir.actions.server,name:sale_planner_calendar.action_set_planner_calendar_event
+#, fuzzy
 msgid "Set planner calendar event"
-msgstr ""
+msgstr "Establecer evento do rutero"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Show a warning message when duration is more than this time."
 "                                 Set 00:00 to disable warning."
 msgstr ""
+"Mostrar unha mensaxe de aviso cando a duración sexa maior que este tempo. "
+"Establecer 00:00 para desactivar o aviso."
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_search
+#, fuzzy
 msgid "Start"
-msgstr ""
+msgstr "Iniciar"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_calendar_event_tree_primary_only
+#, fuzzy
 msgid "Start Date"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__state
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__partner_street
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_kanban
+#, fuzzy
 msgid "Street"
-msgstr ""
+msgstr "Rúa"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_calendar_event_tree_primary_only
+#, fuzzy
 msgid "Subject"
-msgstr ""
+msgstr "Asunto"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_reassign_wiz__week_list__sun
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_wizard__week_list__sun
+#, fuzzy
 msgid "Sunday"
-msgstr ""
+msgstr "Domingo"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_res_company__susbscriptions_backward_days
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_res_config_settings__susbscriptions_backward_days
+#, fuzzy
 msgid "Susbscriptions Backward Days"
-msgstr ""
+msgstr "Subscricións de días anteriores"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_line_wiz__event_categ_ids
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_calendar_event_search
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_search
+#, fuzzy
 msgid "Tags"
-msgstr ""
+msgstr "Etiquetas"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_reassign_wiz
+#, fuzzy
 msgid ""
 "The changes will be applied to event records with new commercial user "
 "filled."
-msgstr ""
+msgstr "Os cambios aplicaranse aos eventos co campo \"Novo comercial\" cuberto."
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,help:sale_planner_calendar.field_calendar_event__partner_user_id
+#, fuzzy
 msgid "The internal user in charge of this contact."
-msgstr ""
+msgstr "O usuario interno a cargo deste contacto."
 
 #. module: sale_planner_calendar
 #. odoo-python
 #: code:addons/sale_planner_calendar/models/res_partner.py:0
+#, fuzzy
 msgid ""
 "This partner has sale planned events\n"
 "You must change salesperson from the planner wizard"
 msgstr ""
+"Este contacto ten eventos do rutero planificados\n"
+"Debe realizar o cambio de comercial desde o asistente de reasignación"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_reassign_wiz__week_list__thu
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_wizard__week_list__thu
+#, fuzzy
 msgid "Thursday"
-msgstr ""
+msgstr "Xoves"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Time of the next day until which orders of the current day are assigned"
-msgstr ""
+msgstr "Hora do día seguinte ata a que os pedidos do día actual serán asignados"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_calendar_event_search
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_search
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_search
+#, fuzzy
 msgid "Today"
-msgstr ""
+msgstr "Hoxe"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_calendar_event_search
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_search
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_search
+#, fuzzy
 msgid "Tomorrow"
-msgstr ""
+msgstr "Mañá"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_form
+#, fuzzy
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_kanban
+#, fuzzy
 msgid "Total orders:"
-msgstr ""
+msgstr "Total de pedidos:"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_summary_form
+#, fuzzy
 msgid "Totals"
-msgstr ""
+msgstr "Totais"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_reassign_wiz__week_list__tue
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_wizard__week_list__tue
+#, fuzzy
 msgid "Tuesday"
-msgstr ""
+msgstr "Martes"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_reassign_wiz
+#, fuzzy
 msgid "Unselect all lines"
-msgstr ""
+msgstr "Desmarcar todas as liñas"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_calendar_event__unsubscribe_date
+#, fuzzy
 msgid "Unsubscribe Date"
-msgstr ""
+msgstr "Data de desubscrición"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__unsuscribe_old_salesperson
+#, fuzzy
 msgid "Unsuscribe Old Salesperson"
-msgstr ""
+msgstr "Desubscribir o antigo comercial"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_line_wiz__until
+#, fuzzy
 msgid "Until"
-msgstr ""
+msgstr "Ata"
 
 #. module: sale_planner_calendar
 #: model:ir.model,name:sale_planner_calendar.model_res_users
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__user_id
+#, fuzzy
 msgid "User"
-msgstr ""
+msgstr "Usuario"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_summary__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,help:sale_planner_calendar.field_sale_planner_calendar_summary__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_reassign_wiz__week_list__wed
 #: model:ir.model.fields.selection,name:sale_planner_calendar.selection__sale_planner_calendar_wizard__week_list__wed
+#, fuzzy
 msgid "Wednesday"
-msgstr ""
+msgstr "Mércores"
 
 #. module: sale_planner_calendar
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_reassign_wiz__week_list
 #: model:ir.model.fields,field_description:sale_planner_calendar.field_sale_planner_calendar_wizard__week_list
+#, fuzzy
 msgid "Weekday"
-msgstr ""
+msgstr "Día da semana"
 
 #. module: sale_planner_calendar
 #: model_terms:ir.ui.view,arch_db:sale_planner_calendar.view_sale_planner_calendar_kanban
+#, fuzzy
 msgid "Whatsapp"
-msgstr ""
+msgstr "WhatsApp"
