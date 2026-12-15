@@ -6,77 +6,97 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_order_line_price_lock_by_pricelist
 #: model:ir.model.fields.selection,name:sale_order_line_price_lock_by_pricelist.selection__product_pricelist__lock_product_prices_applied_on__3_global
+#, fuzzy
 msgid "All products"
-msgstr ""
+msgstr "Todos os produtos"
 
 #. module: sale_order_line_price_lock_by_pricelist
 #: model:ir.model.fields,help:sale_order_line_price_lock_by_pricelist.field_product_pricelist__lock_product_prices_applied_on
+#, fuzzy
 msgid ""
 "Avoid that salesmen change prices based on this scope. Rules applied on base"
 " pricelist take into account the items of those pricelists with the rule of "
 "the pricelist applied on the sale order"
 msgstr ""
+"Evitar que o comercial cambie os prezos baseados neste ámbito. Aplícase o "
+"ámbito da tarifa aplicada aínda que a regra se herde doutra tarifa"
 
 #. module: sale_order_line_price_lock_by_pricelist
 #: model:ir.model.fields,field_description:sale_order_line_price_lock_by_pricelist.field_product_pricelist__lock_product_prices_applied_on
+#, fuzzy
 msgid "Lock price when rule is applied on"
-msgstr ""
+msgstr "Bloquear os prezos cando a tarifa se aplica sobre"
 
 #. module: sale_order_line_price_lock_by_pricelist
 #: model:ir.model.fields,field_description:sale_order_line_price_lock_by_pricelist.field_sale_order_line__origin_pricelist_item_id
+#, fuzzy
 msgid "Origin Pricelist Item"
-msgstr ""
+msgstr "Elemento de tarifa de orixe"
 
 #. module: sale_order_line_price_lock_by_pricelist
 #: model:ir.model.fields,field_description:sale_order_line_price_lock_by_pricelist.field_sale_order_line__price_locked
+#, fuzzy
 msgid "Price Locked"
-msgstr ""
+msgstr "Prezo bloqueado"
 
 #. module: sale_order_line_price_lock_by_pricelist
 #: model:ir.model,name:sale_order_line_price_lock_by_pricelist.model_product_pricelist
+#, fuzzy
 msgid "Pricelist"
-msgstr ""
+msgstr "Tarifa"
 
 #. module: sale_order_line_price_lock_by_pricelist
 #: model:ir.model.fields.selection,name:sale_order_line_price_lock_by_pricelist.selection__product_pricelist__lock_product_prices_applied_on__1_product
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: sale_order_line_price_lock_by_pricelist
 #: model:ir.model.fields.selection,name:sale_order_line_price_lock_by_pricelist.selection__product_pricelist__lock_product_prices_applied_on__2_product_category
+#, fuzzy
 msgid "Product Category"
-msgstr ""
+msgstr "Categoría de produto"
 
 #. module: sale_order_line_price_lock_by_pricelist
 #: model:ir.model.fields.selection,name:sale_order_line_price_lock_by_pricelist.selection__product_pricelist__lock_product_prices_applied_on__0_product_variant
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: sale_order_line_price_lock_by_pricelist
 #: model:ir.model,name:sale_order_line_price_lock_by_pricelist.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_order_line_price_lock_by_pricelist
 #: model:ir.model.fields,help:sale_order_line_price_lock_by_pricelist.field_sale_order_line__origin_pricelist_item_id
+#, fuzzy
 msgid ""
 "Technical field to get the base pricelist item that has the origin price "
 "calculation"
 msgstr ""
+"Campo técnico para recoller a regra de tarifa base sobre a que se aplica o "
+"cálculo do prezo"
 
 #. module: sale_order_line_price_lock_by_pricelist
 #: model:ir.model.fields,help:sale_order_line_price_lock_by_pricelist.field_sale_order_line__price_locked
+#, fuzzy
 msgid ""
 "This flag will make the price_unit and discount readonly based on the "
 "pricelist locking criterias"
 msgstr ""
+"Este indicador fará que price_unit e o desconto sexan de só lectura segundo "
+"os criterios de bloqueo da tarifa"
