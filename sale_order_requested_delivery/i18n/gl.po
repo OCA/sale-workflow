@@ -6,25 +6,29 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_order_requested_delivery
 #. odoo-python
 #: code:addons/sale_order_requested_delivery/models/sale_order.py:0
+#, fuzzy
 msgid "From %s"
-msgstr ""
+msgstr "Desde %s"
 
 #. module: sale_order_requested_delivery
 #. odoo-python
 #: code:addons/sale_order_requested_delivery/models/sale_order.py:0
+#, fuzzy
 msgid "INVALID PERIOD"
-msgstr ""
+msgstr "PERÍODO NON VÁLIDO"
 
 #. module: sale_order_requested_delivery
 #. odoo-python
@@ -34,60 +38,72 @@ msgstr ""
 
 #. module: sale_order_requested_delivery
 #: model_terms:ir.ui.view,arch_db:sale_order_requested_delivery.view_order_form
+#, fuzzy
 msgid "Req. Delivery end"
-msgstr ""
+msgstr "Fin da entrega solicitada"
 
 #. module: sale_order_requested_delivery
 #: model_terms:ir.ui.view,arch_db:sale_order_requested_delivery.view_order_form
+#, fuzzy
 msgid "Req. Delivery start"
-msgstr ""
+msgstr "Inicio da entrega solicitada"
 
 #. module: sale_order_requested_delivery
 #: model:ir.model.fields,field_description:sale_order_requested_delivery.field_sale_order__requested_delivery_period_end
 #: model:ir.model.fields,field_description:sale_order_requested_delivery.field_sale_order_line__requested_delivery_period_end
+#, fuzzy
 msgid "Requested Delivery - End"
-msgstr ""
+msgstr "Entrega solicitada - Fin"
 
 #. module: sale_order_requested_delivery
 #: model:ir.model.fields,field_description:sale_order_requested_delivery.field_sale_order__requested_delivery_period_start
 #: model:ir.model.fields,field_description:sale_order_requested_delivery.field_sale_order_line__requested_delivery_period_start
+#, fuzzy
 msgid "Requested Delivery - Start"
-msgstr ""
+msgstr "Entrega solicitada - Inicio"
 
 #. module: sale_order_requested_delivery
 #: model:ir.model.fields,field_description:sale_order_requested_delivery.field_sale_order__requested_delivery_period_display
+#, fuzzy
 msgid "Requested Delivery Period"
-msgstr ""
+msgstr "Período de entrega solicitada"
 
 #. module: sale_order_requested_delivery
 #: model_terms:ir.ui.view,arch_db:sale_order_requested_delivery.view_order_form
+#, fuzzy
 msgid "Requested Delivery end"
-msgstr ""
+msgstr "Fin da entrega solicitada"
 
 #. module: sale_order_requested_delivery
 #: model_terms:ir.ui.view,arch_db:sale_order_requested_delivery.view_order_form
+#, fuzzy
 msgid "Requested Delivery start"
-msgstr ""
+msgstr "Inicio da entrega solicitada"
 
 #. module: sale_order_requested_delivery
 #: model:ir.model,name:sale_order_requested_delivery.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_order_requested_delivery
 #: model:ir.model,name:sale_order_requested_delivery.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_order_requested_delivery
 #. odoo-python
 #: code:addons/sale_order_requested_delivery/models/sale_order.py:0
 #: code:addons/sale_order_requested_delivery/models/sale_order_line.py:0
+#, fuzzy
 msgid "The start of the requested delivery period cannot be after the end."
 msgstr ""
+"O inicio do período de entrega solicitado non pode ser posterior ao final."
 
 #. module: sale_order_requested_delivery
 #. odoo-python
 #: code:addons/sale_order_requested_delivery/models/sale_order.py:0
+#, fuzzy
 msgid "Until %s"
-msgstr ""
+msgstr "Ata %s"
