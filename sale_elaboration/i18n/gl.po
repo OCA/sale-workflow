@@ -6,129 +6,153 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:43+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration__active
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration_profile__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: sale_elaboration
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.view_move_search
+#, fuzzy
 msgid "After Date"
-msgstr ""
+msgstr "Despois de"
 
 #. module: sale_elaboration
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.elaboration_view_form
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.elaboration_view_search
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.product_elaboration_profile_form_view
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: sale_elaboration
 #: model:product.elaboration,name:sale_elaboration.product_elaboration_assembly
+#, fuzzy
 msgid "Assembly"
-msgstr ""
+msgstr "Montaxe"
 
 #. module: sale_elaboration
 #: model:ir.model.constraint,message:sale_elaboration.constraint_product_elaboration_code_uniq
+#, fuzzy
 msgid "Code must be unique!"
-msgstr ""
+msgstr "O código debe ser único!"
 
 #. module: sale_elaboration
 #: model:ir.model,name:sale_elaboration.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration__create_uid
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration_profile__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration__create_date
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration_profile__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,help:sale_elaboration.field_sale_order_line__date_order
+#, fuzzy
 msgid ""
 "Creation date of draft/sent orders,\n"
 "Confirmation date of confirmed orders."
 msgstr ""
+"Data de creación dos orzamentos en borrador ou enviados,\n"
+"Data de confirmación dos pedidos confirmados."
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_sale_order_line__date_order
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_res_config_settings__group_elaboration_note_on_delivery_slip
+#, fuzzy
 msgid "Display Elaboration notes on Delivery Slips"
-msgstr ""
+msgstr "Mostrar notas de elaboración nos albarás"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_res_config_settings__group_elaboration_note_on_picking_operations
+#, fuzzy
 msgid "Display Elaboration notes on Picking Operations"
-msgstr ""
+msgstr "Mostrar notas de elaboración nas operacións de picking"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration__display_name
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration_profile__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_sale_order_line__elaboration_price_unit
+#, fuzzy
 msgid "Elab. Price"
-msgstr ""
+msgstr "Prezo elab"
 
 #. module: sale_elaboration
 #: model:product.template,name:sale_elaboration.product_product_elaboration_product_template
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.elaboration_view_search
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.view_move_search
+#, fuzzy
 msgid "Elaboration"
-msgstr ""
+msgstr "Elaboración"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration_mixin__elaboration_note
 #: model:ir.model.fields,field_description:sale_elaboration.field_sale_order_line__elaboration_note
 #: model:ir.model.fields,field_description:sale_elaboration.field_stock_move__elaboration_note
 #: model:ir.model.fields,field_description:sale_elaboration.field_stock_move_line__elaboration_note
+#, fuzzy
 msgid "Elaboration Note"
-msgstr ""
+msgstr "Nota de elaboración"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_category__elaboration_profile_id
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_product__elaboration_profile_id
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_template__elaboration_profile_id
 #: model:ir.model.fields,field_description:sale_elaboration.field_sale_order_line__elaboration_profile_id
+#, fuzzy
 msgid "Elaboration Profile"
-msgstr ""
+msgstr "Perfil de elaboración"
 
 #. module: sale_elaboration
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.res_config_settings_view
+#, fuzzy
 msgid "Elaboration notes will appear on the delivery slip"
-msgstr ""
+msgstr "As notas de elaboración aparecerán nos albarás"
 
 #. module: sale_elaboration
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.res_config_settings_view
+#, fuzzy
 msgid "Elaboration notes will appear on the picking operations report"
-msgstr ""
+msgstr "As notas de elaboración aparecerán no informe de operacións de picking"
 
 #. module: sale_elaboration
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.view_order_form
+#, fuzzy
 msgid "Elaboration price:"
-msgstr ""
+msgstr "Prezo de elaboración:"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration_mixin__elaboration_ids
@@ -142,48 +166,56 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.product_template_form_view
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.sale_order_line_view_form_readonly
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.view_order_form
+#, fuzzy
 msgid "Elaborations"
-msgstr ""
+msgstr "Elaboracións"
 
 #. module: sale_elaboration
 #: model:ir.actions.act_window,name:sale_elaboration.stock_move_elaboration_report_action
 #: model:ir.ui.menu,name:sale_elaboration.menu_sale_stock_move_elaboration_report
 #: model:ir.ui.menu,name:sale_elaboration.menu_stock_sale_stock_move_elaboration_report
+#, fuzzy
 msgid "Elaborations Report"
-msgstr ""
+msgstr "Informe de elaboracións"
 
 #. module: sale_elaboration
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.elaboration_view_search
+#, fuzzy
 msgid "Elaborations Search"
-msgstr ""
+msgstr "Busca de elaboracións"
 
 #. module: sale_elaboration
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.elaboration_view_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration__id
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration_profile__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,help:sale_elaboration.field_product_elaboration__active
+#, fuzzy
 msgid ""
 "If unchecked, it will allow you to hide the product elaborations without "
 "removing it."
-msgstr ""
+msgstr "Se non está marcado, permitirá ocultar a elaboración sen eliminala."
 
 #. module: sale_elaboration
 #: model:res.groups,name:sale_elaboration.group_elaboration_note_on_delivery_slip
+#, fuzzy
 msgid "Include elaboration notes on delivery slip"
-msgstr ""
+msgstr "Incluír notas de elaboración nos albarás"
 
 #. module: sale_elaboration
 #: model:res.groups,name:sale_elaboration.group_elaboration_note_on_picking_operations
+#, fuzzy
 msgid "Include elaboration notes on picking operations"
-msgstr ""
+msgstr "Incluír notas de elaboración nas operacións de picking"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration_mixin__is_elaboration
@@ -192,145 +224,174 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_elaboration.field_sale_order_line__is_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_stock_move__is_elaboration
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.view_move_search
+#, fuzzy
 msgid "Is Elaboration"
-msgstr ""
+msgstr "É elaboración"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,help:sale_elaboration.field_product_product__elaboration_profile_id
 #: model:ir.model.fields,help:sale_elaboration.field_product_template__elaboration_profile_id
+#, fuzzy
 msgid ""
 "Keep this field empty to use the default value from the product category."
 msgstr ""
+"Manteña este campo baleiro para usar o valor predeterminado da categoría do "
+"produto."
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration__write_uid
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration_profile__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration__write_date
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration_profile__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration__name
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration_profile__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: sale_elaboration
 #: model:ir.model.constraint,message:sale_elaboration.constraint_product_elaboration_name_uniq
+#, fuzzy
 msgid "Name must be unique!"
-msgstr ""
+msgstr "O nome debe ser único!"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_stock_move__order_date
+#, fuzzy
 msgid "Order Date"
-msgstr ""
+msgstr "Data do pedido"
 
 #. module: sale_elaboration
 #: model:ir.model,name:sale_elaboration.model_product_template
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration__product_id
 #: model_terms:ir.ui.view,arch_db:sale_elaboration.elaboration_view_search
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: sale_elaboration
 #: model:ir.model,name:sale_elaboration.model_product_category
+#, fuzzy
 msgid "Product Category"
-msgstr ""
+msgstr "Categoría de produto"
 
 #. module: sale_elaboration
 #: model:ir.model,name:sale_elaboration.model_product_elaboration_mixin
+#, fuzzy
 msgid "Product Elaboration Mixin"
-msgstr ""
+msgstr "Mixin de elaboración de produtos"
 
 #. module: sale_elaboration
 #: model:ir.model,name:sale_elaboration.model_stock_move_line
+#, fuzzy
 msgid "Product Moves (Stock Move Line)"
-msgstr ""
+msgstr "Movementos de produto (liña de movemento de existencias)"
 
 #. module: sale_elaboration
 #: model:ir.model,name:sale_elaboration.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: sale_elaboration
 #: model:ir.model,name:sale_elaboration.model_product_elaboration_profile
+#, fuzzy
 msgid "Product elaboration profiles"
-msgstr ""
+msgstr "Perfís de elaboración"
 
 #. module: sale_elaboration
 #: model:ir.model,name:sale_elaboration.model_product_elaboration
+#, fuzzy
 msgid "Product elaborations"
-msgstr ""
+msgstr "Elaboracións de produtos"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration__profile_ids
+#, fuzzy
 msgid "Profile"
-msgstr ""
+msgstr "Perfil"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_sale_order_line__route_id
+#, fuzzy
 msgid "Route"
-msgstr ""
+msgstr "Ruta"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration__route_ids
+#, fuzzy
 msgid "Routes"
-msgstr ""
+msgstr "Rutas"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_stock_move__sale_id
+#, fuzzy
 msgid "Sale"
-msgstr ""
+msgstr "Venda"
 
 #. module: sale_elaboration
 #: model:ir.actions.act_window,name:sale_elaboration.sale_elaboration_action
 #: model:ir.ui.menu,name:sale_elaboration.menu_sale_elaboration
+#, fuzzy
 msgid "Sale Elaboration"
-msgstr ""
+msgstr "Elaboracións de venda"
 
 #. module: sale_elaboration
 #: model:ir.actions.act_window,name:sale_elaboration.sale_elaboration_profile_action
 #: model:ir.ui.menu,name:sale_elaboration.menu_sale_elaboration_profile
+#, fuzzy
 msgid "Sale Elaboration Profiles"
-msgstr ""
+msgstr "Perfís de elaboracións"
 
 #. module: sale_elaboration
 #: model:ir.model,name:sale_elaboration.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_elaboration
 #: model:ir.model,name:sale_elaboration.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_stock_move__salesman_id
+#, fuzzy
 msgid "Salesman"
-msgstr ""
+msgstr "Comercial"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_stock_move__sequence_code
+#, fuzzy
 msgid "Sequence Code"
-msgstr ""
+msgstr "Código de secuencia"
 
 #. module: sale_elaboration
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration__code
 #: model:ir.model.fields,field_description:sale_elaboration.field_product_elaboration_profile__code
+#, fuzzy
 msgid "Short Code"
-msgstr ""
+msgstr "Código curto"
 
 #. module: sale_elaboration
 #: model:ir.model,name:sale_elaboration.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: sale_elaboration
 #: model:ir.model,name:sale_elaboration.model_stock_rule
+#, fuzzy
 msgid "Stock Rule"
-msgstr ""
+msgstr "Regra de inventario"
