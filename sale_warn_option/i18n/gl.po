@@ -6,63 +6,75 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_warn_option
 #: model:ir.model.fields.selection,name:sale_warn_option.selection__warn_option__allowed_warning_usage__partner_sale_warn
+#, fuzzy
 msgid "(Partner) Warning on the Sales Order"
-msgstr ""
+msgstr "(Contacto) Advertencia no pedido de venda"
 
 #. module: sale_warn_option
 #: model:ir.model.fields.selection,name:sale_warn_option.selection__warn_option__allowed_warning_usage__product_sale_warn
+#, fuzzy
 msgid "(Product) Warning when Selling this Product"
-msgstr ""
+msgstr "(Produto) Aviso ao vender este produto"
 
 #. module: sale_warn_option
 #: model:ir.model.fields,field_description:sale_warn_option.field_warn_option__allowed_warning_usage
+#, fuzzy
 msgid "Allowed Warning Usage"
-msgstr ""
+msgstr "Uso da alerta permitido"
 
 #. module: sale_warn_option
 #: model:ir.model.fields,help:sale_warn_option.field_warn_option__allowed_warning_usage
+#, fuzzy
 msgid "Allows to choose where the message can be selected"
-msgstr ""
+msgstr "Permite escoller onde se pode seleccionar a mensaxe"
 
 #. module: sale_warn_option
 #: model:ir.model,name:sale_warn_option.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: sale_warn_option
 #: model:ir.model,name:sale_warn_option.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: sale_warn_option
 #: model:ir.model.fields,field_description:sale_warn_option.field_product_product__sale_line_warn_option
 #: model:ir.model.fields,field_description:sale_warn_option.field_product_template__sale_line_warn_option
+#, fuzzy
 msgid "Sale Line Warn Option"
-msgstr ""
+msgstr "Opción de alerta nas liñas de venda"
 
 #. module: sale_warn_option
 #: model:ir.model.fields,field_description:sale_warn_option.field_res_partner__sale_warn_option
 #: model:ir.model.fields,field_description:sale_warn_option.field_res_users__sale_warn_option
+#, fuzzy
 msgid "Sale Warn Option"
-msgstr ""
+msgstr "Opción de alerta nas vendas"
 
 #. module: sale_warn_option
 #: model_terms:ir.ui.view,arch_db:sale_warn_option.sale_warn_option_partner_form
 #: model_terms:ir.ui.view,arch_db:sale_warn_option.sale_warn_option_product_form
+#, fuzzy
 msgid "Select a warning option"
-msgstr ""
+msgstr "Seleccione unha opción de alerta"
 
 #. module: sale_warn_option
 #: model:ir.model,name:sale_warn_option.model_warn_option
+#, fuzzy
 msgid "Warn Option"
-msgstr ""
+msgstr "Opción de alerta"
