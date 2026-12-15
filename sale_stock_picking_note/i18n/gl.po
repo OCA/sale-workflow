@@ -6,92 +6,114 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_stock_picking_note
 #: model_terms:ir.ui.view,arch_db:sale_stock_picking_note.report_delivery_document_customer_note
+#, fuzzy
 msgid ""
 "<strong>Customer Comments:</strong>\n"
 "                <br/>"
 msgstr ""
+"<strong>Comentarios de cliente:</strong>\n"
+"                <br/>"
 
 #. module: sale_stock_picking_note
 #: model_terms:ir.ui.view,arch_db:sale_stock_picking_note.view_picking_form
+#, fuzzy
 msgid "Comments"
-msgstr ""
+msgstr "Comentarios"
 
 #. module: sale_stock_picking_note
 #: model_terms:ir.ui.view,arch_db:sale_stock_picking_note.view_picking_form
+#, fuzzy
 msgid "Comments that will be printed in the delivery slip"
-msgstr ""
+msgstr "Comentarios que se imprimirán no albará de entrega"
 
 #. module: sale_stock_picking_note
 #: model:ir.model,name:sale_stock_picking_note.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: sale_stock_picking_note
 #: model:ir.model.fields,field_description:sale_stock_picking_note.field_stock_picking__customer_note
+#, fuzzy
 msgid "Customer Comments"
-msgstr ""
+msgstr "Comentarios de cliente"
 
 #. module: sale_stock_picking_note
 #: model:ir.model.fields,field_description:sale_stock_picking_note.field_stock_picking__note
+#, fuzzy
 msgid "Notes"
-msgstr ""
+msgstr "Notas"
 
 #. module: sale_stock_picking_note
 #: model:ir.model.fields,field_description:sale_stock_picking_note.field_res_partner__picking_customer_note
 #: model:ir.model.fields,field_description:sale_stock_picking_note.field_res_users__picking_customer_note
 #: model:ir.model.fields,field_description:sale_stock_picking_note.field_sale_order__picking_customer_note
+#, fuzzy
 msgid "Picking Customer Comments"
-msgstr ""
+msgstr "Comentarios do cliente no albará"
 
 #. module: sale_stock_picking_note
 #: model:ir.model.fields,field_description:sale_stock_picking_note.field_res_partner__picking_note
 #: model:ir.model.fields,field_description:sale_stock_picking_note.field_res_users__picking_note
 #: model:ir.model.fields,field_description:sale_stock_picking_note.field_sale_order__picking_note
+#, fuzzy
 msgid "Picking Internal Note"
-msgstr ""
+msgstr "Nota interna do albará"
 
 #. module: sale_stock_picking_note
 #: model_terms:ir.ui.view,arch_db:sale_stock_picking_note.view_partner_form_inherit_partner_picking_note
+#, fuzzy
 msgid "Picking customer notes..."
-msgstr ""
+msgstr "Comentarios do cliente no albará..."
 
 #. module: sale_stock_picking_note
 #: model_terms:ir.ui.view,arch_db:sale_stock_picking_note.view_partner_form_inherit_partner_picking_note
+#, fuzzy
 msgid "Picking notes..."
-msgstr ""
+msgstr "Notas do albará..."
 
 #. module: sale_stock_picking_note
 #: model:ir.model,name:sale_stock_picking_note.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_stock_picking_note
 #: model:ir.model.fields,help:sale_stock_picking_note.field_res_partner__picking_customer_note
 #: model:ir.model.fields,help:sale_stock_picking_note.field_res_users__picking_customer_note
+#, fuzzy
 msgid ""
 "The notes will be added to the sales order andpickings and will be printed "
 "on the delivery slip."
 msgstr ""
+"As notas engadiránse ao pedido de venda e aos traslados, e imprimiranse no "
+"albará de entrega."
 
 #. module: sale_stock_picking_note
 #: model:ir.model.fields,help:sale_stock_picking_note.field_res_partner__picking_note
 #: model:ir.model.fields,help:sale_stock_picking_note.field_res_users__picking_note
+#, fuzzy
 msgid ""
 "The notes will be added to the sales order andpickings but will not be "
 "printed on the delivery slip."
 msgstr ""
+"As notas engadiránse ao pedido de venda e aos traslados, pero non se "
+"imprimirán no albará de entrega."
 
 #. module: sale_stock_picking_note
 #: model:ir.model,name:sale_stock_picking_note.model_stock_picking
+#, fuzzy
 msgid "Transfer"
-msgstr ""
+msgstr "Traslado"
