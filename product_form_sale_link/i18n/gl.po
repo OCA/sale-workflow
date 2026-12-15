@@ -6,48 +6,57 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:43+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_form_sale_link
 #: model:ir.model,name:product_form_sale_link.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: product_form_sale_link
 #: model:ir.model,name:product_form_sale_link.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: product_form_sale_link
 #: model_terms:ir.ui.view,arch_db:product_form_sale_link.view_sales_order_line_filter
+#, fuzzy
 msgid "Quotations"
-msgstr ""
+msgstr "Orzamentos"
 
 #. module: product_form_sale_link
 #: model:ir.model.fields,field_description:product_form_sale_link.field_product_product__sale_lines_count
 #: model:ir.model.fields,field_description:product_form_sale_link.field_product_template__sale_lines_count
+#, fuzzy
 msgid "Sale Lines Count"
-msgstr ""
+msgstr "Número de liñas de venda"
 
 #. module: product_form_sale_link
 #: model:ir.actions.act_window,name:product_form_sale_link.action_product_product_sale_list
 #: model:ir.actions.act_window,name:product_form_sale_link.action_product_template_sale_list
+#, fuzzy
 msgid "Sale Order Lines"
-msgstr ""
+msgstr "Liñas do pedido de venda"
 
 #. module: product_form_sale_link
 #: model_terms:ir.ui.view,arch_db:product_form_sale_link.product_product_form_view
 #: model_terms:ir.ui.view,arch_db:product_form_sale_link.product_template_form_view
+#, fuzzy
 msgid "Sales"
-msgstr ""
+msgstr "Vendas"
 
 #. module: product_form_sale_link
 #: model_terms:ir.ui.view,arch_db:product_form_sale_link.view_sales_order_line_filter
+#, fuzzy
 msgid "Sales Orders"
-msgstr ""
+msgstr "Pedidos de venda"
