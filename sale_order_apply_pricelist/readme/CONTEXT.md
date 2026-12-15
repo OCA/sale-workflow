@@ -1,0 +1,1 @@
+A salesperson must apply one pricelist to many quotations. Today the user opens each quotation, changes Pricelist, and clicks Update Prices. Confirmed orders, locked orders, and cancelled orders must stay unchanged. If the selection mixes quotations with other records, the user must see which records block the action.
