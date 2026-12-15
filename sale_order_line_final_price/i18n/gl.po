@@ -6,40 +6,52 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_order_line_final_price
 #: model:ir.model.fields,field_description:sale_order_line_final_price.field_sale_order_line__price_final
+#, fuzzy
 msgid "Final Price"
-msgstr ""
+msgstr "Prezo final"
 
 #. module: sale_order_line_final_price
 #: model:ir.model.fields,field_description:sale_order_line_final_price.field_sale_order_line__price_edit_allowed
+#, fuzzy
 msgid "Price Edit Allowed"
-msgstr ""
+msgstr "Edición de prezo permitida"
 
 #. module: sale_order_line_final_price
 #: model:ir.model,name:sale_order_line_final_price.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_order_line_final_price
 #: model:ir.model.fields,help:sale_order_line_final_price.field_sale_order_line__price_edit_allowed
+#, fuzzy
 msgid ""
 "Technical field to know whether the current user is allowed to edit the unit"
 " price and the discount of the line."
 msgstr ""
+"Campo técnico para saber se o usuario actual pode editar o prezo unitario e "
+"o desconto da liña."
 
 #. module: sale_order_line_final_price
 #: model:ir.model.fields,help:sale_order_line_final_price.field_sale_order_line__price_final
+#, fuzzy
 msgid ""
 "Unit price once the discount is applied. Set here the price agreed with the "
 "customer and the discount will be computed accordingly, keeping the unit "
 "price given by the pricelist."
 msgstr ""
+"Prezo unitario unha vez aplicado o desconto. Indique aquí o prezo acordado "
+"co cliente e o desconto calcularase en consecuencia, mantendo o prezo "
+"unitario que dá a tarifa."
