@@ -6,81 +6,103 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_partner_address_restrict
 #: model_terms:ir.ui.view,arch_db:sale_partner_address_restrict.res_config_settings_view_form
+#, fuzzy
 msgid "Address restriction"
-msgstr ""
+msgstr "Restrición de enderezos"
 
 #. module: sale_partner_address_restrict
 #: model:ir.model.fields,help:sale_partner_address_restrict.field_res_company__sale_partner_address_restriction
 #: model:ir.model.fields,help:sale_partner_address_restrict.field_res_config_settings__sale_partner_address_restriction
+#, fuzzy
 msgid ""
 "Check this box if you want to restrict partner addresses selection in sale "
 "orders. They should depends on the Customer filled in."
 msgstr ""
+"Marque esta caixa se desexa restrinxir a selección de enderezos de contactos "
+"nos pedidos de venda. Deberían depender do cliente indicado."
 
 #. module: sale_partner_address_restrict
 #: model_terms:ir.ui.view,arch_db:sale_partner_address_restrict.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Check this if you want to restrict the address selection to contacts of same"
 " company."
 msgstr ""
+"Marque isto se desexa restrinxir a selección de enderezos aos contactos da "
+"mesma empresa."
 
 #. module: sale_partner_address_restrict
 #: model:ir.model,name:sale_partner_address_restrict.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: sale_partner_address_restrict
 #: model:ir.model,name:sale_partner_address_restrict.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_partner_address_restrict
 #: model:ir.model,name:sale_partner_address_restrict.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: sale_partner_address_restrict
 #: model:ir.model.fields,field_description:sale_partner_address_restrict.field_res_partner__is_dropship_address
 #: model:ir.model.fields,field_description:sale_partner_address_restrict.field_res_users__is_dropship_address
+#, fuzzy
 msgid "Dropship Address"
-msgstr ""
+msgstr "Enderezo de dropshipping"
 
 #. module: sale_partner_address_restrict
 #. odoo-python
 #: code:addons/sale_partner_address_restrict/models/sale_order.py:0
+#, fuzzy
 msgid ""
 "Invoice and shipping addresses must be child addresses of the selected "
 "partner or the selected partner itself."
 msgstr ""
+"Os enderezos de facturación e envío deben ser enderezos fillos do contacto "
+"seleccionado ou o propio contacto seleccionado."
 
 #. module: sale_partner_address_restrict
 #: model:ir.model.fields,field_description:sale_partner_address_restrict.field_sale_order__partner_address_restriction_domain
+#, fuzzy
 msgid "Partner Address Restriction Domain"
-msgstr ""
+msgstr "Dominio de restrición de enderezos de contactos"
 
 #. module: sale_partner_address_restrict
 #: model:ir.model.fields,field_description:sale_partner_address_restrict.field_res_company__sale_partner_address_restriction
 #: model:ir.model.fields,field_description:sale_partner_address_restrict.field_res_config_settings__sale_partner_address_restriction
+#, fuzzy
 msgid "Sale Partner Address Restriction"
-msgstr ""
+msgstr "Restrición de enderezos de contactos nas vendas"
 
 #. module: sale_partner_address_restrict
 #: model:ir.model,name:sale_partner_address_restrict.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_partner_address_restrict
 #: model:ir.model.fields,help:sale_partner_address_restrict.field_sale_order__partner_address_restriction_domain
+#, fuzzy
 msgid ""
 "This is the computed domain to filter delivery and invoicing addresses."
 msgstr ""
+"Este é o dominio calculado para filtrar os enderezos de entrega e "
+"facturación."
