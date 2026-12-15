@@ -6,85 +6,105 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_require_po_doc
 #: model:ir.model.fields,help:sale_require_po_doc.field_res_partner__customer_need_po
 #: model:ir.model.fields,help:sale_require_po_doc.field_res_users__customer_need_po
 #: model:ir.model.fields,help:sale_require_po_doc.field_sale_order__customer_need_po
+#, fuzzy
 msgid ""
 "A PO number will be required on the Sales Order field for Customer Reference"
 msgstr ""
+"Requírese un número de pedido de compra no campo Referencia do cliente do "
+"pedido de venda"
 
 #. module: sale_require_po_doc
 #: model:ir.model,name:sale_require_po_doc.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: sale_require_po_doc
 #: model:ir.model.fields,field_description:sale_require_po_doc.field_res_partner__customer_need_po
 #: model:ir.model.fields,field_description:sale_require_po_doc.field_res_users__customer_need_po
 #: model:ir.model.fields,field_description:sale_require_po_doc.field_sale_order__customer_need_po
+#, fuzzy
 msgid "Customer Requires PO"
-msgstr ""
+msgstr "O cliente require pedido de compra"
 
 #. module: sale_require_po_doc
 #: model:ir.model.fields,help:sale_require_po_doc.field_res_partner__sale_doc
 #: model:ir.model.fields,help:sale_require_po_doc.field_res_users__sale_doc
 #: model:ir.model.fields,help:sale_require_po_doc.field_sale_order__sale_doc
+#, fuzzy
 msgid ""
 "Details of the sales documentation required for this customer. Sales "
 "documentation notes field will be required on Sales Orders This is "
 "complementary to requiring a PO number, and can be used with or without that"
 " setting."
 msgstr ""
+"Detalles da documentación de venda requirida para este cliente. O campo de "
+"notas de documentación de venda será obrigatorio nos pedidos de venda. Isto "
+"é complementario a requirir un número de pedido de compra, e pode usarse con "
+"ou sen esa configuración."
 
 #. module: sale_require_po_doc
 #: model:ir.model.fields.selection,name:sale_require_po_doc.selection__sale_order__sale_document_option__done
+#, fuzzy
 msgid "Documentation required obtained and archived"
-msgstr ""
+msgstr "Documentación requirida obtida e arquivada"
 
 #. module: sale_require_po_doc
 #: model:ir.model.fields.selection,name:sale_require_po_doc.selection__sale_order__sale_document_option__no_need
+#, fuzzy
 msgid "No documentation needed for this Sale"
-msgstr ""
+msgstr "Non se necesita documentación para esta venda"
 
 #. module: sale_require_po_doc
 #: model:ir.model.fields,field_description:sale_require_po_doc.field_sale_order__sale_document_option
+#, fuzzy
 msgid "Sale Documentation"
-msgstr ""
+msgstr "Documentación de venda"
 
 #. module: sale_require_po_doc
 #: model:ir.model.fields,field_description:sale_require_po_doc.field_sale_order__sale_document_note
+#, fuzzy
 msgid "Sale Documentation Notes"
-msgstr ""
+msgstr "Notas de documentación de venda"
 
 #. module: sale_require_po_doc
 #: model:ir.model,name:sale_require_po_doc.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_require_po_doc
 #: model:ir.model.fields,field_description:sale_require_po_doc.field_res_partner__sale_doc
 #: model:ir.model.fields,field_description:sale_require_po_doc.field_res_users__sale_doc
 #: model:ir.model.fields,field_description:sale_require_po_doc.field_sale_order__sale_doc
+#, fuzzy
 msgid "Sales Require Documentation"
-msgstr ""
+msgstr "As vendas requiren documentación"
 
 #. module: sale_require_po_doc
 #. odoo-python
 #: code:addons/sale_require_po_doc/models/sale_order.py:0
+#, fuzzy
 msgid "You can not confirm sale order without Customer reference."
-msgstr ""
+msgstr "Non pode confirmar o pedido de venda sen a referencia do cliente."
 
 #. module: sale_require_po_doc
 #. odoo-python
 #: code:addons/sale_require_po_doc/models/sale_order.py:0
+#, fuzzy
 msgid "You can not confirm sale order without Sale Documentation."
-msgstr ""
+msgstr "Non pode confirmar o pedido de venda sen a documentación de venda."
