@@ -6,53 +6,68 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:43+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_automatic_workflow_periodicity
 #: model:ir.model.fields,field_description:sale_automatic_workflow_periodicity.field_sale_workflow_process__periodicity_check_create_date
+#, fuzzy
 msgid "Enforce on creation time"
-msgstr ""
+msgstr "Aplicar no momento da creación"
 
 #. module: sale_automatic_workflow_periodicity
 #: model:ir.model.fields,field_description:sale_automatic_workflow_periodicity.field_sale_workflow_process__next_execution
+#, fuzzy
 msgid "Next Execution"
-msgstr ""
+msgstr "Próxima execución"
 
 #. module: sale_automatic_workflow_periodicity
 #: model:ir.model.fields,field_description:sale_automatic_workflow_periodicity.field_sale_workflow_process__periodicity
+#, fuzzy
 msgid "Run every (in seconds)"
-msgstr ""
+msgstr "Executar cada (en segundos)"
 
 #. module: sale_automatic_workflow_periodicity
 #: model:ir.model,name:sale_automatic_workflow_periodicity.model_sale_workflow_process
+#, fuzzy
 msgid "Sale Workflow Process"
-msgstr ""
+msgstr "Proceso do fluxo de venda"
 
 #. module: sale_automatic_workflow_periodicity
 #: model:ir.model,name:sale_automatic_workflow_periodicity.model_automatic_workflow_job
+#, fuzzy
 msgid ""
 "Scheduler that will play automatically the validation of invoices, "
 "pickings..."
 msgstr ""
+"Programador que executará automaticamente a validación de facturas, "
+"albarás..."
 
 #. module: sale_automatic_workflow_periodicity
 #: model:ir.model.fields,help:sale_automatic_workflow_periodicity.field_sale_workflow_process__periodicity
+#, fuzzy
 msgid "Sets a periodicity for this workflow to be executed (in seconds)"
 msgstr ""
+"Establece unha periodicidade para que se execute este fluxo de traballo (en "
+"segundos)"
 
 #. module: sale_automatic_workflow_periodicity
 #: model:ir.model.fields,help:sale_automatic_workflow_periodicity.field_sale_workflow_process__periodicity_check_create_date
+#, fuzzy
 msgid ""
 "When checked only sales created before the last execution will be processed."
 msgstr ""
+"Se se marca, só se procesarán as vendas creadas antes da última execución."
 
 #. module: sale_automatic_workflow_periodicity
 #: model_terms:ir.ui.view,arch_db:sale_automatic_workflow_periodicity.sale_workflow_process_view_form
+#, fuzzy
 msgid "Workflow execution periodicity"
-msgstr ""
+msgstr "Periodicidade de execución do fluxo de traballo"
