@@ -6,100 +6,119 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_partner_primeship
 #: model_terms:ir.ui.view,arch_db:sale_partner_primeship.view_partner_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\">Primeships</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Primeships</span>"
 
 #. module: sale_partner_primeship
 #: model:ir.model.constraint,message:sale_partner_primeship.constraint_sale_primeship_unique_order_line
+#, fuzzy
 msgid "A sale order line can only have one primeship!"
-msgstr ""
+msgstr "Unha liña de pedido de venda só pode ter un primeship!"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_product_product__primeship_activation
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_product_template__primeship_activation
+#, fuzzy
 msgid "Activates primeship"
-msgstr ""
+msgstr "Activa primeship"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_primeship__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_res_partner__active_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_res_users__active_primeship
+#, fuzzy
 msgid "Active Primeship"
-msgstr ""
+msgstr "Primeship activa"
 
 #. module: sale_partner_primeship
 #: model:ir.actions.server,name:sale_partner_primeship.ir_cron_check_primeship_expired_ir_actions_server
+#, fuzzy
 msgid "Check for Expired Partner Primeships"
-msgstr ""
+msgstr "Comprobar primeships de socios caducados"
 
 #. module: sale_partner_primeship
 #: model:ir.model,name:sale_partner_primeship.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_primeship__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_primeship__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_primeship__current
+#, fuzzy
 msgid "Currently Active"
-msgstr ""
+msgstr "Activo actualmente"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_primeship__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_primeship__end_date
+#, fuzzy
 msgid "End Date"
-msgstr ""
+msgstr "Data de finalización"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_primeship__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_primeship__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_primeship__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_primeship__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_primeship__partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: sale_partner_primeship
 #: model:ir.actions.act_window,name:sale_partner_primeship.sale_primeship_action
@@ -107,72 +126,85 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_res_users__primeship_ids
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_order_line__primeship_ids
 #: model_terms:ir.ui.view,arch_db:sale_partner_primeship.sale_primeship_view_form
+#, fuzzy
 msgid "Primeship"
-msgstr ""
+msgstr "Primeship"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_product_product__primeship_duration
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_product_template__primeship_duration
+#, fuzzy
 msgid "Primeship duration (in months)"
-msgstr ""
+msgstr "Duración do primeship (en meses)"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_order_line__primeship_id
 #: model_terms:ir.ui.view,arch_db:sale_partner_primeship.product_template_only_form_view
 #: model_terms:ir.ui.view,arch_db:sale_partner_primeship.sale_primeship_view_tree
 #: model_terms:ir.ui.view,arch_db:sale_partner_primeship.view_partner_form
+#, fuzzy
 msgid "Primeships"
-msgstr ""
+msgstr "Primeships"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_res_partner__primeship_count
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_res_users__primeship_count
+#, fuzzy
 msgid "Primeships Count"
-msgstr ""
+msgstr "Número de primeships"
 
 #. module: sale_partner_primeship
 #. odoo-python
 #: code:addons/sale_partner_primeship/models/sale_primeship.py:0
+#, fuzzy
 msgid "Primeships cannot overlaps"
-msgstr ""
+msgstr "Os primeships non se poden solapar"
 
 #. module: sale_partner_primeship
 #: model:ir.model,name:sale_partner_primeship.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_primeship__order_id
+#, fuzzy
 msgid "Sale Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_primeship__order_line_id
+#, fuzzy
 msgid "Sale Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_partner_primeship
 #: model:ir.model,name:sale_partner_primeship.model_sale_primeship
+#, fuzzy
 msgid "Sale Prime Memberships"
-msgstr ""
+msgstr "Primeships de venda"
 
 #. module: sale_partner_primeship
 #: model:ir.model,name:sale_partner_primeship.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_partner_primeship
 #: model:ir.model,name:sale_partner_primeship.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_partner_primeship
 #: model:ir.model.fields,field_description:sale_partner_primeship.field_sale_primeship__start_date
+#, fuzzy
 msgid "Start Date"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: sale_partner_primeship
 #. odoo-python
 #: code:addons/sale_partner_primeship/models/sale_primeship.py:0
+#, fuzzy
 msgid "The end date cannot be before start date"
-msgstr ""
+msgstr "A data de fin non pode ser anterior á data de inicio"
