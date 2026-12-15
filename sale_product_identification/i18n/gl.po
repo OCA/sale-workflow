@@ -6,13 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_product_identification
 #. odoo-python
@@ -26,6 +28,7 @@ msgstr ""
 #. module: sale_product_identification
 #. odoo-python
 #: code:addons/sale_product_identification/models/product_template_id_category.py:0
+#, fuzzy
 msgid ""
 "# Extra validation executed during identification checks.\n"
 "              # Leave this field empty or commented to skip the extra validation.\n"
@@ -42,168 +45,225 @@ msgid ""
 "              #                                      # amount is below 500\n"
 "          "
 msgstr ""
+"# Validación adicional executada durante as comprobacións de "
+"identificación.\n"
+" # Deixe este campo baleiro ou comentado para omitir a validación "
+"adicional.\n"
+" # Variables dispoñibles:\n"
+" # env: contorno no que se activa a acción\n"
+" # order: rexistro actual do sale.order\n"
+" # time, datetime, dateutil, timezone: bibliotecas útiles de Python\n"
+" # float_compare: función de utilidade para comparar\n"
+" # flotantes segundo a precisión específica\n"
+" # result (bool): Establecer en True para aprobar a validación,\n"
+" # manter en False para rexeitala.\n"
+" # Exemplo:\n"
+" # result = order.amount_total < 500.0 # aprobar só cando\n"
+" # # o importe é inferior a 500\n"
+"          "
 
 #. module: sale_product_identification
 #. odoo-python
 #: code:addons/sale_product_identification/models/res_partner_id_number.py:0
+#, fuzzy
 msgid "A client is required to verify identifications."
-msgstr ""
+msgstr "Requírese un cliente para verificar identificacións."
 
 #. module: sale_product_identification
 #: model:ir.model.fields,help:sale_product_identification.field_product_template_id_category__message
+#, fuzzy
 msgid ""
 "Allows you to define a description of why this identification is being added.\n"
 "Example: Asking the customer for identification"
 msgstr ""
+"Permite definir unha descrición do motivo polo que se engade esta "
+"identificación.\n"
+"Exemplo: Solicitar identificación ao cliente"
 
 #. module: sale_product_identification
 #. odoo-python
 #: code:addons/sale_product_identification/models/product_template_id_category.py:0
+#, fuzzy
 msgid ""
 "An error occurred while evaluating the expression for product %(product)s and identification category %(category)s: \n"
 "\n"
 msgstr ""
+"Produciuse un erro ao avaliar a expresión para o produto %(product)s e a "
+"categoría de identificación %(category)s: \n"
+"\n"
 
 #. module: sale_product_identification
 #: model_terms:ir.ui.view,arch_db:sale_product_identification.confirm_identification_view
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: sale_product_identification
 #: model:ir.model.fields,field_description:sale_product_identification.field_product_template_id_category__category_id
+#, fuzzy
 msgid "Category"
-msgstr ""
+msgstr "Categoría"
 
 #. module: sale_product_identification
 #: model_terms:ir.ui.view,arch_db:sale_product_identification.confirm_identification_view
+#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
 
 #. module: sale_product_identification
 #: model:ir.model,name:sale_product_identification.model_confirm_identification
+#, fuzzy
 msgid "Confirm Identification Wizard"
-msgstr ""
+msgstr "Asistente de confirmación de identificación"
 
 #. module: sale_product_identification
 #: model_terms:ir.ui.view,arch_db:sale_product_identification.confirm_identification_view
+#, fuzzy
 msgid "Confirm identifications"
-msgstr ""
+msgstr "Confirmar identificacións"
 
 #. module: sale_product_identification
 #: model:ir.model.fields,field_description:sale_product_identification.field_confirm_identification__create_uid
 #: model:ir.model.fields,field_description:sale_product_identification.field_product_template_id_category__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: sale_product_identification
 #: model:ir.model.fields,field_description:sale_product_identification.field_confirm_identification__create_date
 #: model:ir.model.fields,field_description:sale_product_identification.field_product_template_id_category__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: sale_product_identification
 #: model:ir.model.fields,help:sale_product_identification.field_product_template_id_category__value
+#, fuzzy
 msgid ""
 "Define the Python expression to perform an extra check. Leave this field "
 "blank if you do not want this check. Note that it will always be evaluated."
 msgstr ""
+"Define a expresión de Python para realizar unha comprobación adicional. "
+"Deixe este campo en branco se non desexa realizar esta comprobación. Teña en "
+"conta que sempre se avaliará."
 
 #. module: sale_product_identification
 #: model:ir.model.fields,help:sale_product_identification.field_product_template_id_category__is_mandatory
+#, fuzzy
 msgid "Defines whether identification is mandatory."
-msgstr ""
+msgstr "Define se a identificación é obrigatoria."
 
 #. module: sale_product_identification
 #: model:ir.model.fields,field_description:sale_product_identification.field_confirm_identification__display_name
 #: model:ir.model.fields,field_description:sale_product_identification.field_product_template_id_category__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: sale_product_identification
 #: model:ir.model.fields,field_description:sale_product_identification.field_product_template_id_category__value
+#, fuzzy
 msgid "Extra validation"
-msgstr ""
+msgstr "Validación adicional"
 
 #. module: sale_product_identification
 #: model:ir.model.fields,field_description:sale_product_identification.field_confirm_identification__id
 #: model:ir.model.fields,field_description:sale_product_identification.field_product_template_id_category__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: sale_product_identification
 #: model_terms:ir.ui.view,arch_db:sale_product_identification.product_template_only_form_view
+#, fuzzy
 msgid "Identification"
-msgstr ""
+msgstr "Identificación"
 
 #. module: sale_product_identification
 #: model:ir.model.fields,field_description:sale_product_identification.field_product_template_id_category__is_mandatory
+#, fuzzy
 msgid "Is Mandatory"
-msgstr ""
+msgstr "É obrigatorio"
 
 #. module: sale_product_identification
 #: model:ir.model.fields,field_description:sale_product_identification.field_confirm_identification__write_uid
 #: model:ir.model.fields,field_description:sale_product_identification.field_product_template_id_category__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: sale_product_identification
 #: model:ir.model.fields,field_description:sale_product_identification.field_confirm_identification__write_date
 #: model:ir.model.fields,field_description:sale_product_identification.field_product_template_id_category__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: sale_product_identification
 #: model:ir.model.fields,field_description:sale_product_identification.field_confirm_identification__message
 #: model:ir.model.fields,field_description:sale_product_identification.field_product_template_id_category__message
+#, fuzzy
 msgid "Message"
-msgstr ""
+msgstr "Mensaxe"
 
 #. module: sale_product_identification
 #: model:ir.model.fields,field_description:sale_product_identification.field_confirm_identification__order_ids
+#, fuzzy
 msgid "Orders"
-msgstr ""
+msgstr "Pedidos"
 
 #. module: sale_product_identification
 #: model:ir.model,name:sale_product_identification.model_res_partner_id_number
+#, fuzzy
 msgid "Partner ID Number"
-msgstr ""
+msgstr "Número de identificación do contacto"
 
 #. module: sale_product_identification
 #: model:ir.model,name:sale_product_identification.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: sale_product_identification
 #: model:ir.model,name:sale_product_identification.model_product_template_id_category
+#, fuzzy
 msgid "Product Template Identification Category"
-msgstr ""
+msgstr "Categoría de identificación do modelo de produto"
 
 #. module: sale_product_identification
 #: model:ir.model.fields,field_description:sale_product_identification.field_product_template_id_category__product_tmpl_id
+#, fuzzy
 msgid "Product Tmpl"
-msgstr ""
+msgstr "Modelo de produto"
 
 #. module: sale_product_identification
 #: model:ir.model.fields,field_description:sale_product_identification.field_product_product__product_tmpl_category_ids
 #: model:ir.model.fields,field_description:sale_product_identification.field_product_template__product_tmpl_category_ids
+#, fuzzy
 msgid "Product Tmpl Category"
-msgstr ""
+msgstr "Categoría de modelo de produto"
 
 #. module: sale_product_identification
 #: model:ir.model.fields,field_description:sale_product_identification.field_product_product__required_identification
 #: model:ir.model.fields,field_description:sale_product_identification.field_product_template__required_identification
+#, fuzzy
 msgid "Required Identification"
-msgstr ""
+msgstr "Identificación obrigatoria"
 
 #. module: sale_product_identification
 #: model:ir.model,name:sale_product_identification.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_product_identification
 #. odoo-python
 #: code:addons/sale_product_identification/models/product_template.py:0
+#, fuzzy
 msgid ""
 "There are repeated categories in the identifications configuration, the quantities are shown below.\n"
 "%(categories)s"
 msgstr ""
+"Existen categorías repetidas na configuración de identificacións; as "
+"cantidades amósanse a continuación.\n"
+"%(categories)s"
