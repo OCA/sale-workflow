@@ -6,148 +6,191 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_order_line_client_order_ref
 #: model:ir.model.fields.selection,name:sale_order_line_client_order_ref.selection__res_company__so_line_client_ref_policy__sync
 #: model:ir.model.fields.selection,name:sale_order_line_client_order_ref.selection__res_partner__so_line_client_ref_policy__sync
+#, fuzzy
 msgid "Always"
-msgstr ""
+msgstr "Sempre"
 
 #. module: sale_order_line_client_order_ref
 #: model:ir.model.fields,field_description:sale_order_line_client_order_ref.field_res_company__client_order_ref_in_invoice_line_desc
 #: model:ir.model.fields,field_description:sale_order_line_client_order_ref.field_res_config_settings__client_order_ref_in_invoice_line_desc
+#, fuzzy
 msgid "Client Order Ref In Invoice Line Desc"
-msgstr ""
+msgstr "Referencia do pedido do cliente na descrición da liña da factura"
 
 #. module: sale_order_line_client_order_ref
 #: model:ir.model,name:sale_order_line_client_order_ref.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: sale_order_line_client_order_ref
 #: model:ir.model,name:sale_order_line_client_order_ref.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_order_line_client_order_ref
 #: model:ir.model,name:sale_order_line_client_order_ref.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: sale_order_line_client_order_ref
 #: model:ir.model.fields,help:sale_order_line_client_order_ref.field_res_partner__so_line_client_ref_policy
 #: model:ir.model.fields,help:sale_order_line_client_order_ref.field_res_users__so_line_client_ref_policy
+#, fuzzy
 msgid ""
 "Controls how the Sales Order's Customer Order Reference is applied to sales order lines. This setting overrides the company-level configuration.\n"
 "- Always: copy the order value when it's updated.\n"
 "- Never: never sync the order value to lines."
 msgstr ""
+"Controla como se aplica a referencia do pedido do cliente do pedido de venda "
+"ás liñas do pedido de venda. Este axuste substitúe a configuración da "
+"empresa.\n"
+"- Sempre: copia o valor do pedido cando se actualiza.\n"
+"- Nunca: nunca sincroniza o valor do pedido coas liñas."
 
 #. module: sale_order_line_client_order_ref
 #: model:ir.model.fields,field_description:sale_order_line_client_order_ref.field_account_move_line__client_order_ref
 #: model:ir.model.fields,field_description:sale_order_line_client_order_ref.field_sale_order_line__client_order_ref
+#, fuzzy
 msgid "Customer Order Ref"
-msgstr ""
+msgstr "Referencia do pedido do cliente"
 
 #. module: sale_order_line_client_order_ref
 #. odoo-python
 #: code:addons/sale_order_line_client_order_ref/models/sale_order_line.py:0
+#, fuzzy
 msgid "Customer Order Ref:"
-msgstr ""
+msgstr "Referencia do pedido do cliente:"
 
 #. module: sale_order_line_client_order_ref
 #: model_terms:ir.ui.view,arch_db:sale_order_line_client_order_ref.view_invoice_config_settings
+#, fuzzy
 msgid ""
 "If selected, the Order Ref column will be added to the lines in the invoice "
 "report (PDF)"
 msgstr ""
+"Se se selecciona, a columna Ref. do pedido engadirase ás liñas do informe da "
+"factura (PDF)"
 
 #. module: sale_order_line_client_order_ref
 #: model_terms:ir.ui.view,arch_db:sale_order_line_client_order_ref.view_sale_config_settings
+#, fuzzy
 msgid ""
 "If selected, the Order Ref column will be added to the lines in the sale "
 "report (PDF)"
 msgstr ""
+"Se se selecciona, a columna Ref. do pedido engadirase ás liñas do informe de "
+"venda (PDF)"
 
 #. module: sale_order_line_client_order_ref
 #: model_terms:ir.ui.view,arch_db:sale_order_line_client_order_ref.view_sale_config_settings
+#, fuzzy
 msgid "Include Customer Order Reference in Invoice Line Description"
 msgstr ""
+"Incluír a referencia do pedido do cliente na descrición das liñas da factura"
 
 #. module: sale_order_line_client_order_ref
 #: model:ir.model,name:sale_order_line_client_order_ref.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: sale_order_line_client_order_ref
 #: model:ir.model.fields.selection,name:sale_order_line_client_order_ref.selection__res_company__so_line_client_ref_policy__never
 #: model:ir.model.fields.selection,name:sale_order_line_client_order_ref.selection__res_partner__so_line_client_ref_policy__never
+#, fuzzy
 msgid "Never"
-msgstr ""
+msgstr "Nunca"
 
 #. module: sale_order_line_client_order_ref
 #: model_terms:ir.ui.view,arch_db:sale_order_line_client_order_ref.report_invoice_document_inherit
 #: model_terms:ir.ui.view,arch_db:sale_order_line_client_order_ref.report_saleorder_document_inherit
+#, fuzzy
 msgid "Order Ref"
-msgstr ""
+msgstr "Ref. do pedido"
 
 #. module: sale_order_line_client_order_ref
 #: model:ir.model.fields,field_description:sale_order_line_client_order_ref.field_res_company__so_line_client_ref_policy
 #: model:ir.model.fields,field_description:sale_order_line_client_order_ref.field_res_config_settings__so_line_client_ref_policy
 #: model:ir.model.fields,field_description:sale_order_line_client_order_ref.field_res_partner__so_line_client_ref_policy
 #: model:ir.model.fields,field_description:sale_order_line_client_order_ref.field_res_users__so_line_client_ref_policy
+#, fuzzy
 msgid "SO Line Customer Order Ref Sync Policy"
 msgstr ""
+"Política de sincronización da referencia do pedido do cliente nas liñas do "
+"pedido de venda"
 
 #. module: sale_order_line_client_order_ref
 #: model:ir.model,name:sale_order_line_client_order_ref.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_order_line_client_order_ref
 #: model_terms:ir.ui.view,arch_db:sale_order_line_client_order_ref.view_sale_config_settings
+#, fuzzy
 msgid "Sales Order Line Customer Order Ref Sync(chronization) Policy"
 msgstr ""
+"Política de sincronización da referencia do pedido do cliente nas liñas do "
+"pedido de venda"
 
 #. module: sale_order_line_client_order_ref
 #: model_terms:ir.ui.view,arch_db:sale_order_line_client_order_ref.view_sale_config_settings
+#, fuzzy
 msgid ""
 "Select the policy to sync the customer order reference from the sales order "
 "to its lines."
 msgstr ""
+"Seleccione a política para sincronizar a referencia do pedido do cliente "
+"desde o pedido de venda ata as súas liñas."
 
 #. module: sale_order_line_client_order_ref
 #: model:ir.model.fields,field_description:sale_order_line_client_order_ref.field_res_company__show_client_order_ref_invoice
 #: model:ir.model.fields,field_description:sale_order_line_client_order_ref.field_res_config_settings__show_client_order_ref_invoice
+#, fuzzy
 msgid "Show Client Order Ref Invoice"
-msgstr ""
+msgstr "Mostrar a referencia do pedido do cliente na factura"
 
 #. module: sale_order_line_client_order_ref
 #: model:ir.model.fields,field_description:sale_order_line_client_order_ref.field_res_company__show_client_order_ref_sale
 #: model:ir.model.fields,field_description:sale_order_line_client_order_ref.field_res_config_settings__show_client_order_ref_sale
+#, fuzzy
 msgid "Show Client Order Ref Sale"
-msgstr ""
+msgstr "Mostrar a referencia do pedido do cliente na venda"
 
 #. module: sale_order_line_client_order_ref
 #: model_terms:ir.ui.view,arch_db:sale_order_line_client_order_ref.view_invoice_config_settings
+#, fuzzy
 msgid "Show Customer Order Reference in Invoice Reports (PDF)"
-msgstr ""
+msgstr "Mostrar a referencia do pedido do cliente nos informes de factura (PDF)"
 
 #. module: sale_order_line_client_order_ref
 #: model_terms:ir.ui.view,arch_db:sale_order_line_client_order_ref.view_sale_config_settings
+#, fuzzy
 msgid "Show Customer Order Reference in Sale Reports (PDF)"
-msgstr ""
+msgstr "Mostrar a referencia do pedido do cliente nos informes de venda (PDF)"
 
 #. module: sale_order_line_client_order_ref
 #: model_terms:ir.ui.view,arch_db:sale_order_line_client_order_ref.view_sale_config_settings
+#, fuzzy
 msgid ""
 "When enabled, the invoice line description will begin with the customer "
 "order reference, followed by a new line and the original description."
 msgstr ""
+"Cando se activa, a descrición da liña da factura comezará coa referencia do "
+"pedido do cliente, seguida dunha nova liña e da descrición orixinal."
