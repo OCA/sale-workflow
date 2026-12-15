@@ -6,46 +6,57 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_order_line_chained_move
 #: model:ir.model.fields,field_description:sale_order_line_chained_move.field_sale_order_line__chained_move_ids
+#, fuzzy
 msgid "Chained Move"
-msgstr ""
+msgstr "Movemento encadeado"
 
 #. module: sale_order_line_chained_move
 #: model:ir.model.fields,field_description:sale_order_line_chained_move.field_stock_rule__preserve_separate_so_lines
+#, fuzzy
 msgid "Preserve Separate Sale Order Lines"
-msgstr ""
+msgstr "Preservar as liñas do pedido de venda separadas"
 
 #. module: sale_order_line_chained_move
 #: model:ir.model.fields,help:sale_order_line_chained_move.field_stock_rule__preserve_separate_so_lines
+#, fuzzy
 msgid ""
 "Prevents Odoo's default behaviour of merging moves with the same product."
 msgstr ""
+"Impide o comportamento predeterminado de Odoo de fusionar movementos co "
+"mesmo produto."
 
 #. module: sale_order_line_chained_move
 #: model:ir.model.fields,field_description:sale_order_line_chained_move.field_stock_move__related_sale_line_id
+#, fuzzy
 msgid "Related Sale Line"
-msgstr ""
+msgstr "Liña de venda relacionada"
 
 #. module: sale_order_line_chained_move
 #: model:ir.model,name:sale_order_line_chained_move.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_order_line_chained_move
 #: model:ir.model,name:sale_order_line_chained_move.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: sale_order_line_chained_move
 #: model:ir.model,name:sale_order_line_chained_move.model_stock_rule
+#, fuzzy
 msgid "Stock Rule"
-msgstr ""
+msgstr "Regra de inventario"
