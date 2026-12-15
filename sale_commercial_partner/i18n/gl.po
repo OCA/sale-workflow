@@ -6,83 +6,104 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:43+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_commercial_partner
 #: model:ir.model,name:sale_commercial_partner.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: sale_commercial_partner
 #: model:ir.model,name:sale_commercial_partner.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_commercial_partner
 #: model:ir.model.fields,field_description:sale_commercial_partner.field_sale_order__commercial_partner_id
 #: model_terms:ir.ui.view,arch_db:sale_commercial_partner.sale_report_search
 #: model_terms:ir.ui.view,arch_db:sale_commercial_partner.view_sales_order_filter
+#, fuzzy
 msgid "Customer Entity"
-msgstr ""
+msgstr "Entidade do cliente"
 
 #. module: sale_commercial_partner
 #: model_terms:ir.ui.view,arch_db:sale_commercial_partner.res_config_settings_view_form
+#, fuzzy
 msgid "Filter Invoice Address by Customer’s Commercial Partner"
-msgstr ""
+msgstr "Filtrar o enderezo de facturación polo asociado comercial do cliente"
 
 #. module: sale_commercial_partner
 #: model_terms:ir.ui.view,arch_db:sale_commercial_partner.res_config_settings_view_form
+#, fuzzy
 msgid "Filter Shipping Address by Customer’s Commercial Partner"
-msgstr ""
+msgstr "Filtrar o enderezo de envío polo asociado comercial do cliente"
 
 #. module: sale_commercial_partner
 #: model_terms:ir.ui.view,arch_db:sale_commercial_partner.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "If enabled, the delivery address can only be selected from partners whose "
 "commercial partner is the same as the sales order’s customer."
 msgstr ""
+"Se está activado, o enderezo de entrega só se pode seleccionar entre os "
+"asociados cuxo asociado comercial sexa o mesmo que o cliente do pedido de "
+"venda."
 
 #. module: sale_commercial_partner
 #: model_terms:ir.ui.view,arch_db:sale_commercial_partner.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "If enabled, the invoice address can only be selected from partners whose "
 "commercial partner is the same as the sales order’s customer."
 msgstr ""
+"Se está activado, o enderezo de facturación só se pode seleccionar entre os "
+"asociados cuxo asociado comercial sexa o mesmo que o cliente do pedido de "
+"venda."
 
 #. module: sale_commercial_partner
 #: model:ir.model.fields,field_description:sale_commercial_partner.field_sale_order__commercial_partner_invoice_id
+#, fuzzy
 msgid "Invoice Entity"
-msgstr ""
+msgstr "Entidade de facturación"
 
 #. module: sale_commercial_partner
 #: model:ir.model.fields,field_description:sale_commercial_partner.field_sale_order__partner_invoice_domain
+#, fuzzy
 msgid "Partner Invoice Domain"
-msgstr ""
+msgstr "Dominio de facturación do contacto"
 
 #. module: sale_commercial_partner
 #: model:ir.model.fields,field_description:sale_commercial_partner.field_sale_order__partner_shipping_domain
+#, fuzzy
 msgid "Partner Shipping Domain"
-msgstr ""
+msgstr "Dominio de envío do contacto"
 
 #. module: sale_commercial_partner
 #: model:ir.model,name:sale_commercial_partner.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_commercial_partner
 #: model:ir.model.fields,field_description:sale_commercial_partner.field_res_company__use_invoice_commercial_partner_filter
 #: model:ir.model.fields,field_description:sale_commercial_partner.field_res_config_settings__use_invoice_commercial_partner_filter
+#, fuzzy
 msgid "Use Invoice Commercial Partner Filter"
-msgstr ""
+msgstr "Usar filtro de socio comercial de factura"
 
 #. module: sale_commercial_partner
 #: model:ir.model.fields,field_description:sale_commercial_partner.field_res_company__use_shipping_commercial_partner_filter
 #: model:ir.model.fields,field_description:sale_commercial_partner.field_res_config_settings__use_shipping_commercial_partner_filter
+#, fuzzy
 msgid "Use Shipping Commercial Partner Filter"
-msgstr ""
+msgstr "Usar filtro de socio comercial de envío"
