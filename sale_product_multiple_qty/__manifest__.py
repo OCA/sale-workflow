@@ -3,7 +3,7 @@
 {
     "name": "Sale Product Multiple Qty",
     "summary": "Allows defining a sales quantity multiple on products.",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Sales",
     "website": "https://github.com/OCA/sale-workflow",
     "author": "Camptocamp SA, Odoo Community Association (OCA)",
