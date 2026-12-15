@@ -6,271 +6,329 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:43+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_block_no_stock
 #: model_terms:ir.ui.view,arch_db:sale_block_no_stock.sale_order_block_wizard_view
+#, fuzzy
 msgid "Adjust Packaging Quantity"
-msgstr ""
+msgstr "Axustar cantidade de envase"
 
 #. module: sale_block_no_stock
 #: model_terms:ir.ui.view,arch_db:sale_block_no_stock.sale_order_block_wizard_view
+#, fuzzy
 msgid "Adjust UoM Quantity"
-msgstr ""
+msgstr "Axustar cantidade en UdM"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_res_company__sale_line_block_allowed_groups
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_res_config_settings__sale_line_block_allowed_groups
+#, fuzzy
 msgid "Allowed Groups to bypass the block"
-msgstr ""
+msgstr "Grupos permitidos para evitar o bloqueo"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard__confirmation_allowed
+#, fuzzy
 msgid "Allowed to confirm"
-msgstr ""
+msgstr "Permitido para confirmar"
 
 #. module: sale_block_no_stock
 #: model_terms:ir.ui.view,arch_db:sale_block_no_stock.res_config_settings_view_form
+#, fuzzy
 msgid "Avoid selling more product than you have in stock or planned"
-msgstr ""
+msgstr "Evite vender máis produto do que ten en existencias ou planificado"
 
 #. module: sale_block_no_stock
 #: model_terms:ir.ui.view,arch_db:sale_block_no_stock.res_config_settings_view_form
+#, fuzzy
 msgid "Blocking sales due to lack of stock"
-msgstr ""
+msgstr "Bloqueo de vendas por falta de existencias"
 
 #. module: sale_block_no_stock
 #. odoo-python
 #: code:addons/sale_block_no_stock/wizard/sale_order_block_wizard.py:0
+#, fuzzy
 msgid ""
 "Cannot launch wizard from sale orders\n"
 "                    from different companies."
 msgstr ""
+"Non se pode iniciar o asistente desde pedidos de venda\n"
+"                    de empresas diferentes."
 
 #. module: sale_block_no_stock
 #: model_terms:ir.ui.view,arch_db:sale_block_no_stock.sale_order_block_wizard_view
+#, fuzzy
 msgid "Close"
-msgstr ""
+msgstr "Pechar"
 
 #. module: sale_block_no_stock
 #: model:ir.model,name:sale_block_no_stock.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: sale_block_no_stock
 #: model:ir.model,name:sale_block_no_stock.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_block_no_stock
 #: model_terms:ir.ui.view,arch_db:sale_block_no_stock.sale_order_block_wizard_view
+#, fuzzy
 msgid "Confirm anyway"
-msgstr ""
+msgstr "Confirmar igualmente"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard__create_uid
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard__create_date
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard__display_name
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: sale_block_no_stock
 #: model_terms:ir.ui.view,arch_db:sale_block_no_stock.res_config_settings_view_form
+#, fuzzy
 msgid "Field to compare against the quantity demanded"
-msgstr ""
+msgstr "Campo para comparar coa cantidade demandada"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_res_company__sale_line_field_block
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_res_config_settings__sale_line_field_block
+#, fuzzy
 msgid "Field to compare quantities on Sale Order Lines"
-msgstr ""
+msgstr "Campo para comparar cantidades nas liñas de pedido de venda"
 
 #. module: sale_block_no_stock
 #: model_terms:ir.ui.view,arch_db:sale_block_no_stock.res_config_settings_view_form
+#, fuzzy
 msgid "Groups allowed to bypass the block"
-msgstr ""
+msgstr "Grupos autorizados a evitar o bloqueo"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard__id
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard__is_packaging_adjustable
+#, fuzzy
 msgid "Is Packaging Adjustable"
-msgstr ""
+msgstr "É axustable por envases"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard__is_uom_adjustable
+#, fuzzy
 msgid "Is Uom Adjustable"
-msgstr ""
+msgstr "É axustable por UdM"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard__write_uid
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard__write_date
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__product_packaging_allowed_max_qty
+#, fuzzy
 msgid "Max. Qty. (Pkg.)"
-msgstr ""
+msgstr "Cant. Máx. (Env.)"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__product_uom_allowed_max_qty
+#, fuzzy
 msgid "Max. Qty. (UoM)"
-msgstr ""
+msgstr "Cant. Máx. (UdM)"
 
 #. module: sale_block_no_stock
 #: model_terms:ir.ui.view,arch_db:sale_block_no_stock.sale_order_block_wizard_view
+#, fuzzy
 msgid "Move to New Order"
-msgstr ""
+msgstr "Mover a un novo pedido"
 
 #. module: sale_block_no_stock
 #. odoo-python
 #: code:addons/sale_block_no_stock/wizard/sale_order_block_wizard.py:0
+#, fuzzy
 msgid "Order confirmed with errors by %s."
-msgstr ""
+msgstr "Pedido confirmado con erros por %s."
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__product_packaging_id
+#, fuzzy
 msgid "Packaging"
-msgstr ""
+msgstr "Embalaxe"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__product_id
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__product_packaging_qty
+#, fuzzy
 msgid "Qty. (Pkg.)"
-msgstr ""
+msgstr "Cant. (Env.)"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__product_uom_qty
+#, fuzzy
 msgid "Qty. (UoM)"
-msgstr ""
+msgstr "Cant. (UdM)"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard__sale_line_block_ids
+#, fuzzy
 msgid "Sale Block Lines"
-msgstr ""
+msgstr "Liñas de venda bloqueadas"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__sale_line_id
+#, fuzzy
 msgid "Sale Line"
-msgstr ""
+msgstr "Liña de venda"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__order_id
+#, fuzzy
 msgid "Sale Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_block_no_stock
 #: model_terms:ir.ui.view,arch_db:sale_block_no_stock.sale_order_block_wizard_view
+#, fuzzy
 msgid "Sale Order Block"
-msgstr ""
+msgstr "Bloqueo de pedidos de venda"
 
 #. module: sale_block_no_stock
 #: model:ir.model,name:sale_block_no_stock.model_sale_order_block_wizard
+#, fuzzy
 msgid "Sale Order Block Wizard"
-msgstr ""
+msgstr "Asistente de bloqueo de pedidos de venda"
 
 #. module: sale_block_no_stock
 #: model:ir.model,name:sale_block_no_stock.model_sale_order_block_wizard_line
+#, fuzzy
 msgid "Sale Order Block Wizard Line"
-msgstr ""
+msgstr "Liña do asistente de bloqueo de pedidos de venda"
 
 #. module: sale_block_no_stock
 #: model:ir.actions.act_window,name:sale_block_no_stock.sale_order_block_wizard_action
+#, fuzzy
 msgid "Sale Order Blocked to Confirm"
-msgstr ""
+msgstr "Pedido de venda bloqueado na confirmación"
 
 #. module: sale_block_no_stock
 #: model:ir.model,name:sale_block_no_stock.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,help:sale_block_no_stock.field_res_company__sale_line_block_allowed_groups
 #: model:ir.model.fields,help:sale_block_no_stock.field_res_config_settings__sale_line_block_allowed_groups
+#, fuzzy
 msgid ""
 "These groups will be able to bypass the block on the Sale Order Lines if the"
 " quantity is not enough"
 msgstr ""
+"Estes grupos poderán evitar o bloqueo nas liñas de pedido de venda se a "
+"cantidade non é suficiente"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,help:sale_block_no_stock.field_res_company__sale_line_field_block
 #: model:ir.model.fields,help:sale_block_no_stock.field_res_config_settings__sale_line_field_block
+#, fuzzy
 msgid ""
 "This field will be checked to block the Sale Order Lines if the quantity is "
 "not enough"
 msgstr ""
+"Este campo comprobarase para bloquear as liñas de pedido de venda se a "
+"cantidade non é suficiente"
 
 #. module: sale_block_no_stock
 #: model_terms:ir.ui.view,arch_db:sale_block_no_stock.sale_order_block_wizard_view
+#, fuzzy
 msgid ""
 "This order cannot be confirmed because it contains products that are not in "
 "stock. Please manage the following products before confirming the order."
 msgstr ""
+"Este pedido non se pode confirmar porque contén produtos que non están en "
+"existencias. Xestione os seguintes produtos antes de confirmar o pedido."
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__product_uom
+#, fuzzy
 msgid "UoM"
-msgstr ""
+msgstr "UdM"
 
 #. module: sale_block_no_stock
 #: model:ir.model.fields,field_description:sale_block_no_stock.field_sale_order_block_wizard_line__wizard_id
+#, fuzzy
 msgid "Wizard"
-msgstr ""
+msgstr "Asistente"
 
 #. module: sale_block_no_stock
 #: model_terms:ir.ui.view,arch_db:sale_block_no_stock.sale_order_block_wizard_view
+#, fuzzy
 msgid "You are going to confirm the Sale Order with not solved lines"
-msgstr ""
+msgstr "Vai confirmar pedidos de venda con liñas sen solventar"
 
 #. module: sale_block_no_stock
 #: model_terms:ir.ui.view,arch_db:sale_block_no_stock.sale_order_block_wizard_view
+#, fuzzy
 msgid "You are going to move pending lines to a new order"
-msgstr ""
+msgstr "Vai mover liñas a un novo pedido"
 
 #. module: sale_block_no_stock
 #. odoo-python
 #: code:addons/sale_block_no_stock/wizard/sale_order_block_wizard.py:0
+#, fuzzy
 msgid "You are not allowed to confirm these orders."
-msgstr ""
+msgstr "Non está autorizado a confirmar estes pedidos."
 
 #. module: sale_block_no_stock
 #: model_terms:ir.ui.view,arch_db:sale_block_no_stock.sale_order_block_wizard_view
+#, fuzzy
 msgid "or"
-msgstr ""
+msgstr "ou"
