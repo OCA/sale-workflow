@@ -6,68 +6,81 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 22:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_invoice_frequency
 #: model:sale.invoice.frequency,name:sale_invoice_frequency.sale_invoice_frequency_annual
+#, fuzzy
 msgid "Annual"
-msgstr ""
+msgstr "Anual"
 
 #. module: sale_invoice_frequency
 #: model:sale.invoice.frequency,name:sale_invoice_frequency.sale_invoice_frequency_biannual
+#, fuzzy
 msgid "Biannual"
-msgstr ""
+msgstr "Semestral"
 
 #. module: sale_invoice_frequency
 #: model:sale.invoice.frequency,name:sale_invoice_frequency.sale_invoice_frequency_biweekly
+#, fuzzy
 msgid "Biweekly"
-msgstr ""
+msgstr "Quincenal"
 
 #. module: sale_invoice_frequency
 #: model:ir.model,name:sale_invoice_frequency.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: sale_invoice_frequency
 #: model_terms:ir.actions.act_window,help:sale_invoice_frequency.sale_invoice_frequency_action
+#, fuzzy
 msgid "Create a new invoicing frequency record"
-msgstr ""
+msgstr "Crea un novo rexistro de Frecuencia de facturación"
 
 #. module: sale_invoice_frequency
 #: model:ir.model.fields,field_description:sale_invoice_frequency.field_sale_invoice_frequency__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: sale_invoice_frequency
 #: model:ir.model.fields,field_description:sale_invoice_frequency.field_sale_invoice_frequency__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: sale_invoice_frequency
 #: model:sale.invoice.frequency,name:sale_invoice_frequency.sale_invoice_frequency_daily
+#, fuzzy
 msgid "Daily"
-msgstr ""
+msgstr "Diariamente"
 
 #. module: sale_invoice_frequency
 #: model:ir.model.fields,field_description:sale_invoice_frequency.field_sale_invoice_frequency__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: sale_invoice_frequency
 #: model:ir.model.fields,field_description:sale_invoice_frequency.field_sale_invoice_frequency__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: sale_invoice_frequency
 #: model_terms:ir.ui.view,arch_db:sale_invoice_frequency.view_sales_order_filter
+#, fuzzy
 msgid "Invoice frequency"
-msgstr ""
+msgstr "Frecuencia de facturación"
 
 #. module: sale_invoice_frequency
 #: model:ir.actions.act_window,name:sale_invoice_frequency.sale_invoice_frequency_action
@@ -75,63 +88,77 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_invoice_frequency.field_res_users__invoice_frequency_id
 #: model:ir.model.fields,field_description:sale_invoice_frequency.field_sale_order__invoice_frequency_id
 #: model:ir.ui.menu,name:sale_invoice_frequency.sale_invoice_frequency_menu
+#, fuzzy
 msgid "Invoicing frequency"
-msgstr ""
+msgstr "Frecuencia de facturación"
 
 #. module: sale_invoice_frequency
 #: model:ir.model,name:sale_invoice_frequency.model_sale_invoice_frequency
+#, fuzzy
 msgid "Invoicing frequency for Customers"
-msgstr ""
+msgstr "Frecuencia de facturación para clientes"
 
 #. module: sale_invoice_frequency
 #: model:ir.model.fields,help:sale_invoice_frequency.field_res_partner__invoice_frequency_id
 #: model:ir.model.fields,help:sale_invoice_frequency.field_res_users__invoice_frequency_id
+#, fuzzy
 msgid "Invoicing frequency for this customer"
-msgstr ""
+msgstr "Frecuencia de facturación para este cliente"
 
 #. module: sale_invoice_frequency
 #: model:ir.model.fields,help:sale_invoice_frequency.field_sale_order__invoice_frequency_id
+#, fuzzy
 msgid "Invoicing frequency for this order"
-msgstr ""
+msgstr "Frecuencia de facturación para este pedido"
 
 #. module: sale_invoice_frequency
 #: model:ir.model.fields,field_description:sale_invoice_frequency.field_sale_invoice_frequency__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: sale_invoice_frequency
 #: model:ir.model.fields,field_description:sale_invoice_frequency.field_sale_invoice_frequency__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: sale_invoice_frequency
 #: model:sale.invoice.frequency,name:sale_invoice_frequency.sale_invoice_frequency_monthly
+#, fuzzy
 msgid "Monthly"
-msgstr ""
+msgstr "Mensualmente"
 
 #. module: sale_invoice_frequency
 #: model:ir.model.fields,field_description:sale_invoice_frequency.field_sale_invoice_frequency__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: sale_invoice_frequency
 #: model_terms:ir.actions.act_window,help:sale_invoice_frequency.sale_invoice_frequency_action
+#, fuzzy
 msgid ""
 "Once the invoicing frequency record is created, you can assign it to a "
 "Customer."
 msgstr ""
+"Unha vez que o rexistro de Frecuencia de facturación estea creado, pode "
+"asignarllelo a un cliente."
 
 #. module: sale_invoice_frequency
 #: model:sale.invoice.frequency,name:sale_invoice_frequency.sale_invoice_frequency_quarterly
+#, fuzzy
 msgid "Quarterly"
-msgstr ""
+msgstr "Trimestralmente"
 
 #. module: sale_invoice_frequency
 #: model:ir.model,name:sale_invoice_frequency.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_invoice_frequency
 #: model:sale.invoice.frequency,name:sale_invoice_frequency.sale_invoice_frequency_weekly
+#, fuzzy
 msgid "Weekly"
-msgstr ""
+msgstr "Semanalmente"
