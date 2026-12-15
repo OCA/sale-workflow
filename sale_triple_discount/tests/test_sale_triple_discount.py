@@ -402,6 +402,51 @@ class TestSaleOrder(SaleTripleDiscountCommon):
             self.assertAlmostEqual(line_form.discount, 14.5)
         self.assertAlmostEqual(self.so_line1.discount, 14.5)
 
+    def test_19_pricelist_change_in_the_form_sets_discount1(self) -> None:
+        """Changing the pricelist of a saved order in the form sets discount1."""
+        self.env.user.sudo().group_ids += self.env.ref(
+            "product.group_product_pricelist"
+        )
+        pricelist_10 = self.env["product.pricelist"].create(
+            {
+                "name": "Test Pricelist 10%",
+                "item_ids": [
+                    Command.create(
+                        {
+                            "applied_on": "3_global",
+                            "compute_price": "discount",
+                            "price_discount": 10,
+                        }
+                    )
+                ],
+            }
+        )
+        pricelist_0 = self.env["product.pricelist"].create(
+            {"name": "Test Pricelist without discount"}
+        )
+        self.order.pricelist_id = pricelist_0
+        self.order._recompute_prices()
+        self.assertAlmostEqual(self.so_line1.discount1, 0.0)
+
+        with Form(self.order) as order_form:
+            order_form.pricelist_id = pricelist_10
+            with order_form.order_line.edit(0) as line_form:
+                self.assertAlmostEqual(line_form.discount1, 10.0)
+                self.assertAlmostEqual(line_form.discount, 10.0)
+        self.assertAlmostEqual(self.so_line1.discount1, 10.0)
+        self.assertAlmostEqual(self.so_line1.discount, 10.0)
+        self.assertAlmostEqual(
+            self.so_line1.price_subtotal, self.so_line1.price_unit * 0.9
+        )
+
+        with Form(self.order) as order_form:
+            order_form.pricelist_id = pricelist_0
+            with order_form.order_line.edit(0) as line_form:
+                self.assertAlmostEqual(line_form.discount1, 0.0)
+                self.assertAlmostEqual(line_form.discount, 0.0)
+        self.assertAlmostEqual(self.so_line1.discount1, 0.0)
+        self.assertAlmostEqual(self.so_line1.price_subtotal, self.so_line1.price_unit)
+
 
 class TestSaleOrderCombo(BaseCommon):
     _test_user_groups = (
