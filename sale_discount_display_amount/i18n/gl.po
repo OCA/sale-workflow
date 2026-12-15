@@ -6,103 +6,122 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:43+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_discount_display_amount
 #: model_terms:ir.ui.view,arch_db:sale_discount_display_amount.sale_discount_display_amount_document
+#, fuzzy
 msgid "<strong>Discount</strong>"
-msgstr ""
+msgstr "<strong>Desconto</strong>"
 
 #. module: sale_discount_display_amount
 #: model_terms:ir.ui.view,arch_db:sale_discount_display_amount.sale_discount_display_amount_document
+#, fuzzy
 msgid "<strong>Total Without Discount</strong>"
-msgstr ""
+msgstr "<strong>Total sen desconto</strong>"
 
 #. module: sale_discount_display_amount
 #: model:ir.model.fields,help:sale_discount_display_amount.field_res_config_settings__display_discount_with_tax
 #: model:ir.model.fields,help:sale_discount_display_amount.field_sale_order__display_discount_with_tax
+#, fuzzy
 msgid "Check this field to show the Discount with TAX"
-msgstr ""
+msgstr "Marque este campo para mostrar o desconto con IVE"
 
 #. module: sale_discount_display_amount
 #: model:ir.model,name:sale_discount_display_amount.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: sale_discount_display_amount
 #: model:ir.model,name:sale_discount_display_amount.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: sale_discount_display_amount
 #: model:ir.model.fields,field_description:sale_discount_display_amount.field_sale_order__discount_subtotal
 #: model:ir.model.fields,field_description:sale_discount_display_amount.field_sale_order_line__discount_subtotal
+#, fuzzy
 msgid "Discount Subtotal"
-msgstr ""
+msgstr "Subtotal de desconto"
 
 #. module: sale_discount_display_amount
 #: model:ir.model.fields,field_description:sale_discount_display_amount.field_sale_order__discount_total
 #: model:ir.model.fields,field_description:sale_discount_display_amount.field_sale_order_line__discount_total
+#, fuzzy
 msgid "Discount Total"
-msgstr ""
+msgstr "Desconto total"
 
 #. module: sale_discount_display_amount
 #: model:ir.model.fields,help:sale_discount_display_amount.field_res_config_settings__report_total_without_discount
 #: model_terms:ir.ui.view,arch_db:sale_discount_display_amount.res_config_settings_view_form_report_total_without_discount
+#, fuzzy
 msgid "Display \"Total without discount\" in report"
-msgstr ""
+msgstr "Mostrar «Total sen desconto» no informe"
 
 #. module: sale_discount_display_amount
 #: model_terms:ir.ui.view,arch_db:sale_discount_display_amount.res_config_settings_view_form_display_discount_with_tax
+#, fuzzy
 msgid ""
 "OFF = Shows the Discount without TAX<br/>ON = Shows the Discount with TAX"
-msgstr ""
+msgstr "OFF = Amosa o desconto sen IVE<br/>ON = Amosa o desconto con IVE"
 
 #. module: sale_discount_display_amount
 #: model:ir.model.fields,field_description:sale_discount_display_amount.field_sale_order__price_subtotal_no_discount
+#, fuzzy
 msgid "Price Subtotal No Discount"
-msgstr ""
+msgstr "Subtotal de prezo sen desconto"
 
 #. module: sale_discount_display_amount
 #: model:ir.model.fields,field_description:sale_discount_display_amount.field_sale_order__price_total_no_discount
+#, fuzzy
 msgid "Price Total No Discount"
-msgstr ""
+msgstr "Total de prezo sen desconto"
 
 #. module: sale_discount_display_amount
 #: model:ir.model.fields,field_description:sale_discount_display_amount.field_res_company__report_total_without_discount
 #: model:ir.model.fields,field_description:sale_discount_display_amount.field_res_config_settings__report_total_without_discount
+#, fuzzy
 msgid "Report Total Without Discount"
-msgstr ""
+msgstr "Total do informe sen desconto"
 
 #. module: sale_discount_display_amount
 #: model:ir.model,name:sale_discount_display_amount.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: sale_discount_display_amount
 #: model:ir.model,name:sale_discount_display_amount.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_discount_display_amount
 #: model:ir.model.fields,field_description:sale_discount_display_amount.field_res_company__display_discount_with_tax
 #: model:ir.model.fields,field_description:sale_discount_display_amount.field_res_config_settings__display_discount_with_tax
 #: model:ir.model.fields,field_description:sale_discount_display_amount.field_sale_order__display_discount_with_tax
+#, fuzzy
 msgid "Show the Discount with TAX"
-msgstr ""
+msgstr "Mostrar o desconto con IVE"
 
 #. module: sale_discount_display_amount
 #: model:ir.model.fields,field_description:sale_discount_display_amount.field_sale_order_line__price_subtotal_no_discount
+#, fuzzy
 msgid "Subtotal Without Discount"
-msgstr ""
+msgstr "Subtotal sen desconto"
 
 #. module: sale_discount_display_amount
 #: model:ir.model.fields,field_description:sale_discount_display_amount.field_sale_order_line__price_total_no_discount
+#, fuzzy
 msgid "Total Without Discount"
-msgstr ""
+msgstr "Total sen desconto"
