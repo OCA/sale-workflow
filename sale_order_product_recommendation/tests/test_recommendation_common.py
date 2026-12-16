@@ -9,6 +9,11 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class RecommendationCase(BaseCommon):
+    _test_user_groups = (
+        "sales_team.group_sale_manager",
+        "product.group_product_manager",
+    )
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -104,6 +109,7 @@ class RecommendationCase(BaseCommon):
                 ],
             }
         )
+
         cls.order1.order_line[0].write({"price_unit": 24.50})
         cls.order1.order_line[1].write({"price_unit": 49.50})
         cls.order1.order_line[2].write({"price_unit": 74.50})

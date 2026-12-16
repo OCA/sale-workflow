@@ -4,7 +4,7 @@
 {
     "name": "Sale Order Product Recommendation",
     "summary": "Recommend products to sell to customer based on history",
-    "version": "19.0.1.1.2",
+    "version": "20.0.1.0.0",
     "category": "Sales",
     "website": "https://github.com/OCA/sale-workflow",
     "author": "Tecnativa, Odoo Community Association (OCA)",
@@ -16,7 +16,7 @@
         "sale_management",
     ],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "wizards/sale_order_recommendation_view.xml",
         "views/res_config_settings_views.xml",
         "views/sale_order_view.xml",
