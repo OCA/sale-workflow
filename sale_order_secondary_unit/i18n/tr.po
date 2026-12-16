@@ -6,29 +6,31 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Dante5657 <mert.orsman@icloud.com>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: tr\n"
+"PO-Revision-Date: 2026-12-16 16:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_order_secondary_unit
 #: model:ir.model.fields,field_description:sale_order_secondary_unit.field_sale_order_line__secondary_uom_unit_price
 msgid "2nd unit price"
-msgstr ""
+msgstr "2. Birim Fiyatı"
 
 #. module: sale_order_secondary_unit
 #: model_terms:ir.ui.view,arch_db:sale_order_secondary_unit.report_saleorder_document
 msgid "<span>Second. Qty</span>"
-msgstr ""
+msgstr "<span>2. Birim Mik.</span>"
 
 #. module: sale_order_secondary_unit
 #: model:ir.model.fields,field_description:sale_order_secondary_unit.field_product_product__sale_secondary_uom_id
 #: model:ir.model.fields,field_description:sale_order_secondary_unit.field_product_template__sale_secondary_uom_id
 msgid "Default secondary unit for sales"
-msgstr ""
+msgstr "Satış 2. birimi"
 
 #. module: sale_order_secondary_unit
 #: model:ir.model.fields,field_description:sale_order_secondary_unit.field_product_product__display_name
@@ -51,6 +53,7 @@ msgid ""
 "In order to set a value, please first add at least one record in 'Secondary "
 "Unit of Measure'"
 msgstr ""
+"Bir değer girmek için önce '2. Ölçü Birimi' alanına en az bir kayıt ekleyin"
 
 #. module: sale_order_secondary_unit
 #: model:ir.model,name:sale_order_secondary_unit.model_product_template
@@ -76,6 +79,9 @@ msgid ""
 "%(secondary_uom)s\n"
 "All variants will be written with new secondary uom"
 msgstr ""
+"Ürün varyantlarının satış 2. birimleri farklı:\n"
+"%(secondary_uom)s\n"
+"Tüm varyantlara yeni 2. birim yazılacak"
 
 #. module: sale_order_secondary_unit
 #: model:ir.model.fields,field_description:sale_order_secondary_unit.field_sale_order_line__product_uom_qty
@@ -90,27 +96,27 @@ msgstr ""
 #. module: sale_order_secondary_unit
 #: model:ir.model.fields,field_description:sale_order_secondary_unit.field_sale_order_line__secondary_uom_id
 msgid "Second unit"
-msgstr ""
+msgstr "2. Birim"
 
 #. module: sale_order_secondary_unit
 #: model:ir.model.fields,field_description:sale_order_secondary_unit.field_sale_order_line__secondary_uom_qty
 msgid "Secondary Qty"
-msgstr ""
+msgstr "2. Birim Miktarı"
 
 #. module: sale_order_secondary_unit
 #: model_terms:ir.ui.view,arch_db:sale_order_secondary_unit.view_order_form
 msgid "Secondary Qty:"
-msgstr ""
+msgstr "2. Birim Miktarı:"
 
 #. module: sale_order_secondary_unit
 #: model:ir.actions.act_window,name:sale_order_secondary_unit.product_secondary_unit_action
 msgid "Secondary Unit"
-msgstr ""
+msgstr "2. Birim"
 
 #. module: sale_order_secondary_unit
 #: model:ir.ui.menu,name:sale_order_secondary_unit.product_secondary_unit_menu
 msgid "Secondary Units of Measure"
-msgstr ""
+msgstr "2. Ölçü Birimleri"
 
 #. module: sale_order_secondary_unit
 #: model_terms:ir.ui.view,arch_db:sale_order_secondary_unit.product_secondary_unit_view_search
