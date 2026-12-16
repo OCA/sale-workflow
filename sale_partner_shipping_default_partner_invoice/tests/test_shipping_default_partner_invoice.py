@@ -6,6 +6,11 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestSalePartnerShippingDefaultPartnerInvoice(BaseCommon):
+    _test_user_groups = (
+        "sales_team.group_sale_salesman",
+        "base.group_partner_manager",
+    )
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
