@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="sale_secondary_uom_qty">
+        <t t-if="line.get_secondary_uom_display_mode() == 'secondary'">
+            <span t-field="line.secondary_uom_qty" />
+            <span t-field="line.secondary_uom_id.name" />
+        </t>
+        <t t-if="line.get_secondary_uom_display_mode() == 'both'">
+            <br />
+            <span class="text-muted">
+                (<span t-field="line.secondary_uom_qty" />
+                <span t-field="line.secondary_uom_id.name" />)
+            </span>
+        </t>
+    </template>
+    <template id="sale_uom_price">
+        <t t-if="line.report_show_price_uom()">
+            / <span t-field="line.product_uom" />
+        </t>
+        <t t-if="line.get_secondary_uom_display_mode() == 'secondary'">
+            <span
+                t-out="line.get_secondary_uom_report_price()"
+                t-options='{"widget": "float", "decimal_precision": "Product Price"}'
+            />
+        </t>
+        <t t-if="line.get_secondary_uom_display_mode() == 'both'">
+            <br />
+            <span class="text-muted">
+                (<t t-if="portal_discounted_price and line.discount &gt; 0">
+                <span
+                    t-out="line.get_secondary_uom_report_price()"
+                    t-options='{"widget": "float", "decimal_precision": "Product Price"}'
+                    class="text-danger"
+                    style="text-decoration: line-through"
+                />
+                <span
+                    t-out="line.get_secondary_uom_report_price(apply_discount=True)"
+                    t-options='{"widget": "float", "decimal_precision": "Product Price"}'
+                />
+            </t>
+                <span
+                t-else=""
+                t-out="line.get_secondary_uom_report_price()"
+                t-options='{"widget": "float", "decimal_precision": "Product Price"}'
+            />
+                / <span t-field="line.secondary_uom_id.name" />)
+            </span>
+        </t>
+    </template>
+    <!-- Applied after sale_management, which replaces div#quote_qty. -->
+    <template
+        id="sale_order_portal_content"
+        inherit_id="sale.sale_order_portal_content"
+        priority="99"
+    >
+        <xpath expr="//th[@id='product_qty_header']" position="before">
+            <th
+                class="text-end"
+                t-if="sale_order.company_id.secondary_uom_price_display_sale == 'default'"
+            >Second Qty</th>
+        </xpath>
+        <xpath expr="//td[@id='quote_qty_td']" position="before">
+            <td
+                class="text-end"
+                t-if="sale_order.company_id.secondary_uom_price_display_sale == 'default'"
+            >
+                <t t-if="line.secondary_uom_id">
+                    <span t-field="line.secondary_uom_qty" />
+                    <span t-field="line.secondary_uom_id.name" />
+                </t>
+            </td>
+        </xpath>
+        <xpath
+            expr="//td[@id='quote_qty_td']//span[@t-field='line.product_uom_qty']"
+            position="attributes"
+        >
+            <attribute
+                name="t-if"
+            >line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath
+            expr="//td[@id='quote_qty_td']//span[@t-field='line.product_uom']"
+            position="attributes"
+        >
+            <attribute
+                name="t-if"
+            >line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath expr="//td[@id='quote_qty_td']" position="inside">
+            <t
+                t-call="sale_order_secondary_unit_report_config.sale_secondary_uom_qty"
+            />
+        </xpath>
+        <xpath expr="//div[@t-field='line.price_unit']" position="attributes">
+            <attribute
+                name="t-att-class"
+            >(line.discount and 'text-danger' or '') + ' text-end d-inline'</attribute>
+            <attribute
+                name="t-if"
+            >line.discount &gt;= 0 and line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath
+            expr="//div[@t-field='line.price_unit']/following-sibling::div[1]"
+            position="attributes"
+        >
+            <attribute name="class">text-end d-inline</attribute>
+            <attribute
+                name="t-if"
+            >line.discount and line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath
+            expr="//div[@t-field='line.price_unit']/following-sibling::div[1]"
+            position="after"
+        >
+            <!-- The portal also prints the discounted primary price. -->
+            <t t-call="sale_order_secondary_unit_report_config.sale_uom_price">
+                <t t-set="portal_discounted_price" t-value="True" />
+            </t>
+        </xpath>
+    </template>
+</odoo>
