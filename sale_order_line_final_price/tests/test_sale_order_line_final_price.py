@@ -93,6 +93,7 @@ class TestSaleOrderLineFinalPrice(BaseCommon):
         )
         self.line.price_final = 100
         self.assertEqual(self.line.discount, 0)
+        self.assertEqual(self.line.price_unit, 100)
 
     def test_price_final_without_unit_price(self):
         """The line is created with the agreed price as its unit price, and the
