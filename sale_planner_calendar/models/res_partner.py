@@ -2,8 +2,6 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from datetime import timedelta
 
-from dateutil.relativedelta import relativedelta
-
 from odoo import Command, fields, models
 from odoo.exceptions import ValidationError
 from odoo.osv import expression
@@ -17,11 +15,7 @@ class ResPartner(models.Model):
     def _get_planner_calendar_event_domain(self):
         return [
             ("target_partner_id", "in", self.ids),
-            ("recurrency", "=", True),
-            ("is_base_recurrent_event", "=", True),
-            "|",
-            ("recurrence_id.until", "=", False),
-            ("recurrence_id.until", ">=", fields.Date.today()),
+            ("is_sale_planner_next_event", "=", True),
         ]
 
     def action_calendar_planner(self):
@@ -29,9 +23,7 @@ class ResPartner(models.Model):
         action = self.env["ir.actions.act_window"]._for_xml_id(
             "calendar.action_calendar_event"
         )
-        sale_planner_forward_months = self.env.company.sale_planner_forward_months
         # TODO: Get default values from res.config.settings
-        f_name_day_of_week = fields.Date.today().strftime("%A")[:3].lower()
         action["context"] = {
             "default_target_partner_id": self.id,
             "default_categ_ids": [Command.link(categ.id)],
@@ -47,12 +39,9 @@ class ResPartner(models.Model):
             "default_recurrency": True,
             "default_rrule_type": "weekly",
             "default_rrule_type_ui": "weekly",
-            f"default_{f_name_day_of_week}": True,
             "default_interval": 1,
-            "default_end_type": "end_date",
-            "default_until": fields.Date.today()
-            + relativedelta(months=sale_planner_forward_months),
-            "default_is_dynamic_end_date": True,
+            # Visits are created only for the months ahead of the company setting
+            "default_end_type": "forever",
             "default_user_id": self.user_id.id or self.env.user.id,
             "default_partner_ids": [
                 Command.set(

@@ -46,8 +46,7 @@
             'choose_unlink_method': True,
             'force_user_can_edit_event': True,
         }</field>
-        <field name="domain">[('recurrency', '=', True),
-            ("is_base_recurrent_event", "=", True), ('target_partner_id', '!=', False), '|', ('recurrence_id.until', '>=', datetime.date.today().strftime("%Y-%m-%d")), ('recurrence_id.until', '=', False)]</field>
+        <field name="domain">[("is_sale_planner_next_event", "=", True)]</field>
     </record>
 
     <record id="view_calendar_event_search" model="ir.ui.view">
@@ -92,79 +91,47 @@
         <field name="model">calendar.event</field>
         <field name="inherit_id" ref="calendar.view_calendar_event_form" />
         <field name="arch" type="xml">
+            <xpath
+                expr="//div[hasclass('alert')][field[@name='recurrence_update']]"
+                position="attributes"
+            >
+                <attribute
+                    name="invisible"
+                >not recurrence_id or target_partner_id</attribute>
+            </xpath>
+            <xpath
+                expr="//div[hasclass('alert')][field[@name='recurrence_update']]"
+                position="after"
+            >
+                <div
+                    invisible="not recurrence_id or not target_partner_id"
+                    class="alert alert-info oe_edit_only"
+                    role="status"
+                >
+                    A change of the repetition or of the end date applies from this
+                    visit on, the past visits are kept. A change of the time applies
+                    to this visit only: use the planner wizard to change the
+                    following ones. The visits are created for the months ahead set
+                    in the planner settings, and a monthly task creates the next ones.
+                </div>
+            </xpath>
             <field name="user_id" position="after">
                 <label for="target_partner_id" string="Sale planner partner" />
                 <field name="target_partner_id" nolabel="1" />
-                <field name="is_base_recurrent_event" invisible="1" />
             </field>
             <field name="location" position="before">
+                <!-- The weekday buttons are a widget, whose fields trigger no onchange -->
+                <field name="mon" invisible="1" />
+                <field name="tue" invisible="1" />
+                <field name="wed" invisible="1" />
+                <field name="thu" invisible="1" />
+                <field name="fri" invisible="1" />
+                <field name="sat" invisible="1" />
+                <field name="sun" invisible="1" />
                 <field name="advanced_cycle" invisible="not recurrency" />
                 <field name="cycle_number" invisible="not advanced_cycle" />
                 <field name="cycle_skip" invisible="not advanced_cycle" />
             </field>
-        </field>
-    </record>
-
-    <!-- TODO: Review to be removed -->
-    <record id="view_calendar_event_kanban" model="ir.ui.view">
-        <field name="name">calendar.event.kanban</field>
-        <field name="model">calendar.event</field>
-        <field name="priority" eval="32" />
-        <field name="arch" type="xml">
-            <kanban
-                class="o_kanban_mobile"
-                default_order="start"
-                quick_create_view="view_sale_planner_calendar_form"
-                on_create="action_sale_planner_calendar_event"
-            >
-                <field name="name" />
-                <field name="target_partner_id" />
-                <field name="attendee_ids" />
-                <field name="categ_ids" />
-                <field name="start" />
-                <field name="start_date" />
-                <field name="target_partner_mobile" />
-                <templates>
-                    <t t-name="card">
-                        <div class="oe_kanban_card oe_kanban_global_click">
-                            <div class="row mb4">
-                                <div class="col-8">
-                                    <strong>
-                                        <span>
-                                            <t t-esc="record.start.value" />
-                                        </span>
-                                    </strong>
-                                </div>
-                                <div class="col-4 text-end">
-                                    <field
-                                        name="categ_ids"
-                                        widget="many2many_tags"
-                                        options="{'color_field': 'color'}"
-                                    />
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-8">
-                                    <field name="target_partner_id" />
-                                </div>
-                                <div class="col-4">
-                                    <div class="float-end">
-                                        <div t-if="record.target_partner_mobile.value">
-                                            <span title="Mobile">
-                                                <i class="fa fa-phone" />
-                                                <field
-                                                    name="target_partner_mobile"
-                                                    widget="phone"
-                                                />
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </t>
-                </templates>
-            </kanban>
         </field>
     </record>
 

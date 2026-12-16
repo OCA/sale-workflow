@@ -10,7 +10,9 @@ from odoo import api, fields, models
 class SaleOrder(models.Model):
     _inherit = "sale.order"
 
-    sale_planner_calendar_event_id = fields.Many2one(comodel_name="calendar.event")
+    sale_planner_calendar_event_id = fields.Many2one(
+        comodel_name="calendar.event", copy=False, index="btree_not_null"
+    )
 
     def _action_confirm(self):
         event_obj = self.env["calendar.event"]
@@ -87,25 +89,33 @@ class SaleOrder(models.Model):
         cut_time = date_from.time()
         for order in orders:
             event = calendar_events.filtered(
-                lambda ev, order=order: ev.target_partner_id == order.partner_id
-                and ev.user_id == order.user_id
-                and (ev.start.combine(ev.start.date(), cut_time) <= order.date_order)
-                and (
-                    ev.start.combine(ev.start.date(), cut_time) + relativedelta(days=1)
-                    > order.date_order
+                lambda ev, order=order: (
+                    ev.target_partner_id == order.partner_id
+                    and ev.user_id == order.user_id
+                    and (
+                        ev.start.combine(ev.start.date(), cut_time) <= order.date_order
+                    )
+                    and (
+                        ev.start.combine(ev.start.date(), cut_time)
+                        + relativedelta(days=1)
+                        > order.date_order
+                    )
                 )
             )[:1]
             if not event:
                 event_summary = event_summaries.filtered(
-                    lambda sm, order=order: sm.user_id == order.user_id
-                    and (
-                        (
-                            sm.date == order.date_order.date()
-                            and order.date_order.time() >= cut_time
-                        )
-                        or (
-                            sm.date == order.date_order.date() + relativedelta(days=1)
-                            and order.date_order.time() < cut_time
+                    lambda sm, order=order: (
+                        sm.user_id == order.user_id
+                        and (
+                            (
+                                sm.date == order.date_order.date()
+                                and order.date_order.time() >= cut_time
+                            )
+                            or (
+                                sm.date
+                                == order.date_order.date() + relativedelta(days=1)
+                                and order.date_order.time() < cut_time
+                            )
                         )
                     )
                 )

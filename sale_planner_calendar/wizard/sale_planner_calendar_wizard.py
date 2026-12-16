@@ -39,12 +39,7 @@ class SalePlannerCalendarWizard(models.TransientModel):
     @api.depends("user_id", "event_type_id", "week_list")
     def _compute_calendar_event_ids(self):
         for rec in self:
-            domain = [
-                ("recurrency", "=", True),
-                ("recurrence_id.until", ">", fields.Date.today()),
-                ("is_base_recurrent_event", "=", True),
-                ("target_partner_id", "!=", False),
-            ]
+            domain = [("is_sale_planner_next_event", "=", True)]
             if rec.user_id:
                 domain.append(("user_id", "=", rec.user_id.id))
             if rec.event_type_id:
@@ -65,7 +60,10 @@ class SalePlannerCalendarWizard(models.TransientModel):
         pass
 
     def write(self, vals):
-        # Not send emails to attendees for update events
+        # The hour of the next visit changes the following ones too, which
+        # keeps the past visits in the recurrence, and no emails to attendees
+        # are sent unless the company asks for them.
+        self = self.with_context(sale_planner_recurrence_update="future_events")
         if not self.env.company.sale_planner_mail_to_attendees:
             self = self.with_context(no_mail_to_attendees=True, dont_notify=True)
         return super().write(vals)

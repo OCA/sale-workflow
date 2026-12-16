@@ -397,8 +397,8 @@ recurrence events.</p>
 <ol class="arabic simple">
 <li><strong>Subscriptions Backward Days</strong>: Backward days to search documents to
 update subscriptions.</li>
-<li><strong>Sale Planner Forward Months</strong>: Forward months to create calendar
-events.</li>
+<li><strong>Sale Planner Forward Months</strong>: Forward months to create the events
+of the recurrences, with or without end date.</li>
 <li><strong>Send invitation to attendees</strong>: Send invitations to attendees when
 a planner event is created.</li>
 <li><strong>Sale planner order cut hour</strong>: Time of the next day until which
@@ -434,8 +434,21 @@ keep the partner’s own assigned salesperson on the new order instead</li>
 <p>You can create now the recurrent events directly from the partners by
 clicking next smart button:</p>
 <p><img alt="image" src="https://raw.githubusercontent.com/OCA/sale-workflow/18.0/sale_planner_calendar/static/img/smart_button.png" /></p>
-<p>By default the end of the recurrence is set by the settings field <strong>Sale
-Planner Forward Months</strong>.</p>
+<p>By default the recurrence has no end date (<strong>Forever</strong>). With or without
+end date, its events are created only for the months of the settings
+field <strong>Sale Planner Forward Months</strong>, and a monthly scheduled action
+creates the missing events up to the end of those months (the month that
+comes into them on each run), up to the end date if any.</p>
+<p>A recurrence can follow a cycle with <strong>Advanced cycle</strong>: the events of
+<strong>Cycle periods</strong> periods (weeks for a weekly recurrence) are kept, then
+the events of <strong>Skipped periods</strong> periods are skipped, and so on. For
+example, a customer visited one week and called by phone the next two
+weeks has a visit recurrence with 1 cycle period and 2 skipped periods,
+and a call recurrence starting the next week with 2 cycle periods and 1
+skipped period. The cycle starts in the week of the first event and goes
+on when the recurrence is split, for example to give the next visits to
+another salesperson. Changing the cycle of the following events starts
+the new cycle in the changed event.</p>
 <p>You can manage this new recurrent events from <em>Calendar planner</em> menu
 entry.</p>
 <p><img alt="image1" src="https://raw.githubusercontent.com/OCA/sale-workflow/18.0/sale_planner_calendar/static/img/menu_entry.png" /></p>
@@ -445,15 +458,23 @@ has to do today.</p>
 options:</p>
 <ol class="arabic simple">
 <li>View the calendar events related to your user (<em>My Calendar</em>).</li>
-<li>View your base events related to the recurrences (<em>Recurrent calendar
-events</em>).</li>
+<li>View the next pending event of every recurrence (<em>Recurrent calendar
+events</em>). A change of the repetition or of the end date of a planner
+event applies from that event on, keeping the past events of the
+recurrence, so it is done from the next event: the form does not ask
+which events to change. A change of the time applies to that event
+only.</li>
 </ol>
 <p>Finally on <em>Calendar planner &gt; Wizards</em> you will have again two options:</p>
 <ol class="arabic simple">
-<li>You can change the hour of the start of all the events related to a
-recurrency by using <em>Sale planner calendar wizard</em>.</li>
+<li>You can change the hour of the next event of a recurrence and the
+following ones by using <em>Sale planner calendar wizard</em>.</li>
 <li>You can change the salesperson assigned to events related to a period
-of time by using the wizard <em>Reassignment of salesperson</em>.</li>
+of time by using the wizard <em>Reassignment of salesperson</em>. The events
+from <strong>New end</strong> on go back to the current salesperson. Without a new
+end, checking <strong>Assign New Salesperson To Partner</strong> and <strong>Unsuscribe
+Old Salesperson</strong> removes the old salesperson from the followers of
+the customer, and from its orders and invoices on the new start date.</li>
 </ol>
 </div>
 <div class="section" id="bug-tracker">
