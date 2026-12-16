@@ -1,0 +1,41 @@
+td[name="product_and_description"] {
+    > .o_column_group_field[data-field-name="product_template_id"] {
+        display: inline-flex;
+        width: calc(100% - 60px);
+        vertical-align: middle;
+    }
+
+    > .o_column_group_field[data-field-name="show_product_name"] {
+        display: inline-flex;
+        width: 48px;
+        margin-left: 4px;
+        vertical-align: middle;
+    }
+    .o_show_product_name_toggle {
+        display: flex;
+        justify-content: center;
+        .form-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 0;
+            padding: 0;
+            margin: 0;
+            &::before {
+                content: "visibility_off";
+                font-family: "Material Symbols Outlined";
+                font-size: 14px;
+                line-height: 1;
+                color: $text-muted;
+            }
+            &:has(input:checked)::before {
+                content: "visibility";
+            }
+            .form-check-input {
+                float: none;
+                flex: 0 0 auto;
+                margin: 0;
+            }
+        }
+    }
+}
