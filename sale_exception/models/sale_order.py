@@ -18,9 +18,13 @@ class SaleOrder(models.Model):
         return "sale_ids"
 
     def detect_exceptions(self):
-        all_exceptions = super().detect_exceptions()
-        lines = self.mapped("order_line")
-        all_exceptions += lines.detect_exceptions()
+        # Check the rules on the orders and on their lines before raising, so
+        # that a line exception stored by an earlier check is removed once the
+        # line no longer fails.
+        with self._detect_exceptions_defer_raise() as orders:
+            all_exceptions = super(SaleOrder, orders).detect_exceptions()
+            lines = orders.mapped("order_line")
+            all_exceptions += lines.detect_exceptions()
         return all_exceptions
 
     @api.model
