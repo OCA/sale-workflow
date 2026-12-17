@@ -1,1 +1,5 @@
 odoo-test-helper
+# Not yet in PyPI: pending OCA/account-payment pull requests, from the branches of the
+# stack (payment_installment 1/4 and account_payment_installment 2/4).
+odoo-addon-payment_installment @ git+https://github.com/kmee/account-payment@18.0-add-account_payment_installment#subdirectory=payment_installment
+odoo-addon-account_payment_installment @ git+https://github.com/kmee/account-payment@18.0-add-account_payment_installment#subdirectory=account_payment_installment
