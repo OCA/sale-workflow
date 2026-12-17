@@ -422,6 +422,9 @@ class TestSalePlannerCalendar(AccountTestInvoicingCommon):
             self.env[action["res_model"]].with_context(**action["context"])
         )
         payment_form.journal_id = self.company_data["default_journal_cash"]
+        # Selected by hand, as other modules may not preselect the invoices
+        with payment_form.wiz_line_ids.edit(0) as line:
+            line.is_selected = True
         payment_form.save().create_sale_invoice_payment_sheet()
         self.env.invalidate_all()
         self.assertEqual(event.invoice_amount_residual, 0)
