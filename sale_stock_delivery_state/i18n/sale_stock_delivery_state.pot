@@ -18,7 +18,8 @@ msgstr ""
 msgid ""
 "Blue: Not Delivered/Started\n"
 "            Orange: Partially Delivered\n"
-"            Green: Fully Delivered"
+"            Green: Fully Delivered\n"
+"            Red: Cancelled"
 msgstr ""
 
 #. module: sale_stock_delivery_state
