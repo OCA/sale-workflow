@@ -8,7 +8,7 @@
             <t groups="sale.group_discount_per_so_line" t-if="doc.discount_total">
                 <t
                     t-set="is_discount"
-                    t-value="doc.company_id.report_total_without_discount and doc.price_total_no_discount != doc.amount_total"
+                    t-value="doc.display_discount_with_tax and doc.company_id.report_total_without_discount and doc.price_total_no_discount != doc.amount_total"
                 />
                 <tr class="border-black" t-if="is_discount">
                     <td name="td_total_without_discount_label">
@@ -40,7 +40,9 @@
                 groups="sale.group_discount_per_so_line"
                 t-if="not doc.display_discount_with_tax and doc.discount_subtotal"
             >
-                <tr>
+                <tr
+                    t-if="doc.company_id.report_total_without_discount and doc.price_subtotal_no_discount != doc.amount_untaxed"
+                >
                     <td
                         name="td_subtotal_without_discount_label"
                     >Subtotal Without Discount</td>

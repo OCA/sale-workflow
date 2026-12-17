@@ -40,3 +40,83 @@ class TestDiscountDisplay(TransactionCase):
         )
         first_line = so2.order_line[0]
         self.assertEqual(first_line.price_total_no_discount, first_line.price_total)
+
+
+class TestDiscountReport(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env.user.group_ids |= cls.env.ref("sale.group_discount_per_so_line")
+        tax_group = cls.env["account.tax.group"].create({"name": "Tax group TEST"})
+        tax = cls.env["account.tax"].create(
+            {
+                "name": "Tax 19% TEST",
+                "tax_group_id": tax_group.id,
+                "country_id": cls.env.ref("base.us").id,
+                "amount": 19,
+                "amount_type": "percent",
+                "type_tax_use": "sale",
+            }
+        )
+        product = cls.env["product.product"].create(
+            {"name": "Product TEST", "type": "consu"}
+        )
+        partner = cls.env["res.partner"].create({"name": "Customer TEST"})
+        cls.order = cls.env["sale.order"].create(
+            {
+                "partner_id": partner.id,
+                "order_line": [
+                    (
+                        0,
+                        0,
+                        {
+                            "product_id": product.id,
+                            "price_unit": 100,
+                            "discount": 10,
+                            "tax_ids": [(6, 0, tax.ids)],
+                        },
+                    )
+                ],
+            }
+        )
+
+    def _render(self, with_tax, total_without_discount):
+        self.order.company_id.write(
+            {
+                "display_discount_with_tax": with_tax,
+                "report_total_without_discount": total_without_discount,
+            }
+        )
+        html, _type = self.env["ir.actions.report"]._render_qweb_html(
+            "sale.action_report_saleorder", self.order.ids
+        )
+        return html.decode()
+
+    def _assert_rows(self, html, expected):
+        names = (
+            "td_subtotal_without_discount",
+            "td_discount_subtotal",
+            "td_total_without_discount",
+            "td_discount_total",
+        )
+        for name in names:
+            present = f'name="{name}"' in html
+            self.assertEqual(present, name in expected, name)
+
+    def test_report_both_off(self):
+        html = self._render(False, False)
+        self._assert_rows(html, {"td_discount_subtotal"})
+
+    def test_report_tax_on_only(self):
+        html = self._render(True, False)
+        self._assert_rows(html, {"td_discount_total"})
+
+    def test_report_total_without_discount_only(self):
+        html = self._render(False, True)
+        self._assert_rows(
+            html, {"td_subtotal_without_discount", "td_discount_subtotal"}
+        )
+
+    def test_report_both_on(self):
+        html = self._render(True, True)
+        self._assert_rows(html, {"td_total_without_discount", "td_discount_total"})
