@@ -81,6 +81,17 @@ class TestDiscountReport(TransactionCase):
         )
 
     def _render(self, with_tax, total_without_discount):
+        # Preconditions: fail with a clear message if other installed modules
+        # changed the discount or the group, instead of a vague row mismatch.
+        self.assertTrue(
+            self.env.user.has_group("sale.group_discount_per_so_line"),
+            "Discount group is not active for the test user",
+        )
+        self.assertTrue(
+            self.order.discount_total,
+            "discount_total is 0, line discounts: "
+            f"{self.order.order_line.mapped('discount')}",
+        )
         self.order.company_id.write(
             {
                 "display_discount_with_tax": with_tax,
@@ -101,7 +112,11 @@ class TestDiscountReport(TransactionCase):
         )
         for name in names:
             present = f'name="{name}"' in html
-            self.assertEqual(present, name in expected, name)
+            self.assertEqual(
+                present,
+                name in expected,
+                f"{name}\n--- rendered totals ---\n{html[-3000:]}",
+            )
 
     def test_report_both_off(self):
         html = self._render(False, False)
