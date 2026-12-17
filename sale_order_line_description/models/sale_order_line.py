@@ -22,3 +22,18 @@ class SaleOrderLine(models.Model):
                     product = product.with_context(lang=partner.lang)
                 line.name = product.description_sale
         return res
+
+    def _prepare_invoice_line(self, **optional_values):
+        res = super()._prepare_invoice_line(**optional_values)
+        # Odoo prepends the product name when the description doesn't contain it:
+        # keep the description of the order line
+        if (
+            res.get("display_type") == "product"
+            and not self.is_downpayment
+            and "name" not in optional_values
+            and self.env.user.has_group(
+                "sale_order_line_description.group_use_product_description_per_so_line"
+            )
+        ):
+            res["name"] = self.name
+        return res
