@@ -72,13 +72,15 @@ class TestDiscountReport(TransactionCase):
                         {
                             "product_id": product.id,
                             "price_unit": 100,
-                            "discount": 10,
                             "tax_ids": [(6, 0, tax.ids)],
                         },
                     )
                 ],
             }
         )
+        # Set the discount after creation so the stored discount amounts are
+        # recomputed through their dependencies, as a user editing the line.
+        cls.order.order_line.discount = 10
 
     def _render(self, with_tax, total_without_discount):
         # Preconditions: fail with a clear message if other installed modules
