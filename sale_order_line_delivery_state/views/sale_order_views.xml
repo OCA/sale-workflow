@@ -17,13 +17,13 @@
                         name="action_force_delivery_state"
                         type="object"
                         string="Force delivery done"
-                        invisible="force_delivery_state or state != 'done' or delivery_state == 'done'"
+                        invisible="force_delivery_state or not parent.locked or delivery_state == 'done'"
                     />
                     <button
                         name="action_unforce_delivery_state"
                         type="object"
                         string="Unforce delivery done"
-                        invisible="not force_delivery_state or state != 'done'"
+                        invisible="not force_delivery_state or not parent.locked"
                     />
                 </div>
             </xpath>
