@@ -2,7 +2,6 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0)
 
 from odoo import api, fields, models
-from odoo.tools import str2bool
 
 
 class SaleOrderLine(models.Model):
@@ -13,17 +12,6 @@ class SaleOrderLine(models.Model):
         store=True,
         readonly=True,
     )
-
-    def onchange(self, values, field_name, field_onchange):
-        """Record which field was being changed."""
-        if isinstance(field_name, list):
-            names = set(field_name)
-        elif field_name:
-            names = {field_name}
-        else:
-            names = set()
-        _self = self.with_context(changing_fields=names)
-        return super(SaleOrderLine, _self).onchange(values, field_name, field_onchange)
 
     @api.depends("product_id")
     def _compute_product_uom_id(self):
@@ -60,10 +48,11 @@ class SaleOrderLine(models.Model):
 
     @api.depends("product_id.uom_ids", "company_id")
     def _compute_is_packaging_required(self):
-        packaging_required_param = self.env["ir.config_parameter"].get_param(
-            "sale_packaging_default.packaging_required", default="0"
+        is_required = (
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_bool("sale_packaging_default.packaging_required")
         )
-        is_required = str2bool(packaging_required_param)
         for record in self:
             if not is_required:
                 record.is_packaging_required = False

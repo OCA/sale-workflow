@@ -1,10 +1,9 @@
 To configure this module, you need to:
 
 1.  Go to *Sales \> Configuration \> Settings*.
-2.  Under *Product Catalog*, enable *Product Packagings*.
+2.  Under *Product Catalog*, enable *Units of Measure & Packagings*.
 
-
-If you want to make packaging mandatory if the product has available packagings for Sales:
+If you want to make packaging mandatory if the product has available packagings:
 
 1.  Go to *Settings > Technical > Parameters > System parameters*.
 2.  Create `sale_packaging_default.packaging_required` parameter with value `1`.

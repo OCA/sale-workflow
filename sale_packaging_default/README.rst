@@ -35,12 +35,12 @@ Default packaging for sales
 This module simplifies and emphasizes the usage of packaging in sales
 orders.
 
-- Packaging fields in sale order lines appear before product quantity
-  fields.
+- The unit of measure (packaging) field in sale order lines appears
+  before the product quantity field.
 - When selecting a product to sell, its default packaging is added
   automatically.
 - You can make packaging mandatory if the product has available
-  packagings for Sales.
+  packagings.
 
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
@@ -75,10 +75,10 @@ Configuration
 To configure this module, you need to:
 
 1. Go to *Sales > Configuration > Settings*.
-2. Under *Product Catalog*, enable *Product Packagings*.
+2. Under *Product Catalog*, enable *Units of Measure & Packagings*.
 
 If you want to make packaging mandatory if the product has available
-packagings for Sales:
+packagings:
 
 1. Go to *Settings > Technical > Parameters > System parameters*.
 2. Create ``sale_packaging_default.packaging_required`` parameter with
@@ -87,13 +87,12 @@ packagings for Sales:
 Usage
 =====
 
-To use this module, you need to configure a product with packaging:
+To use this module, you need to configure a product with packagings:
 
 1. Go to *Sales > Products > Products* and select or create a product.
-2. In the *Inventory* tab, add some packaging(s).
-3. Enable *Sales* and in one packaging.
-4. Sort the packaging options at will. The first one enabled for *Sales*
-   will be considered the default one.
+2. Add some packaging(s) in its *Packagings* field. Packagings are units
+   of measure related to the product's unit (e.g. a box of 6 units).
+3. The first packaging will be considered the default one.
 
 Then you have to sell it:
 
@@ -103,13 +102,9 @@ Then you have to sell it:
 
 You will notice that:
 
-- The product is added with the default sale packaging.
-- The packaging quantity is set to 1 packaging unit.
-- The product UoM quantity is set to the amount of units contained in 1
-  packaging.
-- When changing to another product, instead of keeping the amount of UoM
-  units, we now keep the packaging qty, and the UoM qty is recomputed
-  accordingly.
+- The product is added with its default packaging as unit of measure.
+- The quantity is expressed in that packaging.
+- When changing to another product, its own default packaging is used.
 
 Known issues / Roadmap
 ======================

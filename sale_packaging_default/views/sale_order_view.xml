@@ -7,41 +7,26 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form" />
         <field name="arch" type="xml">
-            <!-- Move UoM (acting as packaging) before product qty in tree view -->
+            <!-- Move UoM (acting as packaging) before product qty in list view -->
             <xpath
-                expr="//field[@name='order_line']/list/field[@name='product_uom_qty']"
+                expr="//field[@name='order_line']/list/column[@name='sol_qty']"
                 position="before"
             >
-                <field name="is_packaging_required" column_invisible="True" />
                 <xpath
-                    expr="//field[@name='order_line']/list/field[@name='product_uom_id']"
+                    expr="//field[@name='order_line']/list/column[@name='sol_uom']"
                     position="move"
                 />
             </xpath>
 
             <!-- Move UoM (acting as packaging) before product qty in form view -->
             <xpath
-                expr="//field[@name='order_line']/form//label[@for='product_uom_qty']"
+                expr="//field[@name='order_line']/form//div[@name='ordered_qty']/field[@name='product_uom_qty']"
                 position="before"
             >
-                <field name="is_packaging_required" invisible="1" />
                 <xpath
-                    expr="//field[@name='order_line']/form//field[@name='product_uom_id']"
+                    expr="//field[@name='order_line']/form//div[@name='ordered_qty']/field[@name='product_uom_id']"
                     position="move"
                 />
-            </xpath>
-            <!-- Packaging required -->
-            <xpath
-                expr="//page/field[@name='order_line']/list/field[@name='product_uom_id']"
-                position="attributes"
-            >
-                <attribute name="required">is_packaging_required</attribute>
-            </xpath>
-            <xpath
-                expr="//page/field[@name='order_line']/form//field[@name='product_uom_id']"
-                position="attributes"
-            >
-                <attribute name="required">is_packaging_required</attribute>
             </xpath>
         </field>
     </record>

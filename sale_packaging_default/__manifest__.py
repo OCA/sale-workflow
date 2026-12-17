@@ -3,7 +3,7 @@
 
 {
     "name": "Default packaging for sales",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "summary": "Simplify using products default packaging for sales",
     "development_status": "Alpha",
     "category": "Sales",

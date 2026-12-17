@@ -378,12 +378,12 @@ ul.auto-toc {
 <p>This module simplifies and emphasizes the usage of packaging in sales
 orders.</p>
 <ul class="simple">
-<li>Packaging fields in sale order lines appear before product quantity
-fields.</li>
+<li>The unit of measure (packaging) field in sale order lines appears
+before the product quantity field.</li>
 <li>When selecting a product to sell, its default packaging is added
 automatically.</li>
 <li>You can make packaging mandatory if the product has available
-packagings for Sales.</li>
+packagings.</li>
 </ul>
 <div class="admonition important">
 <p class="first admonition-title">Important</p>
@@ -426,10 +426,10 @@ Following the same example, you’ll choose bags, then 3, and then the
 <p>To configure this module, you need to:</p>
 <ol class="arabic simple">
 <li>Go to <em>Sales &gt; Configuration &gt; Settings</em>.</li>
-<li>Under <em>Product Catalog</em>, enable <em>Product Packagings</em>.</li>
+<li>Under <em>Product Catalog</em>, enable <em>Units of Measure &amp; Packagings</em>.</li>
 </ol>
 <p>If you want to make packaging mandatory if the product has available
-packagings for Sales:</p>
+packagings:</p>
 <ol class="arabic simple">
 <li>Go to <em>Settings &gt; Technical &gt; Parameters &gt; System parameters</em>.</li>
 <li>Create <tt class="docutils literal">sale_packaging_default.packaging_required</tt> parameter with
@@ -438,13 +438,12 @@ value <tt class="docutils literal">1</tt>.</li>
 </div>
 <div class="section" id="usage">
 <h2><a class="toc-backref" href="#toc-entry-3">Usage</a></h2>
-<p>To use this module, you need to configure a product with packaging:</p>
+<p>To use this module, you need to configure a product with packagings:</p>
 <ol class="arabic simple">
 <li>Go to <em>Sales &gt; Products &gt; Products</em> and select or create a product.</li>
-<li>In the <em>Inventory</em> tab, add some packaging(s).</li>
-<li>Enable <em>Sales</em> and in one packaging.</li>
-<li>Sort the packaging options at will. The first one enabled for <em>Sales</em>
-will be considered the default one.</li>
+<li>Add some packaging(s) in its <em>Packagings</em> field. Packagings are units
+of measure related to the product’s unit (e.g. a box of 6 units).</li>
+<li>The first packaging will be considered the default one.</li>
 </ol>
 <p>Then you have to sell it:</p>
 <ol class="arabic simple">
@@ -454,13 +453,9 @@ will be considered the default one.</li>
 </ol>
 <p>You will notice that:</p>
 <ul class="simple">
-<li>The product is added with the default sale packaging.</li>
-<li>The packaging quantity is set to 1 packaging unit.</li>
-<li>The product UoM quantity is set to the amount of units contained in 1
-packaging.</li>
-<li>When changing to another product, instead of keeping the amount of UoM
-units, we now keep the packaging qty, and the UoM qty is recomputed
-accordingly.</li>
+<li>The product is added with its default packaging as unit of measure.</li>
+<li>The quantity is expressed in that packaging.</li>
+<li>When changing to another product, its own default packaging is used.</li>
 </ul>
 </div>
 <div class="section" id="known-issues-roadmap">
