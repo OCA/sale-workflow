@@ -1,4 +1,4 @@
-# Copyright 2018-2020 Tecnativa - Carlos Dauden
+# Copyright 2018-2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from odoo import Command
 from odoo.tests import Form, tagged
@@ -109,3 +109,14 @@ class TestSaleOrder(BaseCommon):
         self.assertEqual(self.order.order_line.secondary_uom_qty, 16)
         self.assertEqual(self.order.order_line.secondary_uom_unit_price, 500)
         self.assertEqual(self.order.order_line.price_subtotal, 8000)
+
+    def test_report_secondary_unit(self):
+        self.env.user.groups_id += self.env.ref("uom.group_uom")
+        self.order.order_line.secondary_uom_id = self.secondary_unit
+        html = (
+            self.env["ir.actions.report"]
+            ._render_qweb_html("sale.action_report_saleorder", self.order.ids)[0]
+            .decode()
+        )
+        # The printed order names the secondary unit as everywhere else
+        self.assertIn(f"{self.secondary_unit.display_name}-kg", html)
