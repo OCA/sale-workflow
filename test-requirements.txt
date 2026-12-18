@@ -1,1 +1,2 @@
 odoo-test-helper
+odoo-addon-product_secondary_unit_report_config @ git+https://github.com/OCA/product-attribute@refs/pull/2555/head#subdirectory=product_secondary_unit_report_config
