@@ -26,7 +26,8 @@ entry.
 ![image](../static/img/menu_entry.png)
 
 On the first window, you will find a summary of the events that the user
-has to do today.
+has to do today, with their orders, payments and issues so far. It can be
+marked as done or cancelled when the day is over.
 
 By going to *Calendar planner \> Calendar events* you will have two
 options:

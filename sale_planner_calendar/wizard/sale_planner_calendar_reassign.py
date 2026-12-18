@@ -13,6 +13,7 @@ from odoo.osv import expression
 
 class SalePlannerCalendarReassignWiz(models.TransientModel):
     _name = "sale.planner.calendar.reassign.wiz"
+    _inherit = "sale.planner.calendar.weekday.mixin"
     _description = "Sale planner calendar reassign wizard"
     _rec_name = "user_id"
 
@@ -24,18 +25,6 @@ class SalePlannerCalendarReassignWiz(models.TransientModel):
     )
     event_type_id = fields.Many2one(
         comodel_name="calendar.event.type", string="Event type"
-    )
-    week_list = fields.Selection(
-        [
-            ("mon", "Monday"),
-            ("tue", "Tuesday"),
-            ("wed", "Wednesday"),
-            ("thu", "Thursday"),
-            ("fri", "Friday"),
-            ("sat", "Saturday"),
-            ("sun", "Sunday"),
-        ],
-        string="Weekday",
     )
     partner_id = fields.Many2one(comodel_name="res.partner")
     partner_user_id = fields.Many2one(
@@ -76,10 +65,16 @@ class SalePlannerCalendarReassignWiz(models.TransientModel):
     @api.onchange(
         "user_id",
         "event_type_id",
-        "week_list",
         "partner_user_id",
         "partner_id",
         "new_start",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun",
     )
     def onchange_filter_values(self):
         self.line_ids = False
@@ -101,10 +96,7 @@ class SalePlannerCalendarReassignWiz(models.TransientModel):
             domain = expression.AND(
                 [domain, [("categ_ids", "in", self.event_type_id.ids)]]
             )
-        if self.week_list:
-            domain = expression.AND(
-                [domain, [("recurrence_id." + self.week_list, "=", True)]]
-            )
+        domain = expression.AND([domain, self._get_weekday_domain()])
         calendar_events = (
             self.env["calendar.event"]
             .with_context(sale_planner_date=self.new_start)

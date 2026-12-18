@@ -16,11 +16,12 @@
         <field name="priority" eval="9999" />
         <field name="arch" type="xml">
             <list default_order="start">
+                <field name="target_partner_id" />
                 <field name="user_id" optional="show" />
-                <field name="name" string="Subject" optional="show" />
-                <field name="target_partner_id" optional="hide" />
                 <field name="start" string="Start Date" optional="show" />
-                <field name="until" optional="hide" />
+                <field name="recurrence_id" optional="show" />
+                <field name="until" optional="show" />
+                <field name="name" string="Subject" optional="hide" />
                 <field
                     name="categ_ids"
                     widget="many2many_tags"
@@ -115,7 +116,8 @@
                     in the planner settings, and a monthly task creates the next ones.
                 </div>
             </xpath>
-            <field name="user_id" position="after">
+            <!-- The customer of the visit first -->
+            <field name="start_date" position="before">
                 <label for="target_partner_id" string="Sale planner partner" />
                 <field name="target_partner_id" nolabel="1" />
             </field>

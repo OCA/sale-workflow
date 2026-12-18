@@ -152,7 +152,14 @@ class TestSalePlannerCalendar(AccountTestInvoicingCommon):
         )
 
     def _reassign(
-        self, partner, new_start, new_end=False, user=None, categs=None, **options
+        self,
+        partner,
+        new_start,
+        new_end=False,
+        user=None,
+        categs=None,
+        weekdays=(),
+        **options,
     ):
         wiz_form = Form(self.env["sale.planner.calendar.reassign.wiz"])
         wiz_form.user_id = user or self.commercial_user_1
@@ -166,6 +173,8 @@ class TestSalePlannerCalendar(AccountTestInvoicingCommon):
         for categ in categs or []:
             wiz_form.new_event_categ_ids.add(categ)
         wizard = wiz_form.save()
+        # The weekday buttons are a web client widget, out of the form view
+        wizard.write(dict.fromkeys(weekdays, True))
         wizard.action_get_lines()
         # Each line shows the visit its recurrence is split at
         for line in wizard.line_ids:
@@ -199,18 +208,21 @@ class TestSalePlannerCalendar(AccountTestInvoicingCommon):
         self.assertEqual(self.partner_2.user_id, self.commercial_user_2)
 
     def test_planner_calendar_wizard(self):
-        wiz_form = Form(self.env["sale.planner.calendar.wizard"])
-        # This user has three planned events
-        wiz_form.user_id = self.commercial_user_1
-        self.assertEqual(len(wiz_form.calendar_event_ids), 3)
-        wiz_form.event_type_id = self.event_type_delivery
-        self.assertEqual(len(wiz_form.calendar_event_ids), 1)
-        wiz_form.event_type_id = self.event_type_commercial_visit
-        self.assertEqual(len(wiz_form.calendar_event_ids), 2)
-        wiz_form.event_type_id = self.env["calendar.event.type"]
-        wiz_form.week_list = "mon"
+        wizard = self.env["sale.planner.calendar.wizard"].create(
+            {"user_id": self.commercial_user_1.id}
+        )
+        # Nothing until a weekday is chosen
+        self.assertFalse(wizard.calendar_event_ids)
+        wizard.mon = True
         # Only the Monday deliveries
-        self.assertEqual(len(wiz_form.calendar_event_ids), 1)
+        self.assertEqual(len(wizard.calendar_event_ids), 1)
+        # And the visits on Wednesday too
+        wizard.wed = True
+        self.assertEqual(len(wizard.calendar_event_ids), 3)
+        wizard.event_type_id = self.event_type_delivery
+        self.assertEqual(len(wizard.calendar_event_ids), 1)
+        wizard.event_type_id = self.event_type_commercial_visit
+        self.assertEqual(len(wizard.calendar_event_ids), 2)
 
     def test_planner_next_visit(self):
         """The planner shows the next pending visit of every recurrence, and
@@ -231,9 +243,10 @@ class TestSalePlannerCalendar(AccountTestInvoicingCommon):
             action = self.env.ref(
                 "sale_planner_calendar.sale_planner_calendar_wizard_action"
             ).run()
-            wiz_form = Form(
-                self.env["sale.planner.calendar.wizard"].browse(action["res_id"])
-            )
+            wizard = self.env["sale.planner.calendar.wizard"].browse(action["res_id"])
+            # The weekday buttons are a web client widget, out of the form view
+            wizard.write({"wed": True, "fri": True})
+            wiz_form = Form(wizard)
             wiz_form.user_id = self.commercial_user_1
             wiz_form.event_type_id = self.event_type_commercial_visit
             for index in range(len(wiz_form.calendar_event_ids)):
@@ -350,10 +363,11 @@ class TestSalePlannerCalendar(AccountTestInvoicingCommon):
         )
 
     def test_summary(self):
-        """The day of a salesperson: the systray counts the pending visits,
-        the orders taken that day go to their visit (or to a new off planning
-        one), the payments are collected from the visit and the summary counts
-        orders, payments and results.
+        """The day of a salesperson: the systray counts the pending visits, the
+        summary of today shows them from the start, the orders taken that day
+        go to their visit (or to a new off planning one), the payments are
+        collected from the visit and the summary counts orders, payments and
+        results.
         """
         groups = (
             self.env["res.users"]
@@ -364,13 +378,17 @@ class TestSalePlannerCalendar(AccountTestInvoicingCommon):
         self.assertEqual(planner_group["today_count"], 2)
         self.assertEqual(planner_group["overdue_count"], 0)
         Summary = self.env["sale.planner.calendar.summary"]
-        summary_vals = {
-            "user_id": self.commercial_user_1.id,
-            "event_type_id": self.event_type_commercial_visit.id,
-        }
-        summary = Summary.create(summary_vals)
+        action = (
+            self.env.ref(
+                "sale_planner_calendar.action_sale_planner_calendar_summary_today"
+            )
+            .with_user(self.commercial_user_1)
+            .run()
+        )
+        summary = Summary.browse(action["res_id"])
+        self.assertEqual(summary.event_total_count, 2)
         with self.assertRaises(ValidationError):
-            Summary.create(summary_vals)
+            Summary.create({"user_id": self.commercial_user_1.id})
         visited_order, off_planning_order = self.SaleOrder.with_context(
             calendar_summary_id=summary.id
         ).create(
@@ -468,7 +486,7 @@ class TestSalePlannerCalendar(AccountTestInvoicingCommon):
         # No visit on Monday and Tuesday, nor on Mondays: nothing to reassign
         self._reassign(self.partner_1, date(2022, 2, 7), date(2022, 2, 8))
         self._reassign(
-            self.partner_1, date(2022, 2, 16), date(2022, 3, 4), week_list="mon"
+            self.partner_1, date(2022, 2, 16), date(2022, 3, 4), weekdays=("mon",)
         )
         self.assertEqual(
             self._get_visits(self.partner_1).user_id, self.commercial_user_1
