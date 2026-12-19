@@ -44,18 +44,13 @@ class SaleOrder(models.Model):
         # Sales manager are able to change pricelists so they shouldn't be block
         if self.env.user.has_group("sales_team.group_sale_manager"):
             return
-        self.filtered(
-            lambda x: (
-                x.origin_pricelist_item_id
-                and x.pricelist_item_id.pricelist_id.lock_product_prices_applied_on
-                and (
-                    x.origin_pricelist_item_id.applied_on
-                    <= x.pricelist_item_id.pricelist_id.lock_product_prices_applied_on
-                )
+        for line in self:
+            lock_scope = (
+                line.pricelist_item_id.pricelist_id.lock_product_prices_applied_on
             )
-            or (
-                not x.origin_pricelist_item_id
-                and x.pricelist_item_id.pricelist_id.lock_product_prices_applied_on
-                == "3_global"
-            )
-        ).price_locked = True
+            if (
+                line.origin_pricelist_item_id
+                and lock_scope
+                and line.origin_pricelist_item_id.applied_on <= lock_scope
+            ) or (not line.origin_pricelist_item_id and lock_scope == "3_global"):
+                line.price_locked = True

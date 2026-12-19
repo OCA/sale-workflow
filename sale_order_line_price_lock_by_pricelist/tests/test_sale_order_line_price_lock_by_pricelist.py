@@ -37,7 +37,7 @@ class TestSaleOrderLinePriceLockByPricelist(BaseCommon):
         cls.env["product.pricelist.item"].create(
             {
                 "pricelist_id": cls.pricelist_2.id,
-                "compute_price": "formula",
+                "compute_price": "discount",
                 "base": "pricelist",
                 "base_pricelist_id": cls.pricelist_1.id,
                 "applied_on": "3_global",
@@ -46,7 +46,7 @@ class TestSaleOrderLinePriceLockByPricelist(BaseCommon):
         cls.env["product.pricelist.item"].create(
             {
                 "pricelist_id": cls.pricelist_1.id,
-                "compute_price": "formula",
+                "compute_price": "discount",
                 "base": "list_price",
                 "applied_on": "3_global",
             }
