@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="sale_approval_block_reason_tree_view" model="ir.ui.view">
         <field name="name">sale.approval.block.reason.tree</field>
@@ -17,6 +17,7 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
+                    <field name="active" invisible="1" />
                     <widget
                         name="web_ribbon"
                         title="Archived"

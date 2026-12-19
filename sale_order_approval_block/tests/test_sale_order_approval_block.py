@@ -1,6 +1,7 @@
 # Copyright 2026 ForgeFlow, S.L. (http://www.forgeflow.com)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
+from odoo.fields import Command
 from odoo.tests.common import TransactionCase
 
 
@@ -72,8 +73,8 @@ class TestSaleOrderApprovalBlock(TransactionCase):
                 "password": "test",
                 "email": "test@yourcompany.com",
                 "company_id": company.id,
-                "company_ids": [(4, company.id)],
-                "group_ids": [(6, 0, group_ids)],
+                "company_ids": [Command.link(company.id)],
+                "group_ids": [Command.set(group_ids)],
             }
         )
         return user.id
@@ -82,14 +83,12 @@ class TestSaleOrderApprovalBlock(TransactionCase):
         lines = []
         for product, qty in line_products:
             lines.append(
-                (
-                    0,
-                    0,
+                Command.create(
                     {
                         "product_id": product.id,
                         "product_uom_qty": qty,
                         "price_unit": 100,
-                    },
+                    }
                 )
             )
         sale = self.so_obj.create(
