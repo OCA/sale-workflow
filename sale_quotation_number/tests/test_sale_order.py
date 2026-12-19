@@ -5,9 +5,12 @@ from odoo.exceptions import UserError
 from odoo.fields import Domain
 
 from odoo.addons.base.tests.common import BaseCommon
+from odoo.addons.sale_quotation_number.models.sale_order import SaleOrder
 
 
 class TestSaleOrder(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -54,11 +57,11 @@ class TestSaleOrder(BaseCommon):
         order1.action_confirm()
 
         self.assertRegex(order1.name, "S")
-        self.assertEqual(order1.origin, ", ".join([origin, quotation1_name]))
+        self.assertEqual(order1.origin, f"{origin}, {quotation1_name}")
 
     def test_copy_no_origin(self):
         order1 = self.sale_order_model.create({"partner_id": self.partner.id})
-        order_copy = order1.copy()
+        order_copy = SaleOrder.copy(order1)
 
         self.assertEqual(order1.name, order_copy.origin)
 
@@ -69,7 +72,7 @@ class TestSaleOrder(BaseCommon):
         )
         order_copy = order1.copy()
 
-        self.assertEqual(", ".join([origin, order1.name]), order_copy.origin)
+        self.assertEqual(f"{origin}, {order1.name}", order_copy.origin)
 
     def test_error_confirmation_sequence(self):
         order = self.sale_order_model.create(
@@ -101,4 +104,6 @@ class TestSaleOrder(BaseCommon):
         order = self.sale_order_model.create(
             {"name": "CustomName", "partner_id": self.partner.id}
         )
+        self.assertEqual(order.name, "CustomName")
+        order.action_confirm()
         self.assertEqual(order.name, "CustomName")
