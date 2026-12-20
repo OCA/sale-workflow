@@ -5,14 +5,13 @@
     "name": "Sale Partner Address Restrict",
     "summary": "Restrict addresses domain in the sales order form"
     " taking into account the partner selected",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Sales",
     "website": "https://github.com/OCA/sale-workflow",
     "author": "ForgeFlow, Odoo Community Association (OCA)",
     "license": "AGPL-3",
     "installable": True,
     "depends": [
-        "base_partition",
         "sale",
     ],
     "data": [
