@@ -252,7 +252,7 @@ class TestSaleOrderLine(common.TransactionCase):
                             {
                                 "product_id": product.id,
                                 "product_uom_qty": 1.5,
-                                "product_uom": self.uom_dozen.id,
+                                "product_uom_id": self.uom_dozen.id,
                             },
                         )
                     ],
@@ -270,7 +270,7 @@ class TestSaleOrderLine(common.TransactionCase):
                         {
                             "product_id": product.id,
                             "product_uom_qty": 2.5,
-                            "product_uom": self.uom_dozen.id,
+                            "product_uom_id": self.uom_dozen.id,
                         },
                     )
                 ],

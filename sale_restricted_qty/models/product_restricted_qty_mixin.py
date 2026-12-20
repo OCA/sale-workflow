@@ -28,11 +28,11 @@ class ProductRestrictedQtyMixin(models.AbstractModel):
         recursive=True,
     )
     sale_own_min_qty = fields.Float(
-        digits="Product Unit of Measure",
+        digits="Product Unit",
     )
     sale_inherited_min_qty = fields.Float(
         compute="_compute_sale_inherited_min_qty",
-        digits="Product Unit of Measure",
+        digits="Product Unit",
         store=True,
         recursive=True,
     )
@@ -42,7 +42,7 @@ class ProductRestrictedQtyMixin(models.AbstractModel):
         inverse="_inverse_sale_min_qty",
         store=True,
         recursive=True,
-        digits="Product Unit of Measure",
+        digits="Product Unit",
     )
 
     is_sale_own_restrict_min_qty_set = fields.Boolean(
@@ -88,11 +88,11 @@ class ProductRestrictedQtyMixin(models.AbstractModel):
         recursive=True,
     )
     sale_own_max_qty = fields.Float(
-        digits="Product Unit of Measure",
+        digits="Product Unit",
     )
     sale_inherited_max_qty = fields.Float(
         compute="_compute_sale_inherited_max_qty",
-        digits="Product Unit of Measure",
+        digits="Product Unit",
         store=True,
         recursive=True,
     )
@@ -102,7 +102,7 @@ class ProductRestrictedQtyMixin(models.AbstractModel):
         inverse="_inverse_sale_max_qty",
         store=True,
         recursive=True,
-        digits="Product Unit of Measure",
+        digits="Product Unit",
     )
 
     is_sale_own_restrict_max_qty_set = fields.Boolean(
@@ -148,11 +148,11 @@ class ProductRestrictedQtyMixin(models.AbstractModel):
         recursive=True,
     )
     sale_own_multiple_of_qty = fields.Float(
-        digits="Product Unit of Measure",
+        digits="Product Unit",
     )
     sale_inherited_multiple_of_qty = fields.Float(
         compute="_compute_sale_inherited_multiple_of_qty",
-        digits="Product Unit of Measure",
+        digits="Product Unit",
         store=True,
         recursive=True,
     )
@@ -162,7 +162,7 @@ class ProductRestrictedQtyMixin(models.AbstractModel):
         inverse="_inverse_sale_multiple_of_qty",
         store=True,
         recursive=True,
-        digits="Product Unit of Measure",
+        digits="Product Unit",
     )
 
     is_sale_own_restrict_multiple_of_qty_set = fields.Boolean(

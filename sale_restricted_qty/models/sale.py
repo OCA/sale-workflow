@@ -4,7 +4,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools import float_is_zero
 
@@ -22,7 +22,7 @@ class SaleOrderLine(models.Model):
         help="The minimum quantity of product that can be sold.",
         compute="_compute_restricted_qty_from_product",
         store=True,
-        digits="Product Unit of Measure",
+        digits="Product Unit",
     )
     restrict_min_qty = fields.Boolean(
         compute="_compute_restricted_qty_from_product",
@@ -40,7 +40,7 @@ class SaleOrderLine(models.Model):
         help="The maximum quantity of product that can be sold.",
         compute="_compute_restricted_qty_from_product",
         store=True,
-        digits="Product Unit of Measure",
+        digits="Product Unit",
     )
     restrict_max_qty = fields.Boolean(
         compute="_compute_restricted_qty_from_product",
@@ -59,7 +59,7 @@ class SaleOrderLine(models.Model):
         help="The multiple-of quantity of product that can be sold.",
         compute="_compute_restricted_qty_from_product",
         store=True,
-        digits="Product Unit of Measure",
+        digits="Product Unit",
     )
     restrict_multiple_of_qty = fields.Boolean(
         compute="_compute_restricted_qty_from_product",
@@ -102,7 +102,7 @@ class SaleOrderLine(models.Model):
 
     @api.depends(
         "product_id.uom_id",
-        "product_uom",
+        "product_uom_id",
         "product_uom_qty",
         "is_min_qty_set",
         "min_qty",
@@ -113,7 +113,7 @@ class SaleOrderLine(models.Model):
     )
     def _compute_restricted_qty_constraints(self):
         for line in self:
-            qty = line.product_uom._compute_quantity(
+            qty = line.product_uom_id._compute_quantity(
                 line.product_uom_qty, line.product_id.uom_id
             )
             line.is_below_min_qty = line.is_min_qty_set and qty < line.min_qty
@@ -128,7 +128,7 @@ class SaleOrderLine(models.Model):
 
     @api.constrains(
         "product_id",
-        "product_uom",
+        "product_uom_id",
         "product_uom_qty",
         "is_min_qty_set",
         "min_qty",
@@ -146,7 +146,7 @@ class SaleOrderLine(models.Model):
             if line.state not in ("draft", "sent"):
                 continue
 
-            qty = line.product_uom._compute_quantity(
+            qty = line.product_uom_id._compute_quantity(
                 line.product_uom_qty, line.product_id.uom_id
             )
 
@@ -154,18 +154,12 @@ class SaleOrderLine(models.Model):
 
             if line.is_min_qty_set and line.restrict_min_qty and qty < line.min_qty:
                 failed_constraints.append(
-                    _("minimal quantity is %(min_qty)s")
-                    % {
-                        "min_qty": line.min_qty,
-                    }
+                    self.env._("minimal quantity is %(min_qty)s", min_qty=line.min_qty)
                 )
 
             if line.is_max_qty_set and line.restrict_max_qty and qty > line.max_qty:
                 failed_constraints.append(
-                    _("maximal quantity is %(max_qty)s")
-                    % {
-                        "max_qty": line.max_qty,
-                    }
+                    self.env._("maximal quantity is %(max_qty)s", max_qty=line.max_qty)
                 )
 
             rounding = line.product_id.uom_id.rounding
@@ -178,27 +172,27 @@ class SaleOrderLine(models.Model):
                 )
             ):
                 failed_constraints.append(
-                    _("quantity should be multiple of %(multiple_of_qty)s")
-                    % {
-                        "multiple_of_qty": line.multiple_of_qty,
-                    }
+                    self.env._(
+                        "quantity should be multiple of %(multiple_of_qty)s",
+                        multiple_of_qty=line.multiple_of_qty,
+                    )
                 )
 
             if failed_constraints:
                 failed_lines.append(
-                    _(
+                    self.env._(
                         '%(order_name)s - Product "%(product_name)s": '
-                        "%(failed_constraints)s"
+                        "%(failed_constraints)s",
+                        order_name=line.order_id.name,
+                        product_name=line.product_id.name,
+                        failed_constraints=", ".join(failed_constraints),
                     )
-                    % {
-                        "order_name": line.order_id.name,
-                        "product_name": line.product_id.name,
-                        "failed_constraints": ", ".join(failed_constraints),
-                    }
                 )
 
         if failed_lines:
-            msg = _("Check quantity for these products:\n") + "\n".join(failed_lines)
+            msg = self.env._("Check quantity for these products:\n") + "\n".join(
+                failed_lines
+            )
             raise ValidationError(msg)
 
     @api.onchange("product_id")
