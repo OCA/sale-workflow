@@ -7,19 +7,21 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-03-03 12:00+0000\n"
-"Last-Translator: \n"
+"Last-Translator: Bosd <c5e2fd43-d292-4c90-9d1f-74ff3436329a@anonaddy.me>\n"
 "Language-Team: \n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"PO-Revision-Date: 2026-12-20 23:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_restricted_qty
 #. odoo-python
 #: code:addons/sale_restricted_qty/models/sale.py:0
 msgid "%(order_name)s - Product \"%(product_name)s\": %(failed_constraints)s"
-msgstr ""
+msgstr "%(order_name)s - Product \"%(product_name)s\": %(failed_constraints)s"
 
 #. module: sale_restricted_qty
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_category_form
@@ -28,6 +30,8 @@ msgid ""
 "<span class=\"o_form_label oe_inline fst-italic text-muted\" "
 "invisible=\"is_sale_own_max_qty_set\"> (inherited)</span>"
 msgstr ""
+"<span class=\"o_form_label oe_inline fst-italic text-muted\" "
+"invisible=\"is_sale_own_max_qty_set\"> (overgenomen)</span>"
 
 #. module: sale_restricted_qty
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_category_form
@@ -36,6 +40,8 @@ msgid ""
 "<span class=\"o_form_label oe_inline fst-italic text-muted\" "
 "invisible=\"is_sale_own_min_qty_set\"> (inherited)</span>"
 msgstr ""
+"<span class=\"o_form_label oe_inline fst-italic text-muted\" "
+"invisible=\"is_sale_own_min_qty_set\"> (overgenomen)</span>"
 
 #. module: sale_restricted_qty
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_category_form
@@ -44,6 +50,8 @@ msgid ""
 "<span class=\"o_form_label oe_inline fst-italic text-muted\" "
 "invisible=\"is_sale_own_multiple_of_qty_set\"> (inherited)</span>"
 msgstr ""
+"<span class=\"o_form_label oe_inline fst-italic text-muted\" "
+"invisible=\"is_sale_own_multiple_of_qty_set\"> (overgenomen)</span>"
 
 #. module: sale_restricted_qty
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_category_form
@@ -52,6 +60,8 @@ msgid ""
 "<span class=\"o_form_label oe_inline fst-italic text-muted\" "
 "invisible=\"is_sale_own_restrict_max_qty_set\"> (inherited)</span>"
 msgstr ""
+"<span class=\"o_form_label oe_inline fst-italic text-muted\" "
+"invisible=\"is_sale_own_restrict_max_qty_set\"> (overgenomen)</span>"
 
 #. module: sale_restricted_qty
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_category_form
@@ -60,6 +70,8 @@ msgid ""
 "<span class=\"o_form_label oe_inline fst-italic text-muted\" "
 "invisible=\"is_sale_own_restrict_min_qty_set\"> (inherited)</span>"
 msgstr ""
+"<span class=\"o_form_label oe_inline fst-italic text-muted\" "
+"invisible=\"is_sale_own_restrict_min_qty_set\"> (overgenomen)</span>"
 
 #. module: sale_restricted_qty
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_category_form
@@ -68,6 +80,8 @@ msgid ""
 "<span class=\"o_form_label oe_inline fst-italic text-muted\" "
 "invisible=\"is_sale_own_restrict_multiple_of_qty_set\"> (inherited)</span>"
 msgstr ""
+"<span class=\"o_form_label oe_inline fst-italic text-muted\" "
+"invisible=\"is_sale_own_restrict_multiple_of_qty_set\"> (overgenomen)</span>"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields.selection,name:sale_restricted_qty.selection__product_category__sale_inherited_restrict_max_qty__blocking
@@ -113,7 +127,7 @@ msgstr "Blokkerend"
 #. odoo-python
 #: code:addons/sale_restricted_qty/models/sale.py:0
 msgid "Check quantity for these products:\n"
-msgstr "Controleer het aantal voor deze producten:\n"
+msgstr "Controleer de hoeveelheid voor deze producten:\n"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,help:sale_restricted_qty.field_product_category__sale_restrict_max_qty
@@ -126,6 +140,10 @@ msgid ""
 "Use 'Warning' if you want to allow large orders that exceed strict policies "
 "under special conditions."
 msgstr ""
+"Bepaal of de maximumhoeveelheidsbeperking strikt wordt afgedwongen "
+"(Blokkerend) of alleen een waarschuwing geeft (Waarschuwing).\n"
+"Gebruik 'Waarschuwing' als u grote orders wilt toestaan die onder speciale "
+"voorwaarden het strikte beleid overschrijden."
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,help:sale_restricted_qty.field_product_category__sale_restrict_min_qty
@@ -138,6 +156,10 @@ msgid ""
 "Use 'Warning' if you want to allow exceptions like selling samples or "
 "leftover stock."
 msgstr ""
+"Bepaal of de minimumhoeveelheidsbeperking strikt wordt afgedwongen "
+"(Blokkerend) of alleen een waarschuwing geeft (Waarschuwing).\n"
+"Gebruik 'Waarschuwing' als u uitzonderingen wilt toestaan, zoals het "
+"verkopen van monsters of restvoorraad."
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,help:sale_restricted_qty.field_product_category__sale_restrict_multiple_of_qty
@@ -150,36 +172,40 @@ msgid ""
 "Use 'Warning' to allow selling non-standard quantities for special cases "
 "like clearing leftover stock."
 msgstr ""
+"Bepaal of de veelvoudsbeperking strikt wordt afgedwongen (Blokkerend) of "
+"alleen een waarschuwing geeft (Waarschuwing).\n"
+"Gebruik 'Waarschuwing' om het verkopen van niet-standaard hoeveelheden toe "
+"te staan in speciale gevallen, zoals het opruimen van restvoorraad."
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line__is_above_max_qty
 msgid "Is Above Max Qty"
-msgstr ""
+msgstr "Is boven maximumhoeveelheid"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line__is_below_min_qty
 msgid "Is Below Min Qty"
-msgstr ""
+msgstr "Is onder minimumhoeveelheid"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line__is_max_qty_set
 msgid "Is Max Qty Set"
-msgstr ""
+msgstr "Is maximumhoeveelheid ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line__is_min_qty_set
 msgid "Is Min Qty Set"
-msgstr ""
+msgstr "Is minimumhoeveelheid ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line__is_multiple_of_qty_set
 msgid "Is Multiple Of Qty Set"
-msgstr ""
+msgstr "Is veelvoud van hoeveelheid ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line__is_not_multiple_of_qty
 msgid "Is Not Multiple Of Qty"
-msgstr ""
+msgstr "Is geen veelvoud van hoeveelheid"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_inherited_max_qty_set
@@ -187,7 +213,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_inherited_max_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_inherited_max_qty_set
 msgid "Is Sale Inherited Max Qty Set"
-msgstr ""
+msgstr "Is overgenomen max. verkoophoeveelheid ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_inherited_min_qty_set
@@ -195,7 +221,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_inherited_min_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_inherited_min_qty_set
 msgid "Is Sale Inherited Min Qty Set"
-msgstr ""
+msgstr "Is overgenomen min. verkoophoeveelheid ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_inherited_multiple_of_qty_set
@@ -203,7 +229,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_inherited_multiple_of_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_inherited_multiple_of_qty_set
 msgid "Is Sale Inherited Multiple Of Qty Set"
-msgstr ""
+msgstr "Is overgenomen verkoopveelvoud ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_inherited_restrict_max_qty_set
@@ -211,7 +237,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_inherited_restrict_max_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_inherited_restrict_max_qty_set
 msgid "Is Sale Inherited Restrict Max Qty Set"
-msgstr ""
+msgstr "Is overgenomen beperking max. verkoophoeveelheid ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_inherited_restrict_min_qty_set
@@ -219,7 +245,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_inherited_restrict_min_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_inherited_restrict_min_qty_set
 msgid "Is Sale Inherited Restrict Min Qty Set"
-msgstr ""
+msgstr "Is overgenomen beperking min. verkoophoeveelheid ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_inherited_restrict_multiple_of_qty_set
@@ -227,7 +253,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_inherited_restrict_multiple_of_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_inherited_restrict_multiple_of_qty_set
 msgid "Is Sale Inherited Restrict Multiple Of Qty Set"
-msgstr ""
+msgstr "Is overgenomen beperking verkoopveelvoud ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_max_qty_set
@@ -235,7 +261,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_max_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_max_qty_set
 msgid "Is Sale Max Qty Set"
-msgstr ""
+msgstr "Is max. verkoophoeveelheid ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_min_qty_set
@@ -243,7 +269,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_min_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_min_qty_set
 msgid "Is Sale Min Qty Set"
-msgstr ""
+msgstr "Is min. verkoophoeveelheid ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_multiple_of_qty_set
@@ -251,7 +277,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_multiple_of_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_multiple_of_qty_set
 msgid "Is Sale Multiple Of Qty Set"
-msgstr ""
+msgstr "Is verkoopveelvoud ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_own_max_qty_set
@@ -259,7 +285,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_own_max_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_own_max_qty_set
 msgid "Is Sale Own Max Qty Set"
-msgstr ""
+msgstr "Is eigen max. verkoophoeveelheid ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_own_min_qty_set
@@ -267,7 +293,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_own_min_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_own_min_qty_set
 msgid "Is Sale Own Min Qty Set"
-msgstr ""
+msgstr "Is eigen min. verkoophoeveelheid ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_own_multiple_of_qty_set
@@ -275,7 +301,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_own_multiple_of_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_own_multiple_of_qty_set
 msgid "Is Sale Own Multiple Of Qty Set"
-msgstr ""
+msgstr "Is eigen verkoopveelvoud ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_own_restrict_max_qty_set
@@ -283,7 +309,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_own_restrict_max_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_own_restrict_max_qty_set
 msgid "Is Sale Own Restrict Max Qty Set"
-msgstr ""
+msgstr "Is eigen beperking max. verkoophoeveelheid ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_own_restrict_min_qty_set
@@ -291,7 +317,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_own_restrict_min_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_own_restrict_min_qty_set
 msgid "Is Sale Own Restrict Min Qty Set"
-msgstr ""
+msgstr "Is eigen beperking min. verkoophoeveelheid ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_own_restrict_multiple_of_qty_set
@@ -299,7 +325,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_own_restrict_multiple_of_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_own_restrict_multiple_of_qty_set
 msgid "Is Sale Own Restrict Multiple Of Qty Set"
-msgstr ""
+msgstr "Is eigen beperking verkoopveelvoud ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_restrict_max_qty_set
@@ -307,7 +333,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_restrict_max_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_restrict_max_qty_set
 msgid "Is Sale Restrict Max Qty Set"
-msgstr ""
+msgstr "Is beperking max. verkoophoeveelheid ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_restrict_min_qty_set
@@ -315,7 +341,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_restrict_min_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_restrict_min_qty_set
 msgid "Is Sale Restrict Min Qty Set"
-msgstr ""
+msgstr "Is beperking min. verkoophoeveelheid ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__is_sale_restrict_multiple_of_qty_set
@@ -323,69 +349,69 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__is_sale_restrict_multiple_of_qty_set
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__is_sale_restrict_multiple_of_qty_set
 msgid "Is Sale Restrict Multiple Of Qty Set"
-msgstr ""
+msgstr "Is beperking verkoopveelvoud ingesteld"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line__max_qty
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_category_form
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_template_form
 msgid "Max Qty"
-msgstr ""
+msgstr "Max. aantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line__min_qty
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_category_form
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_template_form
 msgid "Min Qty"
-msgstr ""
+msgstr "Min. aantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line__multiple_of_qty
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_category_form
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_template_form
 msgid "Multiple-Of Qty"
-msgstr ""
+msgstr "Veelvoud van aantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model,name:sale_restricted_qty.model_product_template
 msgid "Product"
-msgstr ""
+msgstr "Product"
 
 #. module: sale_restricted_qty
 #: model:ir.model,name:sale_restricted_qty.model_product_category
 msgid "Product Category"
-msgstr ""
+msgstr "Productcategorie"
 
 #. module: sale_restricted_qty
 #: model:ir.model,name:sale_restricted_qty.model_sale_product_restricted_qty_mixin
 msgid "Product Restricted Qty Mixin"
-msgstr ""
+msgstr "Product beperkte hoeveelheid mixin"
 
 #. module: sale_restricted_qty
 #: model:ir.model,name:sale_restricted_qty.model_product_product
 msgid "Product Variant"
-msgstr ""
+msgstr "Productvariant"
 
 #. module: sale_restricted_qty
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_category_form
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_template_form
 msgid "Restrict"
-msgstr ""
+msgstr "Beperking"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line__restrict_max_qty
 msgid "Restrict Max Qty"
-msgstr ""
+msgstr "Beperk max. aantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line__restrict_min_qty
 msgid "Restrict Min Qty"
-msgstr ""
+msgstr "Beperk min. aantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_order_line__restrict_multiple_of_qty
 msgid "Restrict Multiple Of Qty"
-msgstr ""
+msgstr "Beperk veelvoud van aantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_inherited_max_qty
@@ -393,7 +419,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_inherited_max_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_inherited_max_qty
 msgid "Sale Inherited Max Qty"
-msgstr ""
+msgstr "Overgenomen max. verkoopaantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_inherited_min_qty
@@ -401,7 +427,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_inherited_min_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_inherited_min_qty
 msgid "Sale Inherited Min Qty"
-msgstr ""
+msgstr "Overgenomen min. verkoopaantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_inherited_multiple_of_qty
@@ -409,7 +435,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_inherited_multiple_of_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_inherited_multiple_of_qty
 msgid "Sale Inherited Multiple Of Qty"
-msgstr ""
+msgstr "Overgenomen verkoopveelvoud"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_inherited_restrict_max_qty
@@ -417,7 +443,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_inherited_restrict_max_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_inherited_restrict_max_qty
 msgid "Sale Inherited Restrict Max Qty"
-msgstr ""
+msgstr "Overgenomen beperking max. verkoopaantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_inherited_restrict_min_qty
@@ -425,7 +451,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_inherited_restrict_min_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_inherited_restrict_min_qty
 msgid "Sale Inherited Restrict Min Qty"
-msgstr ""
+msgstr "Overgenomen beperking min. verkoopaantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_inherited_restrict_multiple_of_qty
@@ -433,7 +459,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_inherited_restrict_multiple_of_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_inherited_restrict_multiple_of_qty
 msgid "Sale Inherited Restrict Multiple Of Qty"
-msgstr ""
+msgstr "Overgenomen beperking verkoopveelvoud"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_max_qty
@@ -441,7 +467,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_max_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_max_qty
 msgid "Sale Max Qty"
-msgstr ""
+msgstr "Max. verkoopaantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_min_qty
@@ -449,7 +475,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_min_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_min_qty
 msgid "Sale Min Qty"
-msgstr ""
+msgstr "Min. verkoopaantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_multiple_of_qty
@@ -457,7 +483,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_multiple_of_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_multiple_of_qty
 msgid "Sale Multiple Of Qty"
-msgstr ""
+msgstr "Verkoopveelvoud"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_own_max_qty
@@ -465,7 +491,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_own_max_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_own_max_qty
 msgid "Sale Own Max Qty"
-msgstr ""
+msgstr "Eigen max. verkoopaantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_own_min_qty
@@ -473,7 +499,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_own_min_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_own_min_qty
 msgid "Sale Own Min Qty"
-msgstr ""
+msgstr "Eigen min. verkoopaantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_own_multiple_of_qty
@@ -481,7 +507,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_own_multiple_of_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_own_multiple_of_qty
 msgid "Sale Own Multiple Of Qty"
-msgstr ""
+msgstr "Eigen verkoopveelvoud"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_own_restrict_max_qty
@@ -489,7 +515,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_own_restrict_max_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_own_restrict_max_qty
 msgid "Sale Own Restrict Max Qty"
-msgstr ""
+msgstr "Eigen beperking max. verkoopaantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_own_restrict_min_qty
@@ -497,7 +523,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_own_restrict_min_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_own_restrict_min_qty
 msgid "Sale Own Restrict Min Qty"
-msgstr ""
+msgstr "Eigen beperking min. verkoopaantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_own_restrict_multiple_of_qty
@@ -505,7 +531,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_own_restrict_multiple_of_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_own_restrict_multiple_of_qty
 msgid "Sale Own Restrict Multiple Of Qty"
-msgstr ""
+msgstr "Eigen beperking verkoopveelvoud"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_restrict_max_qty
@@ -513,7 +539,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_restrict_max_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_restrict_max_qty
 msgid "Sale Restrict Max Qty"
-msgstr ""
+msgstr "Beperking max. verkoopaantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_restrict_min_qty
@@ -521,7 +547,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_restrict_min_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_restrict_min_qty
 msgid "Sale Restrict Min Qty"
-msgstr ""
+msgstr "Beperking min. verkoopaantal"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_category__sale_restrict_multiple_of_qty
@@ -529,18 +555,18 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_product_template__sale_restrict_multiple_of_qty
 #: model:ir.model.fields,field_description:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_restrict_multiple_of_qty
 msgid "Sale Restrict Multiple Of Qty"
-msgstr ""
+msgstr "Beperking verkoopveelvoud"
 
 #. module: sale_restricted_qty
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_category_form
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_template_form
 msgid "Sale Restricted Qty"
-msgstr ""
+msgstr "Beperkte verkoopaantallen"
 
 #. module: sale_restricted_qty
 #: model:ir.model,name:sale_restricted_qty.model_sale_order_line
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Verkooporderregel"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,help:sale_restricted_qty.field_product_category__sale_max_qty
@@ -549,7 +575,7 @@ msgstr ""
 #: model:ir.model.fields,help:sale_restricted_qty.field_sale_order_line__max_qty
 #: model:ir.model.fields,help:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_max_qty
 msgid "The maximum quantity of product that can be sold."
-msgstr ""
+msgstr "De maximale hoeveelheid product die kan worden verkocht."
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,help:sale_restricted_qty.field_product_category__sale_min_qty
@@ -558,7 +584,7 @@ msgstr ""
 #: model:ir.model.fields,help:sale_restricted_qty.field_sale_order_line__min_qty
 #: model:ir.model.fields,help:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_min_qty
 msgid "The minimum quantity of product that can be sold."
-msgstr ""
+msgstr "De minimale hoeveelheid product die kan worden verkocht."
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields,help:sale_restricted_qty.field_product_category__sale_multiple_of_qty
@@ -567,13 +593,13 @@ msgstr ""
 #: model:ir.model.fields,help:sale_restricted_qty.field_sale_order_line__multiple_of_qty
 #: model:ir.model.fields,help:sale_restricted_qty.field_sale_product_restricted_qty_mixin__sale_multiple_of_qty
 msgid "The multiple-of quantity of product that can be sold."
-msgstr ""
+msgstr "Het veelvoud van de hoeveelheid product die kan worden verkocht."
 
 #. module: sale_restricted_qty
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_category_form
 #: model_terms:ir.ui.view,arch_db:sale_restricted_qty.view_product_template_form
 msgid "Value"
-msgstr ""
+msgstr "Waarde"
 
 #. module: sale_restricted_qty
 #: model:ir.model.fields.selection,name:sale_restricted_qty.selection__product_category__sale_inherited_restrict_max_qty__warning
