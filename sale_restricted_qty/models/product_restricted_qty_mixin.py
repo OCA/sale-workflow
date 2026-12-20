@@ -300,10 +300,7 @@ class ProductRestrictedQtyMixin(models.AbstractModel):
 
     @api.depends(
         lambda self: (
-            [
-                f"{self._sale_restricted_qty_parent_field}"
-                f".is_sale_restrict_min_qty_set"
-            ]
+            [f"{self._sale_restricted_qty_parent_field}.is_sale_restrict_min_qty_set"]
             if self._sale_restricted_qty_parent_field
             else []
         )
@@ -462,10 +459,7 @@ class ProductRestrictedQtyMixin(models.AbstractModel):
 
     @api.depends(
         lambda self: (
-            [
-                f"{self._sale_restricted_qty_parent_field}"
-                f".is_sale_restrict_max_qty_set"
-            ]
+            [f"{self._sale_restricted_qty_parent_field}.is_sale_restrict_max_qty_set"]
             if self._sale_restricted_qty_parent_field
             else []
         )
@@ -540,10 +534,7 @@ class ProductRestrictedQtyMixin(models.AbstractModel):
 
     @api.depends(
         lambda self: (
-            [
-                f"{self._sale_restricted_qty_parent_field}"
-                f".is_sale_multiple_of_qty_set"
-            ]
+            [f"{self._sale_restricted_qty_parent_field}.is_sale_multiple_of_qty_set"]
             if self._sale_restricted_qty_parent_field
             else []
         )
@@ -679,10 +670,7 @@ class ProductRestrictedQtyMixin(models.AbstractModel):
 
     @api.depends(
         lambda self: (
-            [
-                f"{self._sale_restricted_qty_parent_field}"
-                f".sale_restrict_multiple_of_qty"
-            ]
+            [f"{self._sale_restricted_qty_parent_field}.sale_restrict_multiple_of_qty"]
             if self._sale_restricted_qty_parent_field
             else []
         )
