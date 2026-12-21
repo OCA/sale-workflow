@@ -1,6 +1,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
 import odoo.tests.common as common
+from odoo.tests import Form
 
 
 class TestSaleLastPriceInfo(common.TransactionCase):
@@ -50,3 +51,13 @@ class TestSaleLastPriceInfo(common.TransactionCase):
         )
         self.assertEqual(sale_line.price_unit, self.product.last_sale_price)
         self.assertEqual(sale_line.order_id.partner_id, self.product.last_customer_id)
+
+    def test_sale_last_price_info_form(self):
+        self.sale_order.action_confirm()
+        with self.assertNoLogs("odoo.domains", "WARNING"):
+            new_product = Form(self.env["product.product"])
+            self.assertFalse(new_product.last_sale_price)
+            product_form = Form(self.product)
+            product_form.name = "Test Product Renamed"
+        self.assertEqual(product_form.last_sale_price, 100.0)
+        self.assertEqual(product_form.last_customer_id, self.partner)
