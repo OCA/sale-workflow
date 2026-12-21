@@ -549,3 +549,110 @@ class TestSaleProductCatalogExtended(TransactionCase):
         self.assertEqual(len(data["lines"]), 2)
         for card in [data, *data["lines"]]:
             self.assertIs(card["catalogUseDeliveryAddress"], True)
+
+    def _catalog_search_panel(self, method, field_name, **kwargs):
+        """Call a search panel section as the catalog does (see
+        ``SearchModel._fetchCategories`` and ``_fetchFilters``): the origin is
+        selected in the panel, so it arrives in ``category_domain``."""
+        products = self.env["product.product"].with_context(
+            **self.order._get_catalog_history_context()
+        )
+        return getattr(products, method)(
+            field_name,
+            search_domain=[("sale_ok", "=", True)],
+            category_domain=[("catalog_last_sales", "=", "last_sales")],
+            filter_domain=[],
+            **kwargs,
+        )
+
+    def test_search_panel_restricted_to_the_origin(self):
+        """The sections whose values depend on the records (not expanded, or
+        with counters) are computed over the origin products, also the counter
+        of each value of a many2many filter, while the expanded sections
+        without counters keep all their values."""
+        categ_sold, categ_other = self.env["product.category"].create(
+            [{"name": "Catalog Sold"}, {"name": "Catalog Other"}]
+        )
+        (self.product_a | self.product_b).categ_id = categ_sold
+        self.product_c.categ_id = categ_other
+        attribute = self.env["product.attribute"].create(
+            {
+                "name": "Catalog Size",
+                "create_variant": "always",
+                "value_ids": [
+                    fields.Command.create({"name": "Catalog Small"}),
+                    fields.Command.create({"name": "Catalog Big"}),
+                ],
+            }
+        )
+        template = self.env["product.template"].create(
+            {
+                "name": "Catalog Sized",
+                "sale_ok": True,
+                "categ_id": categ_other.id,
+                "attribute_line_ids": [
+                    fields.Command.create(
+                        {
+                            "attribute_id": attribute.id,
+                            "value_ids": [fields.Command.set(attribute.value_ids.ids)],
+                        }
+                    )
+                ],
+            }
+        )
+        small, big = (
+            template.product_variant_ids.filtered(
+                lambda product, name=name: (
+                    product.product_template_attribute_value_ids.name == name
+                )
+            )
+            for name in ("Catalog Small", "Catalog Big")
+        )
+        self.env["sale.order.line"].create(
+            {
+                "order_id": self.history_order.id,
+                "product_id": small.id,
+                "product_uom_qty": 1,
+                "qty_delivered": 1.0,
+            }
+        )
+        categories = self._catalog_search_panel(
+            "search_panel_select_range",
+            "categ_id",
+            enable_counters=True,
+            expand=False,
+            hierarchize=False,
+            limit=200,
+        )
+        self.assertEqual(
+            {value["id"]: value["__count"] for value in categories["values"]},
+            {categ_sold.id: 2, categ_other.id: 1},
+        )
+        attribute_values = self._catalog_search_panel(
+            "search_panel_select_multi_range",
+            "product_template_attribute_value_ids",
+            comodel_domain=[("product_tmpl_id", "=", template.id)],
+            enable_counters=True,
+            expand=True,
+            group_by=False,
+            group_domain={},
+            limit=200,
+        )
+        self.assertEqual(
+            {value["id"]: value["__count"] for value in attribute_values["values"]},
+            {
+                small.product_template_attribute_value_ids.id: 1,
+                big.product_template_attribute_value_ids.id: 0,
+            },
+        )
+        sort_values = self._catalog_search_panel(
+            "search_panel_select_range",
+            "catalog_sort",
+            enable_counters=False,
+            expand=True,
+            hierarchize=False,
+            limit=200,
+        )
+        self.assertEqual(
+            [value["id"] for value in sort_values["values"]], ["name", "category"]
+        )
