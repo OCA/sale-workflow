@@ -15,11 +15,14 @@ class ProductProduct(models.Model):
     def _compute_last_sale(self):
         """Get last sale price, last sale date and last customer"""
         for product in self:
-            line = self.env["sale.order.line"].search(
-                [("product_id", "=", product.id), ("state", "=", "sale")],
-                limit=1,
-                order="date_order_sale_last_price_info desc",
-            )
+            line = self.env["sale.order.line"]
+            # In a form, the record is a NewId: search with its origin
+            if product._origin.id:
+                line = line.search(
+                    [("product_id", "=", product._origin.id), ("state", "=", "sale")],
+                    limit=1,
+                    order="date_order_sale_last_price_info desc",
+                )
             product.update(
                 {
                     "last_sale_date": fields.Datetime.to_string(
