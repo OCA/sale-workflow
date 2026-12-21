@@ -2,9 +2,9 @@
    :target: https://odoo-community.org/get-involved?utm_source=readme
    :alt: Odoo Community Association
 
-=========================================
-Sale Procurement Group by Commitment Date
-=========================================
+=======================================
+Sale Stock Reference by Commitment Date
+=======================================
 
 .. 
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -21,10 +21,10 @@ Sale Procurement Group by Commitment Date
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fsale--workflow-lightgray.png?logo=github
-    :target: https://github.com/OCA/sale-workflow/tree/19.0/sale_procurement_group_by_commitment_date
+    :target: https://github.com/OCA/sale-workflow/tree/19.0/sale_stock_reference_by_commitment_date
     :alt: OCA/sale-workflow
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/sale-workflow-19-0/sale-workflow-19-0-sale_procurement_group_by_commitment_date
+    :target: https://translation.odoo-community.org/projects/sale-workflow-19-0/sale-workflow-19-0-sale_stock_reference_by_commitment_date
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
     :target: https://runboat.odoo-community.org/builds?repo=OCA/sale-workflow&target_branch=19.0
@@ -32,8 +32,9 @@ Sale Procurement Group by Commitment Date
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-This module creates different procurements groups for different
-commitment dates in a sale order line when the sale order is confirmed.
+This module creates different stock references (procurement groups
+before 19.0) for different commitment dates in a sale order line when
+the sale order is confirmed.
 
 **Table of contents**
 
@@ -43,7 +44,7 @@ commitment dates in a sale order line when the sale order is confirmed.
 Installation
 ============
 
-This module depends on the modules sale_procurement_group_by_line and
+This module depends on the modules sale_stock_reference_by_line and
 sale_order_line_date.
 
 Usage
@@ -57,8 +58,7 @@ Known issues / Roadmap
 
 This module is not compatible with sale_delivery_split_date. A glue
 module will be needed to install sale_delivery_split_date and
-sale_procurement_group_by_commitment_date. This is an already known
-issue:
+sale_stock_reference_by_commitment_date. This is an already known issue:
 https://github.com/OCA/sale-workflow/issues/717#issuecomment-430231334
 
 Bug Tracker
@@ -67,7 +67,7 @@ Bug Tracker
 Bugs are tracked on `GitHub Issues <https://github.com/OCA/sale-workflow/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/OCA/sale-workflow/issues/new?body=module:%20sale_procurement_group_by_commitment_date%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/OCA/sale-workflow/issues/new?body=module:%20sale_stock_reference_by_commitment_date%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -102,6 +102,6 @@ OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.
 
-This module is part of the `OCA/sale-workflow <https://github.com/OCA/sale-workflow/tree/19.0/sale_procurement_group_by_commitment_date>`_ project on GitHub.
+This module is part of the `OCA/sale-workflow <https://github.com/OCA/sale-workflow/tree/19.0/sale_stock_reference_by_commitment_date>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.

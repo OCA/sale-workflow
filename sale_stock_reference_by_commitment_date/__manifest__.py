@@ -3,13 +3,13 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
 {
-    "name": "Sale Procurement Group by Commitment Date",
+    "name": "Sale Stock Reference by Commitment Date",
     "summary": "Groups pickings based on commitment date of order line",
-    "version": "15.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "Sales Management",
     "website": "https://github.com/OCA/sale-workflow",
     "author": "ForgeFlow, SerpentCS, Odoo Community Association (OCA)",
     "license": "AGPL-3",
-    "depends": ["sale_order_line_date", "sale_procurement_group_by_line"],
+    "depends": ["sale_order_line_date", "sale_stock_reference_by_line"],
     "installable": True,
 }

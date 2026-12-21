@@ -8,29 +8,29 @@ from odoo import fields, models
 class SaleOrderLine(models.Model):
     _inherit = "sale.order.line"
 
-    def _prepare_procurement_group_vals(self):
-        values = super()._prepare_procurement_group_vals()
+    def _prepare_reference_vals(self):
+        values = super()._prepare_reference_vals()
         com_datetime = self.commitment_date
         com_date = fields.Date.to_string(com_datetime)
-        if com_datetime and self._get_procurement_group_key()[0] == 12:
+        if com_datetime and self._get_stock_reference_key()[0] == 12:
             values["name"] = "/".join([values["name"], com_date])
         return values
 
-    def _prepare_procurement_values(self, group_id=False):
-        values = super()._prepare_procurement_values(group_id=group_id)
+    def _prepare_procurement_values(self):
+        values = super()._prepare_procurement_values()
         com_datetime = self.commitment_date
         com_date = fields.Date.to_string(com_datetime)
         if com_datetime:
             values["date_planned"] = com_date
         return values
 
-    def _get_procurement_group_key(self):
+    def _get_stock_reference_key(self):
         """Return a key with priority to be used to regroup lines in multiple
-        procurement groups. The higher the priority number is the more
+        stock references. The higher the priority number is the more
         preference the criteria has.
         """
         priority = 12
-        key = super()._get_procurement_group_key()
+        key = super()._get_stock_reference_key()
         # Check priority
         if key[0] >= priority:
             return key

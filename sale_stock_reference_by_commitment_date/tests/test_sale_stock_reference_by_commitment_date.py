@@ -19,10 +19,10 @@ class TestSaleMultiPickingByCommitmentDate(TransactionCase):
         super().setUpClass()
         sale_obj = cls.env["sale.order"]
         cls.move_ob = cls.env["stock.move"]
-        cls.proc_group_obj = cls.env["procurement.group"]
+        cls.proc_group_obj = cls.env["stock.reference"]
         order_line = cls.env["sale.order.line"]
         Product = cls.env["product.product"]
-        p1 = Product.create({"name": "p1", "type": "product"}).id
+        p1 = Product.create({"name": "p1", "type": "consu", "is_storable": True}).id
         today = datetime.datetime.now()
         cls.dt1 = today
         cls.dt2 = today + datetime.timedelta(days=1)
@@ -95,7 +95,7 @@ class TestSaleMultiPickingByCommitmentDate(TransactionCase):
             }
         )
 
-        cls.route = cls.env["stock.location.route"].create(
+        cls.route = cls.env["stock.route"].create(
             {
                 "sale_selectable": True,
                 "name": "test_route",
@@ -108,7 +108,7 @@ class TestSaleMultiPickingByCommitmentDate(TransactionCase):
             {
                 "name": "test_rule",
                 "action": "pull",
-                "location_id": sale1_cust_loc.id,
+                "location_dest_id": sale1_cust_loc.id,
                 "location_src_id": sale1_wh.view_location_id.id,
                 "route_id": cls.route.id,
                 "picking_type_id": sale1_wh.out_type_id.id,
@@ -121,31 +121,36 @@ class TestSaleMultiPickingByCommitmentDate(TransactionCase):
         result of multiply the different warehouses with the different
         commitment dates"""
         self.sale1.action_confirm()
-        com_date = fields.Date.to_string(self.dt1)
-        g_name = self.sale1.name + "/" + com_date
+        # Another installed module, like sale_delivery_split_date, can group
+        # the lines by commitment date with more priority and its own name
+        g_name = self.sale_line1._prepare_reference_vals()["name"]
+        if self.sale_line1._get_stock_reference_key()[0] == 12:
+            com_date = fields.Date.to_string(self.dt1)
+            self.assertEqual(g_name, self.sale1.name + "/" + com_date)
         groups = self.proc_group_obj.search([("name", "=", g_name)])
 
         for group in groups:
             if group.name == g_name:
-                procurements = self.move_ob.search([("group_id", "=", group.id)])
+                procurements = self.move_ob.search([("reference_ids", "in", group.id)])
                 self.assertEqual(len(procurements), 2)
         self.assertEqual(len(groups), 1)
 
-        com_date2 = fields.Date.to_string(self.dt2)
-        g_name = self.sale1.name + "/" + com_date2
+        g_name = self.sale_line2._prepare_reference_vals()["name"]
         groups = self.proc_group_obj.search([("name", "=", g_name)])
 
         for group in groups:
             if group.name == g_name:
-                procurements = self.move_ob.search([("group_id", "=", group.id)])
+                procurements = self.move_ob.search([("reference_ids", "in", group.id)])
                 self.assertEqual(len(procurements), 2)
         self.assertEqual(len(groups), 1)
+        # One picking per commitment date
+        self.assertEqual(len(self.sale1.picking_ids), 2)
 
         self.sale2.action_confirm()
-        g_name = self.sale2.name + "/" + com_date
+        g_name = self.sale_line5._prepare_reference_vals()["name"]
         groups = self.proc_group_obj.search([("name", "=", g_name)])
         for group in groups:
             if group.name == g_name:
-                procurements = self.move_ob.search([("group_id", "=", group.id)])
+                procurements = self.move_ob.search([("reference_ids", "in", group.id)])
                 self.assertEqual(len(procurements), 4)
         self.assertEqual(len(groups), 1)
