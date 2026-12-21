@@ -35,10 +35,10 @@
                     />
                 </div>
             </xpath>
-            <xpath expr="//tree//field[@name='customer_lead']" position="attributes">
+            <xpath expr="//list//field[@name='customer_lead']" position="attributes">
                 <attribute name="invisible">True</attribute>
             </xpath>
-            <xpath expr="//tree//field[@name='customer_lead']" position="after">
+            <xpath expr="//list//field[@name='customer_lead']" position="after">
                 <field name="customer_lead_range_value" optional="hide" />
                 <field name="customer_lead_range_type" optional="hide" />
             </xpath>

@@ -6,17 +6,14 @@
         <field name="inherit_id" ref="product.product_template_form_view" />
         <field name="arch" type="xml">
             <xpath expr="//div[field[@name='sale_delay']]" position="attributes">
-                <attribute name="attrs">{'invisible': True}</attribute>
+                <attribute name="invisible">True</attribute>
             </xpath>
             <xpath expr="//label[@for='sale_delay']" position="attributes">
                 <attribute name='invisible'>True</attribute>
             </xpath>
             <xpath expr="//group[@name='group_lots_and_weight']" position="inside">
-                <label
-                    for="sale_delay_range_value"
-                    attrs="{'invisible': [('sale_ok', '=', False)]}"
-                />
-                <div attrs="{'invisible': [('sale_ok', '=', False)]}">
+                <label for="sale_delay_range_value" invisible="not sale_ok" />
+                <div invisible="not sale_ok">
                     <field
                     name="sale_delay_range_value"
                     readonly="0"

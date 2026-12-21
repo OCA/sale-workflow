@@ -1,13 +1,13 @@
-def post_init_hook(cr, registry):
+def post_init_hook(env):
     """Filling new columns"""
-    cr.execute(
+    env.cr.execute(
         """
         UPDATE product_template
         SET sale_delay_range_value = sale_delay
         """
     )
 
-    cr.execute(
+    env.cr.execute(
         """
         UPDATE sale_order_line
         SET customer_lead_range_value = customer_lead
