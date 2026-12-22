@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <template
         id="sale_discount_display_amount_document"
@@ -10,7 +10,7 @@
                     t-set="is_discount"
                     t-value="doc.company_id.report_total_without_discount and doc.price_total_no_discount != doc.amount_total"
                 />
-                <tr class="border-black" t-if="is_discount">
+                <tr t-if="is_discount" class="border-black">
                     <td name="td_total_without_discount_label">
                         <strong>Total Without Discount</strong>
                     </td>
