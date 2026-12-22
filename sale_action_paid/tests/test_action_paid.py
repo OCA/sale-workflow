@@ -3,10 +3,17 @@
 
 from odoo import Command
 
-from odoo.addons.payment.tests.common import PaymentCommon
+from odoo.addons.account_payment.tests.common import AccountPaymentCommon
 
 
-class TestActionPaid(PaymentCommon):
+class TestActionPaid(AccountPaymentCommon):
+    @classmethod
+    def get_default_groups(cls):
+        # AccountPaymentCommon sets up a dedicated test user with accounting
+        # groups only; add the sales groups required to create sale orders.
+        groups = super().get_default_groups()
+        return groups | cls.quick_ref("sales_team.group_sale_manager")
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -31,9 +38,13 @@ class TestActionPaid(PaymentCommon):
             }
         )
         cls.sale_order.state = "sent"
+        # Use the sale order currency for the transactions so that they are
+        # expressed in the company currency of the accounting setup.
+        cls.currency = cls.sale_order.currency_id
 
     def test_action_paid_webshop_order(self):
         """Mark a sent SO with a pending transaction as paid"""
+        self.amount = self.sale_order.amount_total
         tx = self._create_transaction(
             flow="direct", state="pending", sale_order_ids=[self.sale_order.id]
         )
@@ -47,6 +58,29 @@ class TestActionPaid(PaymentCommon):
         # Check the policy changed to "order" and the invoice is generated
         self.assertEqual(len(tx.invoice_ids), 1)
         self.assertEqual(tx.invoice_ids.state, "posted")
+        # Check the payment is generated and linked to the invoice
+        self.assertTrue(tx.payment_id)
+        self.assertEqual(tx.payment_id.amount, tx.amount)
+        self.assertIn(tx.payment_id.state, ("paid", "reconciled"))
+        self.assertIn(tx.payment_id, tx.invoice_ids.matched_payment_ids)
+        self.assertEqual(
+            tx.invoice_ids.payment_state,
+            tx.invoice_ids._get_invoice_in_payment_state(),
+        )
+
+    def test_action_paid_no_duplicate_payment(self):
+        """Check the payment is only created once per transaction"""
+        self.amount = self.sale_order.amount_total
+        tx = self._create_transaction(
+            flow="direct", state="pending", sale_order_ids=[self.sale_order.id]
+        )
+        self.env.company.sale_automatic_invoice = True
+        self.sale_order.action_paid()
+        payment = tx.payment_id
+        self.assertTrue(payment)
+        # A second call must not generate another payment
+        self.sale_order._transaction_create_payment(tx)
+        self.assertEqual(tx.payment_id, payment)
 
     def test_action_paid_manual_order(self):
         """Mark a manual SO without a pending transaction as paid"""

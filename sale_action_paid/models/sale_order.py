@@ -19,6 +19,17 @@ class SaleOrder(models.Model):
             tx = txs.sorted()[:1]
         return tx
 
+    def _transaction_create_payment(self, transaction):
+        """Create the payment from `transaction`."""
+        # Same conditions as <payment.transaction>._should_create_payment() in
+        # the 'account_payment' standard module, without the
+        # 'operation != "validation"' check.
+        if not transaction.payment_id and not any(
+            child.state in ["done", "cancel"]
+            for child in transaction.child_transaction_ids
+        ):
+            transaction.with_company(transaction.company_id)._create_payment()
+
     def _action_paid(self, force_invoice=False):
         self.ensure_one()
         tx = self._action_paid_get_transaction()
@@ -37,6 +48,7 @@ class SaleOrder(models.Model):
                 tx._invoice_sale_orders()
             tx.invoice_ids.filtered(lambda inv: inv.state == "draft").action_post()
             tx.is_post_processed = True
+            self._transaction_create_payment(tx)
             return tx.invoice_ids
         if self.state in ("draft", "sent"):
             self.with_context(send_email=True).action_confirm()
