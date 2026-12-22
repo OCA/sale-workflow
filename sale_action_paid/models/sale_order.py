@@ -19,6 +19,43 @@ class SaleOrder(models.Model):
             tx = txs.sorted()[:1]
         return tx
 
+    def _transaction_create_payment(self, transaction):
+        """Create the payment from `transaction`."""
+        # Same conditions as <payment.transaction>._should_create_payment() in
+        # the 'account_payment' standard module, without the
+        # 'operation != "validation"' check.
+        if not transaction.payment_id and not any(
+            child.state in ["done", "cancel"]
+            for child in transaction.child_transaction_ids
+        ):
+            transaction.with_company(transaction.company_id)._create_payment()
+
+    def _action_paid_create_payment(self, invoices):
+        """Register payment(s) for the given invoices, without transaction."""
+        invoices = invoices.filtered(
+            lambda i: (
+                i.move_type == "out_invoice"
+                and i.state == "posted"
+                and i.amount_residual > 0
+            )
+        )
+        if not invoices or self.env.context.get("skip_sale_action_paid_payment"):
+            return self.env["account.payment"]
+        wizard = (
+            self.env["account.payment.register"]
+            .with_context(
+                active_model="account.move",
+                active_ids=invoices.ids,
+                dont_redirect_to_payments=True,
+            )
+            .create({})
+        )
+        # Group all the invoices of a batch in a single payment; the compute
+        # defaults to one payment per bill when several invoices share a batch.
+        wizard.group_payment = True
+        wizard.action_create_payments()
+        return invoices.matched_payment_ids
+
     def _action_paid(self, force_invoice=False):
         self.ensure_one()
         tx = self._action_paid_get_transaction()
@@ -37,9 +74,11 @@ class SaleOrder(models.Model):
                 tx._invoice_sale_orders()
             tx.invoice_ids.filtered(lambda inv: inv.state == "draft").action_post()
             tx.is_post_processed = True
+            self._transaction_create_payment(tx)
             return tx.invoice_ids
         if self.state in ("draft", "sent"):
             self.with_context(send_email=True).action_confirm()
+        invoice = self.env["account.move"]
         if force_invoice:
             self._force_lines_to_invoice_policy_order()
             invoice = self._create_invoices(final=True)
@@ -51,8 +90,8 @@ class SaleOrder(models.Model):
                     invoice,
                     **send_context,
                 )
-            return invoice
-        return self.env["account.move"]
+        self._action_paid_create_payment(self.invoice_ids)
+        return invoice
 
     def action_paid(self):
         for order in self.filtered(lambda so: so.state in ("draft", "sent")):
