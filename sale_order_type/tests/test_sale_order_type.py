@@ -371,16 +371,24 @@ class TestSaleOrderType(BaseCommon):
             {str(self.analytic_account.id): 100.0},
         )
 
+    def _create_other_company_warehouse(self):
+        """A warehouse of a second company."""
+        other_company = self.env["res.company"].create({"name": "Other company"})
+        return self.env["stock.warehouse"].create(
+            {
+                "name": "Other Company Warehouse",
+                "code": "OCW",
+                "company_id": other_company.id,
+            }
+        )
+
     def test_warehouse_of_another_company(self):
         """The warehouse of the type may belong to another company.
 
         Since 20.0 the sale order delivers from the warehouse of another
         company, so the type that feeds it has to accept the same thing.
         """
-        other_company = self.env["res.company"].create({"name": "Other company"})
-        other_warehouse = self.env["stock.warehouse"].search(
-            [("company_id", "=", other_company.id)], limit=1
-        )
+        other_warehouse = self._create_other_company_warehouse()
 
         sale_type = self.sale_type_model.create(
             {
@@ -395,10 +403,8 @@ class TestSaleOrderType(BaseCommon):
 
     def test_warehouse_domain_covers_the_allowed_companies(self):
         """The field offers every warehouse of the active companies."""
-        other_company = self.env["res.company"].create({"name": "Other company"})
-        other_warehouse = self.env["stock.warehouse"].search(
-            [("company_id", "=", other_company.id)], limit=1
-        )
+        other_warehouse = self._create_other_company_warehouse()
+        other_company = other_warehouse.company_id
         self.env.user.company_ids = [(4, other_company.id)]
         companies = self.env.company | other_company
 
