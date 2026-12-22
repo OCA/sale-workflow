@@ -20,8 +20,8 @@ class TestSaleAutoRemoveZeroQuantityLines(TransactionCase):
 
     def test_sale_auto_remove_zero_quantity_lines(self):
         self.env.user.company_id.sale_auto_remove_zero_quantity_lines = True
-        partner = self.env.ref("base.res_partner_1")
-        p = self.env.ref("product.product_product_6")
+        partner = self.env["res.partner"].create({"name": "Test Partner"})
+        p = self.env["product.product"].create({"name": "Test Product"})
         so = self.env["sale.order"].create(
             {
                 "partner_id": partner.id,
@@ -33,7 +33,7 @@ class TestSaleAutoRemoveZeroQuantityLines(TransactionCase):
                             "name": p.name,
                             "product_id": p.id,
                             "product_uom_qty": 2,
-                            "product_uom": p.uom_id.id,
+                            "product_uom_id": p.uom_id.id,
                             "price_unit": p.list_price,
                         },
                     ),
@@ -44,7 +44,7 @@ class TestSaleAutoRemoveZeroQuantityLines(TransactionCase):
                             "name": p.name,
                             "product_id": p.id,
                             "product_uom_qty": 0,
-                            "product_uom": p.uom_id.id,
+                            "product_uom_id": p.uom_id.id,
                             "price_unit": p.list_price,
                         },
                     ),
