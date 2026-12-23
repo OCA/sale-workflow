@@ -48,6 +48,23 @@ class TestAutomaticWorkflow(TestCommon, TestAutomaticWorkflowMixin):
         sale.workflow_process_id = workflow2.id
         self.assertEqual(sale.team_id, team_2)
 
+    def test_02_team_of_several_orders(self):
+        """The team of orders with workflows of different teams is
+        recomputed together, e.g. when changing their salesperson at once:
+        each order keeps the team of its own workflow."""
+        team_1 = self.env["crm.team"].create({"name": "Workflow team 1"})
+        team_2 = self.env["crm.team"].create({"name": "Workflow team 2"})
+        workflow_1 = self.create_full_automatic(override={"team_id": team_1.id})
+        workflow_2 = self.create_full_automatic(override={"team_id": team_2.id})
+        sale_1 = self.create_sale_order(workflow_1)
+        sale_2 = self.create_sale_order(workflow_2)
+        salesman = self.env["res.users"].create(
+            {"name": "Workflow salesman", "login": "workflow_salesman"}
+        )
+        (sale_1 | sale_2).write({"user_id": salesman.id})
+        self.assertEqual(sale_1.team_id, team_1)
+        self.assertEqual(sale_2.team_id, team_2)
+
     @freeze_time("2025-1-1")
     def test_03_date_invoice_from_sale_order(self):
         workflow = self.create_full_automatic()

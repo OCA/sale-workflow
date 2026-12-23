@@ -82,8 +82,9 @@ class SaleOrder(models.Model):
     @api.depends("partner_id", "user_id", "workflow_process_id")
     def _compute_team_id(self):  # pylint: disable=W8110
         super()._compute_team_id()
-        if self.workflow_process_id.team_id:
-            self.team_id = self.workflow_process_id.team_id.id
+        for order in self:
+            if order.workflow_process_id.team_id:
+                order.team_id = order.workflow_process_id.team_id
 
     def _get_service_lines_to_mark_as_delivered(self):
         """Return the service lines to mark as delivered before invoicing.
