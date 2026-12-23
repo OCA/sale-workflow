@@ -1,0 +1,3 @@
+odoo-addon-sale_automatic_workflow @ git+https://github.com/OCA/sale-workflow.git@refs/pull/4812/head#subdirectory=sale_automatic_workflow
+odoo-addon-account_payment_mode @ git+https://github.com/OCA/bank-payment.git@refs/pull/1635/head#subdirectory=account_payment_mode
+odoo-addon-account_payment_sale @ git+https://github.com/OCA/bank-payment.git@refs/pull/1647/head#subdirectory=account_payment_sale
