@@ -57,20 +57,9 @@ msgid "Available Product Domain"
 msgstr "Domaine pour les produits compatibles"
 
 #. module: sale_sourced_by_line_product_rule
-#: model:ir.model,name:sale_sourced_by_line_product_rule.model_res_company
-#, fuzzy
-msgid "Companies"
-msgstr "Société"
-
-#. module: sale_sourced_by_line_product_rule
 #: model:ir.model.fields,field_description:sale_sourced_by_line_product_rule.field_sale_line_product_rule__company_id
 msgid "Company"
 msgstr "Société"
-
-#. module: sale_sourced_by_line_product_rule
-#: model:ir.model,name:sale_sourced_by_line_product_rule.model_res_config_settings
-msgid "Config Settings"
-msgstr "Paramètres de configuration"
 
 #. module: sale_sourced_by_line_product_rule
 #: model:ir.model.fields,field_description:sale_sourced_by_line_product_rule.field_sale_line_product_rule__create_uid
@@ -92,12 +81,6 @@ msgstr "Entrepôt par défaut"
 #: model:ir.model.fields,field_description:sale_sourced_by_line_product_rule.field_sale_line_product_rule__display_name
 msgid "Display Name"
 msgstr "Nom affiché"
-
-#. module: sale_sourced_by_line_product_rule
-#: model_terms:ir.ui.view,arch_db:sale_sourced_by_line_product_rule.view_sales_config
-#, fuzzy
-msgid "Display Warehouse column in Sale Order Lines"
-msgstr "Afficher la colonne Entrepôt sur les lignes de bon de commande"
 
 #. module: sale_sourced_by_line_product_rule
 #: model:ir.model.fields,field_description:sale_sourced_by_line_product_rule.field_sale_line_product_rule__id
@@ -162,13 +145,6 @@ msgid "Shipping Warehouse"
 msgstr "Entrepôt de livraison"
 
 #. module: sale_sourced_by_line_product_rule
-#: model:ir.model.fields,field_description:sale_sourced_by_line_product_rule.field_res_company__show_sale_line_warehouse_column
-#: model:ir.model.fields,field_description:sale_sourced_by_line_product_rule.field_res_config_settings__show_sale_line_warehouse_column
-#: model:ir.model.fields,field_description:sale_sourced_by_line_product_rule.field_sale_order__show_sale_line_warehouse_column
-msgid "Show Warehouse Column on Sale Order Lines"
-msgstr "Afficher la colonne Entrepôt sur les lignes de bon de commande"
-
-#. module: sale_sourced_by_line_product_rule
 #: model:ir.model.fields.selection,name:sale_sourced_by_line_product_rule.selection__sale_line_product_rule__applied_on__2_template
 #, fuzzy
 msgid "Template"
@@ -177,32 +153,17 @@ msgstr "Modèle de produit"
 #. module: sale_sourced_by_line_product_rule
 #. odoo-python
 #: code:addons/sale_sourced_by_line_product_rule/models/sale_order.py:0
-#, fuzzy
 msgid ""
-"The delivery will be sent from %s,\n"
-"                    you can change the warehouse or\n"
-"                    it will be done at the order confirmation."
+"The delivery will be sent from %s, you can change the warehouse or it will "
+"be done at the order confirmation."
 msgstr ""
 "La livraison va se faire depuis %s, vous pouvez changer l'entrepôt ou le "
 "changement se fera automatiquement à la confirmation de la commande."
 
 #. module: sale_sourced_by_line_product_rule
-#. odoo-python
-#: code:addons/sale_sourced_by_line_product_rule/models/sale_order.py:0
-#, fuzzy
-msgid "The delivery will be sent from multiple warehouses: %(warehouses)s"
-msgstr "La livraison va se faire depuis plusieurs entrepôts: %(warehouses)s"
-
-#. module: sale_sourced_by_line_product_rule
 #: model:ir.model.fields,field_description:sale_sourced_by_line_product_rule.field_sale_line_product_rule__warehouse_id
-#: model:ir.model.fields,field_description:sale_sourced_by_line_product_rule.field_sale_order_line__warehouse_id
 msgid "Warehouse"
 msgstr "Entrepôt"
-
-#. module: sale_sourced_by_line_product_rule
-#: model:ir.model.fields,field_description:sale_sourced_by_line_product_rule.field_sale_order__warehouse_rule_info
-msgid "Warehouse Rule Info"
-msgstr "Informations sur les règles d'entrepôts"
 
 #. module: sale_sourced_by_line_product_rule
 #: model:ir.model.fields,field_description:sale_sourced_by_line_product_rule.field_sale_order__warehouse_rule_need_change
