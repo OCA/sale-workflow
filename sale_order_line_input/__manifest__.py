@@ -9,6 +9,7 @@
     "category": "Sales",
     "website": "https://github.com/OCA/sale-workflow",
     "author": "Tecnativa, Odoo Community Association (OCA)",
+    "maintainers": ["carlosdauden", "sergio-teruel"],
     "license": "AGPL-3",
     "depends": ["sale_management"],
     "data": ["views/sale_order_line_view.xml"],
