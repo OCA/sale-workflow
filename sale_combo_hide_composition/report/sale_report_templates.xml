@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Tecnativa - Carlos Dauden
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- A combo line with hidden composition prints the section summary
+         grouped by tax: quantity, unit and unit price come from the combo line,
+         which has no section quantity. -->
+    <template
+        id="report_saleorder_document"
+        inherit_id="sale.report_saleorder_document"
+    >
+        <xpath
+            expr="//td[@name='td_section_group_quantity']/span[@t-field='line.section_qty']"
+            position="before"
+        >
+            <span t-if="line.product_type == 'combo'" t-field="line.product_uom_qty" />
+        </xpath>
+        <xpath
+            expr="//td[@name='td_section_group_quantity']/span[@t-field='line.section_qty']"
+            position="attributes"
+        >
+            <attribute name="t-if">line.product_type != 'combo'</attribute>
+        </xpath>
+        <xpath
+            expr="//td[@name='td_section_group_quantity']/span[@t-field='line.section_uom_id']"
+            position="attributes"
+        >
+            <attribute name="t-if">line.product_type != 'combo'</attribute>
+        </xpath>
+        <xpath
+            expr="//td[@name='td_section_group_quantity']/span[@t-field='line.section_uom_id']"
+            position="after"
+        >
+            <span t-if="line.product_type == 'combo'" t-field="line.product_uom_id" />
+        </xpath>
+        <xpath
+            expr="//td[@name='td_section_group_priceunit']/span"
+            position="attributes"
+        >
+            <attribute name="t-out">
+                section_line['price_subtotal'] / ((line.product_uom_qty or 1) if line.product_type == 'combo' else line.section_qty)
+            </attribute>
+        </xpath>
+    </template>
+</odoo>
