@@ -690,7 +690,7 @@ class ProductRestrictedQtyMixin(models.AbstractModel):
                 rec.sale_own_restrict_multiple_of_qty = False
                 rec.is_sale_own_restrict_multiple_of_qty_set = False
 
-    # --- data repair (called from migrations/19.0.1.0.0) ---
+    # --- data repair (called from migrations/19.0.1.0.1) ---
 
     @api.model
     def _repair_restrict_inheritance(self):

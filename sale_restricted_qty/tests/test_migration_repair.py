@@ -11,7 +11,7 @@ from odoo.addons.sale_restricted_qty.models.product_restricted_qty_mixin import 
 
 @tagged("post_install", "-at_install")
 class TestMigrationRepair(common.TransactionCase):
-    """Cover the 19.0.1.0.0 data-repair logic exposed as a model method."""
+    """Cover the 19.0.1.0.1 data-repair logic exposed as a model method."""
 
     @classmethod
     def setUpClass(cls):
