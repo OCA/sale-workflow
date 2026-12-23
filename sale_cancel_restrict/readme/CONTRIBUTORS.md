@@ -1,1 +1,3 @@
 - David Jiménez \<david.jimenez@forgeflow.com\>
+- [Nagarro](https://www.nagarro.com):
+  - Sara Zambrano \<<shirashirodriguez@gmail.com>\>

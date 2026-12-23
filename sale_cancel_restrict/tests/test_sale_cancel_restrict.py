@@ -1,7 +1,7 @@
 # Copyright 2024 ForgeFlow S.L. (https://www.forgeflow.com)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 from odoo.exceptions import ValidationError
-from odoo.tests.common import TransactionCase
+from odoo.tests import Form, TransactionCase
 
 
 class TestSaleCancelConfirmed(TransactionCase):
@@ -34,13 +34,25 @@ class TestSaleCancelConfirmed(TransactionCase):
 
         cls.env["stock.quant"]._update_available_quantity(cls.product, cls.location, 10)
 
+    def _get_cancel_wizard(self):
+        action = self.sale_order.action_cancel()
+        self.assertEqual(action["res_model"], "sale.order.cancel")
+        wizard_form = Form(
+            self.env["sale.order.cancel"].with_context(**action["context"])
+        )
+        if "reason_id" in self.env["sale.order.cancel"]._fields:
+            wizard_form.reason_id = self.env["sale.order.cancel.reason"].create(
+                {"name": "Test cancellation reason"}
+            )
+        return wizard_form.save()
+
     def test_01_sale_order_cancel_invoice(self):
         self.sale_order.action_confirm()
         self.sale_order._create_invoices()
         with self.assertRaises(ValidationError):
-            self.sale_order.action_cancel()
+            self._get_cancel_wizard().action_cancel()
         self.sale_order.invoice_ids.button_cancel()
-        self.sale_order.action_cancel()
+        self._get_cancel_wizard().action_cancel()
         self.assertEqual(
             self.sale_order.state, "cancel", "The sale order should be canceled"
         )
@@ -57,4 +69,4 @@ class TestSaleCancelConfirmed(TransactionCase):
         self.sale_order.picking_ids.button_validate()
         self.assertEqual(self.sale_order.picking_ids.state, "done")
         with self.assertRaises(ValidationError):
-            self.sale_order.action_cancel()
+            self._get_cancel_wizard().action_cancel()
