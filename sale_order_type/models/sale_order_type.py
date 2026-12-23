@@ -25,7 +25,10 @@ class SaleOrderTypology(models.Model):
         domain="[('type', '=', 'sale')]",
         check_company=True,
     )
-    warehouse_id = fields.Many2one(comodel_name="stock.warehouse", check_company=True)
+    warehouse_id = fields.Many2one(
+        comodel_name="stock.warehouse",
+        domain=lambda self: [("company_id", "in", self.env.companies.ids)],
+    )
     picking_policy = fields.Selection(
         selection=lambda self: self._get_selection_picking_policy(),
         string="Shipping Policy",
