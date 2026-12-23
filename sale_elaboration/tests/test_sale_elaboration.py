@@ -319,3 +319,27 @@ class TestSaleElaboration(AccountTestInvoicingCommon):
         self.assertEqual(line.route_id, self.route_elaboration)
         line.write({"elaboration_ids": [Command.clear()]})
         self.assertFalse(line.route_id)
+
+    def test_unsaved_line_warehouse_from_elaboration_route(self):
+        warehouse = self.env["stock.warehouse"].create(
+            {
+                "name": "Elaboration warehouse",
+                "code": "ELAB",
+                "company_id": self.order.company_id.id,
+            }
+        )
+        self.env["stock.rule"].create(
+            {
+                "name": "Elaboration rule",
+                "route_id": self.route_elaboration.id,
+                "action": "pull",
+                "picking_type_id": warehouse.out_type_id.id,
+                "location_src_id": warehouse.lot_stock_id.id,
+                "location_dest_id": self.partner.property_stock_customer.id,
+            }
+        )
+        order_form = Form(self.order)
+        with order_form.order_line.new() as line:
+            line.product_id = self.product
+            line.elaboration_ids.add(self.elaboration_route)
+            self.assertEqual(line.warehouse_id, warehouse)
