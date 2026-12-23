@@ -39,6 +39,11 @@ msgid "Disc.%"
 msgstr ""
 
 #. module: sale_order_line_input
+#: model:ir.model.fields,field_description:sale_order_line_input.field_sale_order_line__discount
+msgid "Discount (%)"
+msgstr ""
+
+#. module: sale_order_line_input
 #: model:ir.model.fields,field_description:sale_order_line_input.field_sale_order_line__force_company_id
 msgid "Forced company"
 msgstr ""
@@ -123,7 +128,17 @@ msgstr ""
 
 #. module: sale_order_line_input
 #: model_terms:ir.ui.view,arch_db:sale_order_line_input.view_sales_order_line_input_tree
+msgid "Total Untaxed Amount"
+msgstr ""
+
+#. module: sale_order_line_input
+#: model_terms:ir.ui.view,arch_db:sale_order_line_input.view_sales_order_line_input_tree
 msgid "Type to find a product..."
+msgstr ""
+
+#. module: sale_order_line_input
+#: model:ir.model.fields,field_description:sale_order_line_input.field_sale_order_line__price_unit
+msgid "Unit Price"
 msgstr ""
 
 #. module: sale_order_line_input
