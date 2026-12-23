@@ -1,0 +1,19 @@
+# Copyright 2018 ACSONE SA/NV
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+
+{
+    "name": "Sale Discount Display Amount",
+    "summary": "Display the discount amount on sale order lines and sale orders",
+    "version": "20.0.1.0.0",
+    "license": "AGPL-3",
+    "author": "ACSONE SA/NV, Odoo Community Association (OCA)",
+    "website": "https://github.com/OCA/sale-workflow",
+    "depends": ["sale_management"],
+    "data": [
+        "views/res_config_settings_views.xml",
+        "views/sale_view.xml",
+        "report/sale_report_template.xml",
+    ],
+    "pre_init_hook": "pre_init_hook",
+    "post_init_hook": "post_init_hook",
+}
