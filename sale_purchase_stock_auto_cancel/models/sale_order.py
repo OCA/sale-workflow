@@ -14,6 +14,6 @@ class SaleOrder(models.Model):
             # as a sales user may not have access to the purchase order lines
             purchase_orders = order.sudo()._get_purchase_orders()
             purchase_orders.filtered(
-                lambda po: po.company_id.purchase_auto_cancel
+                lambda po: po._is_auto_cancellable()
             ).button_cancel()
         return res
