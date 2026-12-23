@@ -18,12 +18,32 @@ msgstr ""
 
 #. module: sale_order_line_input
 #: model_terms:ir.ui.view,arch_db:sale_order_line_input.view_sales_order_line_input_tree
+msgid "Amount"
+msgstr ""
+
+#. module: sale_order_line_input
+#: model:ir.model.fields,field_description:sale_order_line_input.field_sale_order_line__company_price_amount
+msgid "Company Price Amount"
+msgstr ""
+
+#. module: sale_order_line_input
+#: model:ir.model.fields,field_description:sale_order_line_input.field_sale_order_line__company_price_tax_incl_excl
+msgid "Company Price Tax Incl Excl"
+msgstr ""
+
+#. module: sale_order_line_input
+#: model_terms:ir.ui.view,arch_db:sale_order_line_input.view_sales_order_line_input_tree
 msgid "Delivered"
 msgstr "已送货"
 
 #. module: sale_order_line_input
 #: model_terms:ir.ui.view,arch_db:sale_order_line_input.view_sales_order_line_input_tree
 msgid "Disc.%"
+msgstr ""
+
+#. module: sale_order_line_input
+#: model:ir.model.fields,field_description:sale_order_line_input.field_sale_order_line__discount
+msgid "Discount (%)"
 msgstr ""
 
 #. module: sale_order_line_input
@@ -63,11 +83,6 @@ msgstr "与发票无关"
 
 #. module: sale_order_line_input
 #: model_terms:ir.ui.view,arch_db:sale_order_line_input.view_sales_order_line_input_tree
-msgid "Open order"
-msgstr ""
-
-#. module: sale_order_line_input
-#: model_terms:ir.ui.view,arch_db:sale_order_line_input.view_sales_order_line_input_tree
 msgid "Order"
 msgstr "订单"
 
@@ -87,6 +102,11 @@ msgid "Product"
 msgstr ""
 
 #. module: sale_order_line_input
+#: model_terms:ir.ui.view,arch_db:sale_order_line_input.view_sales_order_line_input_tree
+msgid "Product Variant"
+msgstr ""
+
+#. module: sale_order_line_input
 #: model:ir.model,name:sale_order_line_input.model_sale_order_line
 msgid "Sales Order Line"
 msgstr "销售订单行"
@@ -102,6 +122,26 @@ msgstr "销售订单行"
 msgid ""
 "Technical field to force company or get it from env user if order don't "
 "exist."
+msgstr ""
+
+#. module: sale_order_line_input
+#: model_terms:ir.ui.view,arch_db:sale_order_line_input.view_sales_order_line_input_tree
+msgid "Total"
+msgstr ""
+
+#. module: sale_order_line_input
+#: model_terms:ir.ui.view,arch_db:sale_order_line_input.view_sales_order_line_input_tree
+msgid "Total Untaxed Amount"
+msgstr ""
+
+#. module: sale_order_line_input
+#: model_terms:ir.ui.view,arch_db:sale_order_line_input.view_sales_order_line_input_tree
+msgid "Type to find a product..."
+msgstr ""
+
+#. module: sale_order_line_input
+#: model:ir.model.fields,field_description:sale_order_line_input.field_sale_order_line__price_unit
+msgid "Unit Price"
 msgstr ""
 
 #. module: sale_order_line_input
