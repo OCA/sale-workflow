@@ -1,0 +1,1 @@
+odoo-addon-sale_elaboration @ git+https://github.com/OCA/sale-workflow.git@refs/pull/4882/head#subdirectory=sale_elaboration
