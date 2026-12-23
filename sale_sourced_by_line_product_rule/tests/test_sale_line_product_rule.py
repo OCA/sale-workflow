@@ -1,8 +1,11 @@
 # Copyright 2023 Akretion
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo.exceptions import AccessError, ValidationError
+from psycopg2 import IntegrityError
+
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, TransactionCase, new_test_user
+from odoo.tools import mute_logger
 
 
 class TestSaleLineProductRule(TransactionCase):
@@ -271,25 +274,72 @@ class TestSaleLineProductRule(TransactionCase):
         self.assertNotEqual(sale.warehouse_id, warehouse)
         self.assertEqual(sale.order_line.warehouse_id, warehouse)
 
-    def test_salesman_accesses_only_rules_of_own_companies(self):
-        other_rule = self._create_other_company_rule()
-        salesman = new_test_user(
+    def _create_user(self, login, group):
+        return new_test_user(
             self.env,
-            login="rule_salesman",
-            groups="sales_team.group_sale_salesman",
+            login=login,
+            groups=group,
             company_id=self.env.company.id,
             company_ids=[(6, 0, self.env.company.ids)],
         )
-        rules = self.env["sale.line.product.rule"].with_user(salesman)
-        found = rules.search([])
+
+    def test_manager_accesses_only_rules_of_own_companies(self):
+        other_rule = self._create_other_company_rule()
+        manager = self._create_user("rule_manager", "sales_team.group_sale_manager")
+        found = self.env["sale.line.product.rule"].with_user(manager).search([])
         self.assertIn(self.product_rule0, found)
         self.assertNotIn(other_rule, found)
-        self.product_rule0.with_user(salesman).warehouse_id = self.warehouse2
+        self.product_rule0.with_user(manager).warehouse_id = self.warehouse2
         self.env.flush_all()
         self.env.invalidate_all()
         with self.assertRaises(AccessError):
-            other_rule.with_user(salesman).read(["warehouse_id"])
+            other_rule.with_user(manager).read(["warehouse_id"])
         with self.assertRaises(AccessError):
-            other_rule.with_user(salesman).write({"warehouse_id": self.warehouse0.id})
+            other_rule.with_user(manager).write({"warehouse_id": self.warehouse0.id})
         with self.assertRaises(AccessError):
-            other_rule.with_user(salesman).unlink()
+            other_rule.with_user(manager).unlink()
+
+    def test_salesman_only_reads_rules(self):
+        salesman = self._create_user("rule_salesman", "sales_team.group_sale_salesman")
+        self.env.flush_all()
+        self.env.invalidate_all()
+        rule = self.product_rule0.with_user(salesman)
+        self.assertEqual(rule.warehouse_id, self.warehouse0)
+        with self.assertRaises(AccessError):
+            rule.write({"warehouse_id": self.warehouse2.id})
+        with self.assertRaises(AccessError):
+            rule.unlink()
+        with self.assertRaises(AccessError):
+            rule.create(
+                {
+                    "product_tmpl_id": self.product_without_rule.product_tmpl_id.id,
+                    "warehouse_id": self.warehouse0.id,
+                }
+            )
+
+    def test_rule_warehouse_of_another_company_refused(self):
+        other_warehouse = self._create_other_company_rule().warehouse_id
+        with self.assertRaises(UserError):
+            self.product_rule0.warehouse_id = other_warehouse
+
+    def test_rule_company_required(self):
+        with mute_logger("odoo.sql_db"), self.assertRaises(IntegrityError):
+            self.env["sale.line.product.rule"].create(
+                {
+                    "product_tmpl_id": self.product_without_rule.product_tmpl_id.id,
+                    "warehouse_id": self.warehouse0.id,
+                    "company_id": False,
+                }
+            )
+
+    def test_manager_adds_rule_from_product_form(self):
+        manager = self._create_user("rule_form", "sales_team.group_sale_manager")
+        self.assertFalse(manager.has_group("base.group_multi_company"))
+        template = self.product_without_rule.product_tmpl_id.with_user(manager)
+        with Form(template) as template_form:
+            with template_form.warehouse_rule_ids.new() as rule_form:
+                rule_form.warehouse_id = self.warehouse1
+        self.assertEqual(template.warehouse_rule_ids.company_id, self.env.company)
+        self.assertEqual(
+            self.product_without_rule.variant_warehouse_id, self.warehouse1
+        )

@@ -3,8 +3,6 @@
     <record id="sale_line_product_rule_rule_company" model="ir.rule">
         <field name="name">Sale Line Product Rule: multi-company</field>
         <field name="model_id" ref="model_sale_line_product_rule" />
-        <field
-            name="domain_force"
-        >['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
 </odoo>

@@ -40,6 +40,44 @@ the product.
 .. contents::
    :local:
 
+Configuration
+=============
+
+To create warehouse rules, you need the *Sales / Administrator* access
+right.
+
+1. Go to *Sales > Products > Products* and open a product.
+2. In the *Warehouse Rules* tab, add a line and select its *Warehouse*.
+3. Choose what the rule applies to:
+
+   - a variant: fill in *Product*;
+   - the variants having some attribute values: fill in *Attribute
+     Values*;
+   - all the variants: leave both fields empty.
+
+When several rules match a variant, a rule on the variant wins over a
+rule on attribute values, which wins over a rule on the whole product.
+With values of several attributes, a variant has to match one value of
+each attribute.
+
+The warehouse that results from the rules is displayed on the variant
+form, in the *Inventory* tab, as *Default Warehouse*.
+
+A rule belongs to the company in which it is created, and only applies
+to the sale orders of this company.
+
+Usage
+=====
+
+1. Create a sale order and add a product that has a warehouse rule: the
+   warehouse of the line is the one of the rule. Without a matching
+   rule, it is the warehouse of the sale order.
+2. If needed, change the warehouse on the line: it is kept, even if the
+   warehouse of the sale order changes afterwards.
+3. If all the goods are sent from a single warehouse, different from the
+   sale order one, a warning is displayed: the warehouse of the sale
+   order is changed on confirmation.
+
 Bug Tracker
 ===========
 

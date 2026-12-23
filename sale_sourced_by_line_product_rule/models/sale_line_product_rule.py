@@ -10,11 +10,15 @@ class SaleLineProductRule(models.Model):
     _inherit = "attribute.value.dependent.mixin"
     _description = "Sale Line Product Rule"
     _order = "applied_on"
+    _check_company_auto = True
 
-    warehouse_id = fields.Many2one(comodel_name="stock.warehouse", string="Warehouse")
+    warehouse_id = fields.Many2one(
+        comodel_name="stock.warehouse", string="Warehouse", check_company=True
+    )
     company_id = fields.Many2one(
         comodel_name="res.company",
         string="Company",
+        required=True,
         default=lambda self: self.env.company,
     )
     applied_on = fields.Selection(
