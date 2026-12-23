@@ -8,12 +8,6 @@
                 <page string="Warehouse Rules" name="warehouse_rule_ids">
                     <field name="warehouse_rule_ids" mode="list">
                         <list editable="bottom">
-                            <field name="available_product_domain" invisible="True" />
-                            <field
-                                name="available_attribute_value_domain"
-                                invisible="True"
-                            />
-                            <field name="product_tmpl_id" invisible="True" />
                             <field
                                 name="product_id"
                                 domain="available_product_domain"
@@ -58,7 +52,7 @@
                 <group
                     string="Shipping Warehouse"
                     name="warehouse"
-                    invisible="type in ['service', 'digital']"
+                    invisible="type != 'consu'"
                 >
                     <label for="variant_warehouse_id" />
                     <div>

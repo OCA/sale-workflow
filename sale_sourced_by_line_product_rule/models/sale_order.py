@@ -34,10 +34,24 @@ class SaleOrderLine(models.Model):
 
     def _compute_warehouse_id(self):
         res = super()._compute_warehouse_id()
-        for line in self:
-            variant_warehouse = line.product_id.variant_warehouse_id.filtered(
-                lambda w, line=line: w.company_id == line.order_id.company_id
-            )
-            if variant_warehouse:
-                line.warehouse_id = variant_warehouse
+        for line in self.filtered("is_warehouse_id_following_order"):
+            rule_warehouse = line._get_rule_warehouse()
+            if rule_warehouse:
+                line.warehouse_id = rule_warehouse
         return res
+
+    def _inverse_warehouse_id(self):
+        res = super()._inverse_warehouse_id()
+        for line in self:
+            rule_warehouse = line._get_rule_warehouse()
+            if rule_warehouse:
+                line.is_warehouse_id_following_order = (
+                    not line.warehouse_id or line.warehouse_id == rule_warehouse
+                )
+        return res
+
+    def _get_rule_warehouse(self):
+        self.ensure_one()
+        company = self.order_id.company_id
+        product = self.product_id.with_company(company)
+        return product.variant_warehouse_id.filtered(lambda w: w.company_id == company)

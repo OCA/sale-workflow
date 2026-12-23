@@ -14,6 +14,7 @@
     ],
     "data": [
         "security/ir.model.access.csv",
+        "security/sale_line_product_rule_security.xml",
         "views/product.xml",
         "views/sale_order.xml",
     ],
