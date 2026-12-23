@@ -2,8 +2,8 @@ You can find the following configurations in the settings:
 
 1.  **Subscriptions Backward Days**: Backward days to search documents
     to update subscriptions.
-2.  **Sale Planner Forward Months**: Forward months to create calendar
-    events.
+2.  **Sale Planner Forward Months**: Forward months to create the
+    events of the recurrences, with or without end date.
 3.  **Send invitation to attendees**: Send invitations to attendees when
     a planner event is created.
 4.  **Sale planner order cut hour**: Time of the next day until which
