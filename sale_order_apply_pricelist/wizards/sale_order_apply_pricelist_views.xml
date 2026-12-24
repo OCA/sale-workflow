@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_sale_order_apply_pricelist_wizard_form" model="ir.ui.view">
+        <field name="name">sale.order.apply.pricelist.wizard.form</field>
+        <field name="model">sale.order.apply.pricelist.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Apply Pricelist">
+                <group>
+                    <field name="company_id" invisible="1" />
+                    <field
+                        name="pricelist_id"
+                        options="{'no_create': True, 'no_open': True}"
+                    />
+                </group>
+                <footer>
+                    <button
+                        name="action_confirm"
+                        string="Confirm"
+                        type="object"
+                        class="oe_highlight"
+                    />
+                    <button string="Cancel" class="oe_link" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sale_order_apply_pricelist" model="ir.actions.act_window">
+        <field name="name">Apply Pricelist</field>
+        <field name="res_model">sale.order.apply.pricelist.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="sale.model_sale_order" />
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>
