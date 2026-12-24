@@ -1,7 +1,7 @@
 # Copyright 2024 Akretion - Olivier Nibart
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from datetime import date, timedelta
+from datetime import timedelta
 
 import psycopg2
 from freezegun import freeze_time
@@ -20,7 +20,7 @@ class TestSalePrimeship(TestCommon):
         self.assertEqual(primeship.name, "2024-01-01 - 2024-12-31 Primeship")
 
     def test_compute_current(self):
-        today = date.today()
+        today = fields.Date.today()
         primeship_current = self.make_primeship(
             today - timedelta(days=1), today + timedelta(days=1)
         )
@@ -86,8 +86,9 @@ class TestSalePrimeship(TestCommon):
     def test_sale_order_line_sale_primeship_o2o_relation_sql_constraint(self):
         order_line = self.make_order_line()
         self.make_primeship("2023-01-01", "2023-12-31", order_line_id=order_line)
-        with self.assertRaises(psycopg2.IntegrityError):
-            with mute_logger("odoo.sql_db"), self.cr.savepoint():
-                self.make_primeship(
-                    "2024-01-01", "2024-12-31", order_line_id=order_line
-                )
+        with (
+            self.assertRaises(psycopg2.IntegrityError),
+            mute_logger("odoo.sql_db"),
+            self.cr.savepoint(),
+        ):
+            self.make_primeship("2024-01-01", "2024-12-31", order_line_id=order_line)

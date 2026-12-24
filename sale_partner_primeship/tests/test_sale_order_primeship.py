@@ -1,10 +1,10 @@
 # Copyright 2024 Akretion - Olivier Nibart
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from datetime import date
-
 from dateutil.relativedelta import relativedelta
 from freezegun import freeze_time
+
+from odoo import fields
 
 from .common import TestCommon
 
@@ -18,7 +18,7 @@ class TestSaleOrderPrimeship(TestCommon):
         self.assertTrue(order_line.primeship_id)
         self.assertEqual(order_line.primeship_id.partner_id, self.partner)
         self.assertEqual(order_line.primeship_id.order_line_id, order_line)
-        self.assertEqual(order_line.primeship_id.start_date, date.today())
+        self.assertEqual(order_line.primeship_id.start_date, fields.Date.today())
         self.assertEqual(
             order_line.primeship_id.end_date,
             order_line.primeship_id.start_date + relativedelta(months=6),
@@ -26,8 +26,8 @@ class TestSaleOrderPrimeship(TestCommon):
 
     def test_action_confirm_extends_existing_primeship(self):
         existing_primeship = self.make_primeship(
-            date.today() - relativedelta(months=3),
-            date.today() + relativedelta(months=3),
+            fields.Date.today() - relativedelta(months=3),
+            fields.Date.today() + relativedelta(months=3),
         )
         order_line = self.make_order_line()
         self.order.action_confirm()
@@ -94,3 +94,17 @@ class TestSaleOrderPrimeship(TestCommon):
         self.assertEqual(
             invoice_line_vals["end_date"], order_line.primeship_id.end_date
         )
+
+    def test_inverse_primeship_id(self):
+        order_line = self.make_order_line()
+        primeship = self.make_primeship(
+            fields.Date.today(), fields.Date.today() + relativedelta(months=6)
+        )
+        # Assign primeship_id when primeship_ids is empty
+        order_line.primeship_id = primeship
+        self.assertEqual(primeship.order_line_id, order_line)
+        self.assertEqual(order_line.primeship_ids, primeship)
+
+        # Trigger inverse again when primeship_ids is already populated
+        order_line.primeship_id = primeship
+        self.assertEqual(primeship.order_line_id, order_line)

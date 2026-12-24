@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="view_partner_form" model="ir.ui.view">
         <field name="name">res.partner.form</field>
@@ -12,7 +12,7 @@
                     name="%(sale_primeship_action)d"
                     type="action"
                     groups="sales_team.group_sale_manager"
-                    icon="fa-id-card"
+                    icon="badge"
                     context="{'search_default_partner_id': commercial_partner_id, 'default_partner_id': commercial_partner_id}"
                 >
                     <div class="o_form_field o_stat_info">
@@ -29,7 +29,7 @@
                     </div>
                 </button>
             </xpath>
-            <xpath expr="//field[@name='vat']" position="after">
+            <xpath expr="//div[@name='identifiers']" position="after">
                 <field name="active_primeship" />
             </xpath>
         </field>
