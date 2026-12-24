@@ -1,7 +1,7 @@
 # Copyright 2022-today Commown SCIC (https://commown.coop)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import models
+from odoo import SUPERUSER_ID, models
 
 
 class SaleOrder(models.Model):
@@ -13,6 +13,10 @@ class SaleOrder(models.Model):
         return res
 
     def send_sold_products_mail(self):
+        if self.env.su:
+            # Matching sale.order._send_order_confirmation_mail
+            self = self.with_user(SUPERUSER_ID)
+
         for order in self:
             for line in order.order_line:
                 product_tmpl = line.product_id.product_tmpl_id
