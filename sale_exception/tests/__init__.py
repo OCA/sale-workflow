@@ -4,3 +4,4 @@ from . import test_multi_records
 from . import test_uncommitted_line_exception
 from . import test_validate_order
 from . import test_stale_line_exception
+from . import test_independent_transaction
