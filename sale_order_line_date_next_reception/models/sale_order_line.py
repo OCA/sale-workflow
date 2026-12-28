@@ -14,10 +14,11 @@ class SaleOrderLine(models.Model):
     def _compute_next_reception_date(self):
         for line in self:
             line.next_reception_date = False
-            qty_available = line.product_id.with_context(
-                warehouse=line.order_id.warehouse_id.id
-            ).qty_available
-            if float_compare(
-                qty_available, 0, precision_rounding=line.product_uom.rounding
-            ) > 0 and line.state not in ["done", "cancel"]:
-                line.next_reception_date = line.product_id.next_reception_date
+            if line.product_id:
+                qty_available = line.product_id.with_context(
+                    warehouse=line.order_id.warehouse_id.id
+                ).qty_available
+                if float_compare(
+                    qty_available, 0, precision_rounding=line.product_uom.rounding
+                ) > 0 and line.state not in ["done", "cancel"]:
+                    line.next_reception_date = line.product_id.next_reception_date
