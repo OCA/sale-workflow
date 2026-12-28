@@ -7,6 +7,7 @@
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools import float_round
 
 
 class SaleOrderLine(models.Model):
@@ -88,6 +89,18 @@ class SaleOrderLine(models.Model):
         self.ensure_one()
         return self._get_aggregated_multiple_discounts(
             [self[x] for x in self._get_multiple_discount_field_names()]
+        )
+
+    def _get_aggregated_multiple_discounts(self, discounts):
+        # Multiplying the factors leaves float noise: a plain 10% comes out as
+        # 9.999999999999998, and the customer reads it in the portal and in the
+        # report, because this field keeps full precision on purpose. Discounts
+        # of N decimals combine into at most len(discounts) * (N + 2) - 2
+        # decimals, so rounding there drops the noise and nothing else.
+        discount = super()._get_aggregated_multiple_discounts(discounts)
+        decimals = self.env["decimal.precision"].precision_get("Discount")
+        return float_round(
+            discount, precision_digits=len(discounts) * (decimals + 2) - 2
         )
 
     @api.depends(

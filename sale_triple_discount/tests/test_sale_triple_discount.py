@@ -447,6 +447,21 @@ class TestSaleOrder(SaleTripleDiscountCommon):
         self.assertAlmostEqual(self.so_line1.discount1, 0.0)
         self.assertAlmostEqual(self.so_line1.price_subtotal, self.so_line1.price_unit)
 
+    def test_20_total_discount_has_no_float_noise(self) -> None:
+        """The customer reads this field, so it must not carry float noise.
+
+        The portal and the report print ``discount``, which keeps full precision
+        on purpose: multiplying the factors turned a plain 10% into
+        9.999999999999998 on the customer's screen.
+        """
+        self.so_line1.discount1 = 10.0
+        self.assertEqual(self.so_line1.discount, 10.0)
+        # The extra decimals the combination really needs are still there.
+        self.so_line1.discount1 = 5.0
+        self.so_line1.discount2 = 9.0
+        self.so_line1.discount3 = 13.0
+        self.assertEqual(self.so_line1.discount, 24.7885)
+
 
 class TestSaleOrderCombo(BaseCommon):
     _test_user_groups = (
