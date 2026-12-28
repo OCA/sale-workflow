@@ -42,6 +42,14 @@ class SaleOrder(models.Model):
         }
         return result
 
+    def action_cancel_create_revision(self):
+        for sale in self:
+            sale.action_cancel()
+            action = sale.create_revision()
+        if len(self) == 1:
+            return action
+        return {}
+
     def action_back_to_current(self):
         self.ensure_one()
         target_id = self.current_revision_id.id
