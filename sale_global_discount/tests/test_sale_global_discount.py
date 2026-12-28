@@ -118,6 +118,30 @@ class TestSaleGlobalDiscount(AccountTestInvoicingCommon):
             )
         return tax_amount_total
 
+    def test_tax_totals_after_removing_last_global_discount(self):
+        self.tax_1.tax_group_id = self.tax_group_15pc
+        self.tax_2.tax_group_id = self.tax_group_5pc
+        first_line, second_line = self.sale.order_line
+        first_line.tax_ids = self.tax_1
+        second_line.tax_ids = self.tax_2
+
+        self.sale.global_discount_ids = self.global_discount_1
+        self.assertAlmostEqual(
+            self.sale.tax_totals["base_amount_currency"], 199.99, places=2
+        )
+        self.sale.global_discount_ids = False
+
+        tax_totals = self.sale.tax_totals
+        self.assertAlmostEqual(tax_totals["base_amount_currency"], 249.99)
+        self.assertEqual(
+            {
+                group["id"]: group["base_amount_currency"]
+                for subtotal in tax_totals["subtotals"]
+                for group in subtotal["tax_groups"]
+            },
+            {self.tax_group_15pc.id: 150.0, self.tax_group_5pc.id: 99.99},
+        )
+
     def test_01_global_sale_successive_discounts(self):
         """Add global discounts to the sale order"""
         self.assertAlmostEqual(self.sale.amount_total, 299.99)
