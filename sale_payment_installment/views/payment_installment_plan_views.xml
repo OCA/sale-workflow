@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 KMEE
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="payment_installment_plan_form" model="ir.ui.view">
+        <field
+            name="name"
+        >payment.installment.plan.form - sale_payment_installment</field>
+        <field name="model">payment.installment.plan</field>
+        <field
+            name="inherit_id"
+            ref="payment_installment.payment_installment_plan_form"
+        />
+        <field name="arch" type="xml">
+            <field name="min_installment_amount" position="after">
+                <field name="surcharge_product_id" />
+            </field>
+        </field>
+    </record>
+</odoo>
