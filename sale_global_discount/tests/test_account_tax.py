@@ -5,6 +5,10 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestAccountTaxGlobalDiscount(BaseCommon):
+    # BaseCommon now runs tests as a restricted user; this case needs sale,
+    # accounting and global discount rights to create orders and taxes.
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

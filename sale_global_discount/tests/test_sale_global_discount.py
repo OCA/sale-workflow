@@ -258,7 +258,7 @@ class TestSaleGlobalDiscount(AccountTestInvoicingCommon):
                 "amount": 21,
                 "amount_type": "percent",
                 "type_tax_use": "sale",
-                "price_include": True,
+                "price_include_override": "tax_included",
                 "include_base_amount": True,
             }
         )

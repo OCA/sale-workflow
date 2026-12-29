@@ -3,7 +3,6 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import api, exceptions, fields, models
-from odoo.tools.misc import formatLang
 
 
 class SaleOrder(models.Model):
@@ -71,9 +70,11 @@ class SaleOrder(models.Model):
             return True
         taxes_keys = {}
         for line in self.order_line.filtered(
-            lambda _line: not _line.display_type
-            and _line.product_id
-            and not _line.product_id.bypass_global_discount
+            lambda _line: (
+                not _line.display_type
+                and _line.product_id
+                and not _line.product_id.bypass_global_discount
+            )
         ):
             if not line.tax_ids:
                 raise exceptions.UserError(
@@ -95,6 +96,9 @@ class SaleOrder(models.Model):
         "order_line.price_tax",
         "order_line.price_total",
         "global_discount_ids",
+        "currency_id",
+        "company_id",
+        "payment_term_id",
     )
     def _compute_amounts(self):
         res = super()._compute_amounts()
@@ -150,6 +154,10 @@ class SaleOrder(models.Model):
     def _compute_tax_totals(self):
         res = super()._compute_tax_totals()
         for order in self:
+            # Keep the standard tax totals when no global discount applies so
+            # orders without discounts keep the core Odoo 20 amounts.
+            if not order.global_discount_ids:
+                continue
             amount_discount_by_group = {}
             cumulative_discount_rate = 1.0
             currency = order.currency_id
@@ -191,29 +199,30 @@ class SaleOrder(models.Model):
                         for t in discounted_tax_vals.get("taxes", [])
                     )
             # Calculate the final amount total
-            total_amount = base_amount + sum(amount_discount_by_group.values())
-            base_amount_currency = formatLang(
-                self.env, base_amount, currency_obj=currency
-            )
-            order.tax_totals.update(
+            tax_amount = sum(amount_discount_by_group.values())
+            total_amount = base_amount + tax_amount
+            tax_totals = dict(order.tax_totals or {})
+            tax_totals.update(
                 {
                     "base_amount": base_amount,
-                    "total_amount": total_amount,
                     "base_amount_currency": base_amount,
+                    "tax_amount": tax_amount,
+                    "tax_amount_currency": tax_amount,
+                    "total_amount": total_amount,
                     "total_amount_currency": total_amount,
                 }
             )
-            # Update subtotals and groups by subtotal
-            for group in order.tax_totals["subtotals"]:
+            # Update subtotals and groups by subtotal using Odoo 20 keys
+            for group in tax_totals.get("subtotals", []):
                 group.update(
                     {
                         "base_amount": base_amount,
                         "base_amount_currency": base_amount,
-                        "amount": base_amount,
-                        "formatted_amount": base_amount_currency,
+                        "tax_amount": tax_amount,
+                        "tax_amount_currency": tax_amount,
                     }
                 )
-                for tax_group in group["tax_groups"]:
+                for tax_group in group.get("tax_groups", []):
                     discounted_tax_amount = amount_discount_by_group.get(
                         tax_group["id"], 0.0
                     )
@@ -221,10 +230,13 @@ class SaleOrder(models.Model):
                         {
                             "base_amount": base_amount,
                             "base_amount_currency": base_amount,
+                            "display_base_amount": base_amount,
+                            "display_base_amount_currency": base_amount,
                             "tax_amount": discounted_tax_amount,
                             "tax_amount_currency": discounted_tax_amount,
                         }
                     )
+            order.tax_totals = tax_totals
         return res
 
     @api.depends("partner_id", "company_id")
