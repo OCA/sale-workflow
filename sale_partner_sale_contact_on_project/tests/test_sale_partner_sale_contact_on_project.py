@@ -9,11 +9,11 @@ class TestSalePartnerSaleContactOnProject(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
 
-        # Create a company partner
+        # Create a company partner. In Odoo 20 is_company is computed from VAT.
         cls.partner_company = cls.env["res.partner"].create(
             {
                 "name": "Test Company",
-                "is_company": True,
+                "vat": "BE0477472701",
             }
         )
 

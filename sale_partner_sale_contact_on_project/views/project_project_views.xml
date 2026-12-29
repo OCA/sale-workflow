@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2026 OpenStudio SAS
      License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
 <odoo>
@@ -7,13 +7,13 @@
         <field name="model">project.project</field>
         <field name="inherit_id" ref="project.edit_project" />
         <field name="arch" type="xml">
-            <field name="partner_id" position="after">
+            <xpath expr="//div[field[@name='partner_id']]" position="after">
                 <field
                     name="sale_contact_partner_id"
                     options="{'no_create': True, 'no_create_edit': True}"
                     context="{'show_address': 1}"
                 />
-            </field>
+            </xpath>
         </field>
     </record>
 </odoo>
