@@ -4,7 +4,7 @@
 {
     "name": "Sale Partner Sale Contact",
     "summary": "Add sale contact person field to quotations, orders, and invoices",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Sales Management",
     "website": "https://github.com/OCA/sale-workflow",
     "author": "OpenStudio SAS, Odoo Community Association (OCA)",
@@ -17,7 +17,7 @@
         "account",
     ],
     "data": [
-        "security/ir_rules.xml",
+        "security/ir.access.csv",
         "views/sale_order_views.xml",
         "views/account_move_views.xml",
         "views/res_config_settings_views.xml",

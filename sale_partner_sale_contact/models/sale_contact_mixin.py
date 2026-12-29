@@ -89,9 +89,8 @@ class SaleContactMixin(models.AbstractModel):
         # the full descendant tree (children, grandchildren, etc.).
         # In B2C (individual without a company), commercial_partner_id == the partner
         # itself, so that case is also handled correctly.
-        if self.sale_contact_partner_id:
-            if (
-                self.sale_contact_partner_id.commercial_partner_id != self.partner_id
-                and self.sale_contact_partner_id != self.partner_id
-            ):
-                self.sale_contact_partner_id = False
+        if self.sale_contact_partner_id and (
+            self.sale_contact_partner_id.commercial_partner_id != self.partner_id
+            and self.sale_contact_partner_id != self.partner_id
+        ):
+            self.sale_contact_partner_id = False
