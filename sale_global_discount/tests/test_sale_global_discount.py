@@ -274,3 +274,22 @@ class TestSaleGlobalDiscount(AccountTestInvoicingCommon):
         self.assertAlmostEqual(
             self.get_taxes_widget_total_tax(self.sale), self.sale.amount_tax
         )
+
+    def test_09_discount_helpers_and_section_line(self):
+        """Cover the no-discount helpers and tax totals on a section line."""
+        self.assertEqual(self.sale.get_discounted_global(100, None), 100)
+        self.assertEqual(self.sale.get_discounted_global(100, []), 100)
+        self.assertTrue(self.sale._check_global_discounts_sanity())
+        self.env["sale.order.line"].create(
+            {
+                "order_id": self.sale.id,
+                "display_type": "line_section",
+                "name": "Section",
+            }
+        )
+        self.sale.global_discount_ids = self.global_discount_1
+        self.sale._compute_tax_totals()
+        self.assertAlmostEqual(self.sale.amount_global_discount, 50)
+        self.assertAlmostEqual(
+            self.get_taxes_widget_total_tax(self.sale), self.sale.amount_tax
+        )
