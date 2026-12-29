@@ -39,7 +39,9 @@ class SaleOrder(models.Model):
         for order in self:
             contact = order.partner_id
             commercial = contact.commercial_partner_id
-            if not commercial or contact == commercial:
+            # In Odoo 20 is_company is computed from the VAT, so contacts of
+            # an individual stay on partner_id (same rule as the mixin).
+            if not commercial or contact == commercial or not commercial.is_company:
                 continue
             order.write(
                 {

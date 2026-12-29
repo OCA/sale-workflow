@@ -14,7 +14,7 @@ class TestSalePartnerSaleContactWebsiteSale(TransactionCase):
         cls.partner_company = cls.env["res.partner"].create(
             {
                 "name": "Test Company",
-                "is_company": True,
+                "vat": "BE0477472701",
             }
         )
         cls.contact_person = cls.env["res.partner"].create(
@@ -141,3 +141,25 @@ class TestSalePartnerSaleContactWebsiteSale(TransactionCase):
 
         self.assertEqual(order.partner_id, self.partner_company)
         self.assertEqual(order.sale_contact_partner_id, other_contact)
+
+    def test_06_individual_commercial_partner_not_switched(self):
+        """Keep partner_id when the commercial partner is not a company.
+
+        Odoo 20 computes ``is_company`` from the VAT. A website order placed
+        by a child of an individual must leave ``partner_id`` unchanged, as
+        the mixin auto-switch also skips that case.
+        """
+        child = self.env["res.partner"].create(
+            {
+                "name": "Individual Child",
+                "is_company": False,
+                "parent_id": self.individual.id,
+                "type": "contact",
+            }
+        )
+        order = self._create_order(child)
+
+        order.action_confirm()
+
+        self.assertEqual(order.partner_id, child)
+        self.assertFalse(order.sale_contact_partner_id)

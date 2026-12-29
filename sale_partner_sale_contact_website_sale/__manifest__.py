@@ -4,7 +4,7 @@
 {
     "name": "Sale Partner Sale Contact - Website Sale",
     "summary": "Apply the sale contact auto-switch to eCommerce orders",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Sales Management",
     "website": "https://github.com/OCA/sale-workflow",
     "author": "ForgeFlow, Odoo Community Association (OCA)",
