@@ -1,6 +1,7 @@
 # Copyright 2026 OpenStudio SAS
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 
+from odoo.tests import Form
 from odoo.tests.common import TransactionCase
 
 
@@ -13,7 +14,7 @@ class TestSalePartnerSaleContact(TransactionCase):
         cls.partner_company = cls.env["res.partner"].create(
             {
                 "name": "Test Company",
-                "is_company": True,
+                "vat": "BE0477472701",
             }
         )
 
@@ -50,7 +51,7 @@ class TestSalePartnerSaleContact(TransactionCase):
         cls.other_company = cls.env["res.partner"].create(
             {
                 "name": "Other Company",
-                "is_company": True,
+                "vat": "BE0477472701",
             }
         )
 
@@ -319,6 +320,49 @@ class TestSalePartnerSaleContact(TransactionCase):
             self.contact_person_1,
             "The selected contact should be stored in sale_contact_partner_id",
         )
+
+    def test_08a_no_auto_switch_individual_commercial_partner(self):
+        """Keep partner_id when the commercial partner is not a company.
+
+        Odoo 20 runs these tests after every installed module is loaded.
+        Selecting a child of an individual must leave ``partner_id`` unchanged
+        so flows that store the chosen contact, including
+        ``sale_commercial_partner``, keep working.
+        """
+        individual = self.env["res.partner"].create(
+            {
+                "name": "Individual Customer",
+                "is_company": False,
+            }
+        )
+        child = self.env["res.partner"].create(
+            {
+                "name": "Individual Child",
+                "is_company": False,
+                "parent_id": individual.id,
+                "type": "contact",
+            }
+        )
+        sale_order = self.env["sale.order"].create(
+            {
+                "partner_id": individual.id,
+            }
+        )
+        sale_order.partner_id = child
+        switched = sale_order._sale_contact_apply_auto_switch()
+
+        self.assertFalse(
+            switched,
+            "Auto-switch must be skipped when the commercial partner is not a company",
+        )
+        self.assertEqual(sale_order.partner_id, child)
+        self.assertFalse(sale_order.sale_contact_partner_id)
+
+        with Form(self.env["sale.order"]) as order_form:
+            order_form.partner_id = child
+        order = order_form.save()
+        self.assertEqual(order.partner_id, child)
+        self.assertFalse(order.sale_contact_partner_id)
 
     def test_08b_no_auto_switch_invoice_address_on_account_move(self):
         """Test that the auto-switch is skipped for invoice-type addresses.

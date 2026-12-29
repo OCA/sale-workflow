@@ -55,13 +55,20 @@ class SaleContactMixin(models.AbstractModel):
         the selection by setting ``partner_id`` to the root company and storing
         the chosen contact in ``sale_contact_partner_id``.
 
+        The switch only applies when the commercial partner is a company.
+        In Odoo 20 ``is_company`` is computed from the VAT, so contacts of an
+        individual stay on ``partner_id``. That keeps standard flows, and
+        modules such as ``sale_commercial_partner``, on the selected partner.
+
         Returns:
             bool: True if a switch was performed, False otherwise.
         """
+        commercial_partner = self.partner_id.commercial_partner_id
         if (
             self.partner_id
-            and self.partner_id.commercial_partner_id
-            and self.partner_id.commercial_partner_id != self.partner_id
+            and commercial_partner
+            and commercial_partner != self.partner_id
+            and commercial_partner.is_company
             and self._sale_contact_should_auto_switch()
         ):
             contact = self.partner_id

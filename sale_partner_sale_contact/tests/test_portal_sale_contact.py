@@ -15,7 +15,7 @@ class TestPortalSaleContact(TransactionCase):
         cls.partner_company = cls.env["res.partner"].create(
             {
                 "name": "Test Company",
-                "is_company": True,
+                "vat": "BE0477472701",
             }
         )
         cls.contact_person = cls.env["res.partner"].create(
