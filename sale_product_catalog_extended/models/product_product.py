@@ -46,6 +46,9 @@ class ProductProduct(models.Model):
         store=False,
         search="_search_catalog_sort",
     )
+    # Used to sort by category: since 20.0 the order of the categories themselves
+    # is their parent path, and an order can't contain fields of the category.
+    catalog_category_name = fields.Char(related="categ_id.complete_name")
 
     @api.model
     def _get_catalog_domain_values(self, domain):
@@ -128,7 +131,7 @@ class ProductProduct(models.Model):
         products of the subcategories stay together."""
         return {
             "name": "name, default_code, id",
-            "category": "categ_id, name, default_code, id",
+            "category": "catalog_category_name, name, default_code, id",
         }
 
     @api.model
