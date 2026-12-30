@@ -1,8 +1,10 @@
 /* Copyright 2025 Tecnativa - Carlos Roca
  * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). */
+import {AccountProductCatalogSearchPanel} from "@account/components/product_catalog/search/search_panel/search_panel";
 import {ProductCatalogSearchPanel} from "@product/product_catalog/product_catalog_search_panel";
 import {_t} from "@web/core/l10n/translation";
 import {patch} from "@web/core/utils/patch";
+import {useBus} from "@web/core/utils/hooks";
 
 patch(ProductCatalogSearchPanel.prototype, {
     get sections() {
@@ -55,6 +57,36 @@ patch(ProductCatalogSearchPanel.prototype, {
             }
             if (section.fieldName === "catalog_sort" && section.values.has(false)) {
                 section.values.get(false).display_name = _t("Default");
+            }
+        }
+    },
+});
+
+patch(AccountProductCatalogSearchPanel.prototype, {
+    setup() {
+        super.setup();
+        if (this.showSections && this.showPrices) {
+            useBus(this.env.searchModel, "catalog-lines-change", () =>
+                this.reloadAmounts()
+            );
+        }
+    },
+    /**
+     * Only the amounts, so the sections keep their state (e.g. unfolded or
+     * being renamed).
+     */
+    async reloadAmounts() {
+        const {sections, amountUntaxed} = await this.orm.call(
+            this.orderModel,
+            "get_catalog_section_data",
+            [this.orderId],
+            {child_field: this.childField}
+        );
+        this.state.totalUntaxedAmount = amountUntaxed;
+        for (const {id, subtotal} of sections) {
+            const section = this._findSectionById(id);
+            if (section) {
+                section.subtotal = subtotal;
             }
         }
     },

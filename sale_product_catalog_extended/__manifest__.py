@@ -25,6 +25,9 @@
                 "sale_product_catalog_extended/static/src/**/*",
             ),
         ],
+        "web.assets_tests": [
+            "sale_product_catalog_extended/static/tests/tours/**/*",
+        ],
     },
     "installable": True,
 }

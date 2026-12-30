@@ -30,6 +30,14 @@ patch(ProductCatalogKanbanRecord.prototype, {
         return lineId ? `${productId}-line-${lineId}` : `${productId}`;
     },
     /**
+     * Reload the cards and the amounts of the search panel, after the lines
+     * changed outside of the quantity update of the base catalog.
+     */
+    async reloadCatalog() {
+        await this.props.record.model.load();
+        this.env.searchModel.trigger("catalog-lines-change");
+    },
+    /**
      * Open a new, not yet saved, line of the card product in a form, so it can
      * be completed before it is created. The card parameters go along so the
      * line starts with the values the card would set when adding it (see
@@ -49,7 +57,7 @@ patch(ProductCatalogKanbanRecord.prototype, {
                 },
             },
             {
-                onClose: () => this.props.record.model.load(),
+                onClose: () => this.reloadCatalog(),
             }
         );
     },
@@ -99,7 +107,7 @@ patch(ProductCatalogKanbanRecord.prototype, {
             );
             return this.action.doAction(
                 {...action, res_id: lineId},
-                {onClose: () => this.props.record.model.load()}
+                {onClose: () => this.reloadCatalog()}
             );
         }
         const order_line_ids = await rpc("/product/catalog/sale/open_order_line", {
@@ -111,7 +119,7 @@ patch(ProductCatalogKanbanRecord.prototype, {
         );
         return this.action.doAction(
             {...action, res_id: order_line_ids[0]},
-            {onClose: () => this.props.record.model.load()}
+            {onClose: () => this.reloadCatalog()}
         );
     },
     updateQuantity(quantity) {
@@ -132,7 +140,7 @@ patch(ProductCatalogKanbanRecord.prototype, {
                 line_id: lineId,
                 quantity: this.productCatalogData.quantity,
             });
-            await this.props.record.model.load();
+            await this.reloadCatalog();
             return;
         }
         return super._onQuantityChange(...arguments);
