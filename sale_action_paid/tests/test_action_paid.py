@@ -1,4 +1,4 @@
-# Copyright 2025 Jacques-Etienne Baudoux (BCIM) <je@bcim.be>
+# Copyright 2025 BCIM - Jacques-Etienne Baudoux <je@bcim.be>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
 from odoo import Command
@@ -187,3 +187,19 @@ class TestActionPaid(AccountPaymentCommon):
         self.sale_order._action_paid(force_invoice=False)
         self.assertEqual(self.env["account.payment"].search_count([]), payments_before)
         self.assertEqual(self.sale_order.invoice_ids.matched_payment_ids, payment)
+
+    def test_action_paid_manual_set_reference(self):
+        """The payment reference is set on the SO and on its invoice"""
+        # Without wire transfer provider, the name of the SO is used as well
+        self.sale_order._action_paid_get_provider().so_reference_type = "so_name"
+        self.assertFalse(self.sale_order.reference)
+        transactions_before = self.env["payment.transaction"].search_count([])
+        self.sale_order._action_paid(force_invoice=True)
+        self.assertEqual(self.sale_order.reference, self.sale_order.name)
+        invoice = self.sale_order.invoice_ids
+        self.assertEqual(invoice.payment_reference, self.sale_order.name)
+        # The transaction used to compute the reference is not saved
+        self.assertFalse(self.sale_order.transaction_ids)
+        self.assertEqual(
+            self.env["payment.transaction"].search_count([]), transactions_before
+        )

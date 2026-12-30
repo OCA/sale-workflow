@@ -1,4 +1,4 @@
-# Copyright 2025 Jacques-Etienne Baudoux (BCIM) <je@bcim.be>
+# Copyright 2025 BCIM - Jacques-Etienne Baudoux <je@bcim.be>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
 from odoo import models
@@ -13,11 +13,27 @@ class SaleOrder(models.Model):
             lambda t: t.state in ("draft", "pending")
         )
         if not txs:
-            return
+            return txs
         tx = txs._get_last()
         if not tx:
             tx = txs.sorted()[:1]
         return tx
+
+    def _action_paid_get_provider(self):
+        """Return the wire transfer provider of the company of the order, if any."""
+        self.ensure_one()
+        # Only administrators can read payment providers
+        provider = self.env["payment.provider"].sudo()
+        if "custom_mode" not in provider._fields:
+            # payment_custom is not installed
+            return provider
+        return provider.search(
+            [
+                ("company_id", "=", self.company_id.id),
+                ("custom_mode", "=", "wire_transfer"),
+            ],
+            limit=1,
+        )
 
     def _transaction_create_payment(self, transaction):
         """Create the payment from `transaction`."""
@@ -76,6 +92,15 @@ class SaleOrder(models.Model):
             tx.is_post_processed = True
             self._transaction_create_payment(tx)
             return tx.invoice_ids
+        elif not self.reference:
+            provider = self._action_paid_get_provider()
+            if provider:
+                # Not saved: only used to compute the reference
+                tx = tx.new({"provider_id": provider.id})
+                reference = tx._compute_sale_order_reference(self)
+            else:
+                reference = self.name
+            self.reference = reference
         if self.state in ("draft", "sent"):
             self.with_context(send_email=True).action_confirm()
         invoice = self.env["account.move"]
