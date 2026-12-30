@@ -1,0 +1,1 @@
+odoo-addon-sale_partner_sale_contact @ git+https://github.com/OCA/sale-workflow.git@refs/pull/4943/head#subdirectory=sale_partner_sale_contact
