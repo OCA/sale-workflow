@@ -33,6 +33,7 @@ addon | version | maintainers | summary
 [sale_order_type](sale_order_type/) | 20.0.1.0.0 |  | Sale Order Type
 [sale_partner_delay](sale_partner_delay/) | 20.0.1.0.0 |  | Add customer-specific delivery lead time
 [sale_partner_incoterm](sale_partner_incoterm/) | 20.0.1.0.0 |  | Set the customer preferred incoterm address on each sales order
+[sale_partner_selectable_option](sale_partner_selectable_option/) | 20.0.1.0.0 | <a href='https://github.com/victoralmau'><img src='https://github.com/victoralmau.png' width='32' height='32' style='border-radius:50%;' alt='victoralmau'/></a> | Sale Partner Selectable Option
 [sales_team_security](sales_team_security/) | 20.0.1.0.0 | <a href='https://github.com/pedrobaeza'><img src='https://github.com/pedrobaeza.png' width='32' height='32' style='border-radius:50%;' alt='pedrobaeza'/></a> <a href='https://github.com/ivantodorovich'><img src='https://github.com/ivantodorovich.png' width='32' height='32' style='border-radius:50%;' alt='ivantodorovich'/></a> | New group for seeing only sales channel's documents
 
 [//]: # (end addons)
