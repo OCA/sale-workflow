@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Tecnativa - Carlos Dauden
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates>
+    <t t-inherit="sale.ListRenderer.RecordRow" t-inherit-mode="extension">
+        <xpath
+            expr="//td[@t-elif='this.isCombo(record)']//t[@t-if='hasDeleteButton']"
+            position="before"
+        >
+            <DropdownItem
+                t-if="this.props.hideComposition"
+                onSelected="() => this.toggleCollapse(record, 'collapse_composition')"
+            >
+                <i
+                    class="oi oi-fw me-1"
+                    t-att-data-icon="record.data.collapse_composition ? 'expand_content' : 'close_fullscreen'"
+                />
+                <span t-if="record.data.collapse_composition">Show Composition</span>
+                <span t-else="">Hide Composition</span>
+            </DropdownItem>
+        </xpath>
+    </t>
+</templates>
