@@ -1,0 +1,2 @@
+odoo-addon-account_global_discount @ git+https://github.com/OCA/account-invoicing.git@refs/pull/2549/head#subdirectory=account_global_discount
+odoo-addon-base_global_discount @ git+https://github.com/OCA/server-backend.git@refs/pull/507/head#subdirectory=base_global_discount
