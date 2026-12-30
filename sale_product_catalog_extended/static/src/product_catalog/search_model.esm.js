@@ -1,8 +1,9 @@
 /* Copyright 2026 Tecnativa - Carlos Roca
  * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). */
-// Ensure the catalog kanban view is registered before we extend it below.
-import "@product/product_catalog/kanban_view";
-import {SearchModel} from "@web/search/search_model";
+// Ensure the catalog kanban view is registered, and that account has set its own
+// search model on it, before we replace it below.
+import "@account/components/product_catalog/kanban_view";
+import {AccountProductCatalogSearchModel} from "@account/components/product_catalog/search/search_model";
 import {registry} from "@web/core/registry";
 
 // Search panel category sections whose selection (origin/last sales/price
@@ -15,7 +16,7 @@ const CATALOG_PANEL_FIELDS = [
     "catalog_history_partner",
 ];
 
-export class ProductCatalogSearchModel extends SearchModel {
+export class ProductCatalogSearchModel extends AccountProductCatalogSearchModel {
     /**
      * Signature of the current catalog origin/price selection, used to detect
      * when it changes between reloads.
