@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template
+        id="report_saleorder_document"
+        inherit_id="sale_order_secondary_unit.report_saleorder_document"
+    >
+        <xpath expr="//th[@name='th_secondary_uom_id']" position="attributes">
+            <attribute
+                name="t-if"
+            >doc.company_id.secondary_uom_price_display_sale == 'default'</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_secondary_uom_id']" position="attributes">
+            <attribute
+                name="t-if"
+            >doc.company_id.secondary_uom_price_display_sale == 'default'</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='line.product_uom_qty']" position="attributes">
+            <attribute
+                name="t-if"
+            >line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='line.product_uom']" position="attributes">
+            <attribute
+                name="t-if"
+            >line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='line.product_uom']" position="after">
+            <t
+                t-call="sale_order_secondary_unit_report_config.sale_secondary_uom_qty"
+            />
+        </xpath>
+        <xpath
+            expr="//td[@name='td_priceunit']/span[@t-if='line.discount &lt; 0']"
+            position="attributes"
+        >
+            <attribute
+                name="t-if"
+            >line.discount &lt; 0 and line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <!-- The price span is the t-else of the negative discount one. -->
+        <xpath expr="//span[@t-field='line.price_unit']" position="attributes">
+            <attribute name="t-else" />
+            <attribute
+                name="t-elif"
+            >line.get_secondary_uom_display_mode() != 'secondary'</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='line.price_unit']" position="after">
+            <t t-call="sale_order_secondary_unit_report_config.sale_uom_price" />
+        </xpath>
+    </template>
+</odoo>
