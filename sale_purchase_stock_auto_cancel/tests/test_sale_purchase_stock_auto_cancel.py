@@ -84,3 +84,36 @@ class TestPurchaseSaleStockAutoCancel(BaseCommon):
         self.assertEqual(len(purchase.order_line), 2)
         self.sale_order._action_cancel()
         self.assertEqual(purchase.state, "draft")
+
+    def test_purchase_of_another_open_sale_not_cancelled(self):
+        self.company.purchase_auto_cancel = True
+        other_sale_order = self.sale_order.copy()
+        self.sale_order.action_confirm()
+        other_sale_order.action_confirm()
+        purchase = self.sale_order._get_purchase_orders()
+        self.assertEqual(other_sale_order._get_purchase_orders(), purchase)
+        self.sale_order._action_cancel()
+        self.assertEqual(purchase.state, "draft")
+
+    def test_locked_purchase_not_cancelled(self):
+        self.company.purchase_auto_cancel = True
+        # Only a purchase of the sale's group stays linked to it once confirmed
+        self.buy_route.rule_ids.group_propagation_option = "propagate"
+        self.sale_order.action_confirm()
+        purchase = self.sale_order._get_purchase_orders()
+        purchase.button_confirm()
+        purchase.button_done()
+        self.sale_order._action_cancel()
+        self.assertEqual(purchase.state, "done")
+
+    def test_received_purchase_not_cancelled(self):
+        self.company.purchase_auto_cancel = True
+        # Only a purchase of the sale's group stays linked to it once confirmed
+        self.buy_route.rule_ids.group_propagation_option = "propagate"
+        self.sale_order.action_confirm()
+        purchase = self.sale_order._get_purchase_orders()
+        purchase.button_confirm()
+        purchase.picking_ids.button_validate()
+        self.sale_order._action_cancel()
+        self.assertEqual(self.sale_order.state, "cancel")
+        self.assertEqual(purchase.state, "purchase")
