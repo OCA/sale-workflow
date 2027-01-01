@@ -6,6 +6,17 @@
     --KanbanRecord-width: 100%;
 }
 
+// The default gutters made the rows wider than the card
+.o_sale_planner_calendar_kanban article .row {
+    --gutter-x: 0.5rem;
+}
+
+// Labels of the visit buttons cut instead of overflowing on narrow cards
+.o_sale_planner_calendar_kanban .btn > div {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 // Separate white buttons to move the visit and change its hour, as in 15.0
 .o_sale_planner_calendar_kanban .o_planner_visit_time .btn-secondary {
     --btn-bg: #{$white};
@@ -15,10 +26,6 @@
 
 // Phones: time controls, hour and state on a single line above the partner
 @include media-breakpoint-down(md) {
-    // The default gutters made the rows wider than the card
-    .o_sale_planner_calendar_kanban article .row {
-        --gutter-x: 0.5rem;
-    }
     .o_sale_planner_calendar_kanban .o_planner_visit_time {
         display: flex;
         align-items: center;

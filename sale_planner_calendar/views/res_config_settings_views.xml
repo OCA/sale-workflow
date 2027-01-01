@@ -17,7 +17,7 @@
                     </setting>
                     <setting
                         id="sale_planner_forward_months"
-                        help="Forward months to create calendar events"
+                        help="Forward months to create the events of the recurrences, with or without end date"
                     >
                         <field name="sale_planner_forward_months" />
                     </setting>

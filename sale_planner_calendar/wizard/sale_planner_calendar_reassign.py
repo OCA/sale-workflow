@@ -1,15 +1,19 @@
 # Copyright 2021 Tecnativa - Sergio Teruel
-# Copyright 2021 Tecnativa - Carlos Dauden
+# Copyright 2021-2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from datetime import timedelta
 
+from dateutil.relativedelta import relativedelta
+
 from odoo import Command, api, fields, models
+from odoo.exceptions import ValidationError
 from odoo.osv import expression
 
 
 class SalePlannerCalendarReassignWiz(models.TransientModel):
     _name = "sale.planner.calendar.reassign.wiz"
+    _inherit = "sale.planner.calendar.weekday.mixin"
     _description = "Sale planner calendar reassign wizard"
     _rec_name = "user_id"
 
@@ -21,18 +25,6 @@ class SalePlannerCalendarReassignWiz(models.TransientModel):
     )
     event_type_id = fields.Many2one(
         comodel_name="calendar.event.type", string="Event type"
-    )
-    week_list = fields.Selection(
-        [
-            ("mon", "Monday"),
-            ("tue", "Tuesday"),
-            ("wed", "Wednesday"),
-            ("thu", "Thursday"),
-            ("fri", "Friday"),
-            ("sat", "Saturday"),
-            ("sun", "Sunday"),
-        ],
-        string="Weekday",
     )
     partner_id = fields.Many2one(comodel_name="res.partner")
     partner_user_id = fields.Many2one(
@@ -60,19 +52,36 @@ class SalePlannerCalendarReassignWiz(models.TransientModel):
         "tags.",
     )
 
+    @api.constrains("new_start", "new_end")
+    def _check_new_end(self):
+        for wiz in self:
+            if wiz.new_end and (not wiz.new_start or wiz.new_end <= wiz.new_start):
+                raise ValidationError(
+                    self.env._(
+                        "The new end date must be later than the new start date."
+                    )
+                )
+
     @api.onchange(
-        "user_id", "event_type_id", "week_list", "partner_user_id", "partner_id"
+        "user_id",
+        "event_type_id",
+        "partner_user_id",
+        "partner_id",
+        "new_start",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun",
     )
     def onchange_filter_values(self):
         self.line_ids = False
 
     def action_get_lines(self):
-        domain = [
-            ("recurrency", "=", True),
-            ("recurrence_id.until", ">", self.new_start or fields.Date.today()),
-            ("is_base_recurrent_event", "=", True),
-            ("target_partner_id", "!=", False),
-        ]
+        # The visit every recurrence is split at: its next one from the new start
+        domain = [("is_sale_planner_next_event", "=", True)]
         if self.user_id:
             domain = expression.AND([domain, [("user_id", "=", self.user_id.id)]])
         if self.partner_user_id:
@@ -87,9 +96,12 @@ class SalePlannerCalendarReassignWiz(models.TransientModel):
             domain = expression.AND(
                 [domain, [("categ_ids", "in", self.event_type_id.ids)]]
             )
-        if self.week_list:
-            domain = expression.AND([domain, [(self.week_list, "=", True)]])
-        calendar_events = self.env["calendar.event"].search(domain)
+        domain = expression.AND([domain, self._get_weekday_domain()])
+        calendar_events = (
+            self.env["calendar.event"]
+            .with_context(sale_planner_date=self.new_start)
+            .search(domain)
+        )
         self.line_ids = False
         for calendar_event in calendar_events:
             self.env["sale.planner.calendar.reassign.line.wiz"].create(
@@ -122,18 +134,42 @@ class SalePlannerCalendarReassignWiz(models.TransientModel):
             self = self.with_context(no_mail_to_attendees=True, dont_notify=True)
         for line in self.line_ids.filtered(lambda x: x.new_user_id):
             if self.assign_new_salesperson_to_partner:
+                old_salesperson = line.partner_id.user_id
                 line.partner_id.with_context(
                     skip_sale_planner_check=True
                 ).user_id = line.new_user_id
+                if self.unsuscribe_old_salesperson and not self.new_end:
+                    line.partner_id.message_unsubscribe(
+                        partner_ids=old_salesperson.partner_id.ids
+                    )
             # If new_start is empty only update partner user_id
             if not self.new_start:
                 continue
-            old_event = line.calendar_event_id
-            recurrence_events = old_event.recurrence_id.calendar_event_ids
-            if self.new_end:
-                new_base_event_end = recurrence_events.filtered(
-                    lambda ce: ce.start.date() >= self.new_end
-                ).sorted("start")[:1]
+            recurrence = line.calendar_event_id.recurrence_id
+            if self.new_end and recurrence._is_sale_planner_window():
+                # The first visits after the new end, where the old salesperson
+                # takes the recurrence back, if they are not created yet
+                recurrence.with_context(
+                    sale_planner_horizon=self.new_end + relativedelta(months=1, day=31)
+                )._sale_planner_extend_until()
+            new_base_event_start = line.calendar_event_id
+            if self.new_end and new_base_event_start.start.date() >= self.new_end:
+                # No visit in the period
+                continue
+            whole_recurrence = new_base_event_start == recurrence.base_event_id
+            new_base_event_end = (
+                self.env["calendar.event"].browse(
+                    self.env["calendar.event"]
+                    .with_context(sale_planner_date=self.new_end)
+                    ._get_sale_planner_next_event_ids(recurrence.ids)
+                )
+                if self.new_end
+                else self.env["calendar.event"]
+            )
+            if new_base_event_end:
+                # Split at the new end first: core archives and recreates the
+                # events after a split, which would include this one if the
+                # new start split was done before.
                 partner_ids = (
                     new_base_event_end.partner_ids
                     + line.event_user_id.partner_id
@@ -144,12 +180,8 @@ class SalePlannerCalendarReassignWiz(models.TransientModel):
                         "recurrence_update": "future_events",
                         "user_id": line.event_user_id.id,
                         "partner_ids": [Command.set(partner_ids)],
-                        "is_dynamic_end_date": old_event.is_dynamic_end_date,
                     }
                 )
-            new_base_event_start = recurrence_events.filtered(
-                lambda ce: ce.start.date() >= self.new_start
-            ).sorted("start")[:1]
             partner_ids = (
                 new_base_event_start.partner_ids
                 - line.event_user_id.partner_id
@@ -159,11 +191,8 @@ class SalePlannerCalendarReassignWiz(models.TransientModel):
                 "recurrence_update": "future_events",
                 "user_id": line.new_user_id.id,
                 "partner_ids": [Command.set(partner_ids)],
-                # Next fields has different behavior if 'self.new_end' field has a
-                # value
-                "is_dynamic_end_date": False
-                if self.new_end
-                else old_event.is_dynamic_end_date,
+                # The covered period ends at the new end, as the recurrence
+                # it is split from after the split at the new end
                 "unsubscribe_date": self.new_end,
             }
             if line.new_event_categ_ids:
@@ -171,14 +200,14 @@ class SalePlannerCalendarReassignWiz(models.TransientModel):
                     Command.set(line.new_event_categ_ids.ids)
                 ]
             new_base_event_start.write(new_base_event_vals)
-
-            old_event_vals = {
-                "recurrence_update": "all_events",
-                "is_dynamic_end_date": False,
-            }
-            if self.unsuscribe_old_salesperson and not self.new_end:
-                old_event_vals["unsubscribe_date"] = self.new_start
-            old_event.write(old_event_vals)
+            if not whole_recurrence:
+                # The original recurrence now ends before the new start
+                if self.unsuscribe_old_salesperson and not self.new_end:
+                    recurrence.unsubscribe_date = self.new_start
+            elif self.unsuscribe_old_salesperson and not self.new_end:
+                # No event of the old salesperson is left to hold the
+                # unsubscribe date
+                self._unsubscribe(line.partner_id, line.event_user_id)
             line.update_subscriptions()
         self.action_get_lines()
 
@@ -204,14 +233,16 @@ class SalePlannerCalendarReassignWiz(models.TransientModel):
     def cron_unsubscribe(self, date=None):
         if date is None:
             date = fields.Date.today()
-        events = self.env["calendar.event"].search(
+        recurrences = self.env["calendar.recurrence"].search(
             [
                 ("unsubscribe_date", "<=", date),
             ]
         )
-        for event in events:
-            self._unsubscribe(event.target_partner_id, event.user_id)
-        events.unsubscribe_date = False
+        for recurrence in recurrences:
+            event = recurrence.base_event_id
+            if event.target_partner_id:
+                self._unsubscribe(event.target_partner_id, event.user_id)
+        recurrences.unsubscribe_date = False
 
 
 class SalePlannerCalendarReassignLineWiz(models.TransientModel):
@@ -246,8 +277,8 @@ class SalePlannerCalendarReassignLineWiz(models.TransientModel):
         "tags.",
     )
 
-    event_start = fields.Datetime(readonly=True)
-    until = fields.Datetime(readonly=True)
+    event_start = fields.Datetime(string="Next visit", readonly=True)
+    until = fields.Date(readonly=True)
 
     def update_subscriptions(self):
         for line in self:

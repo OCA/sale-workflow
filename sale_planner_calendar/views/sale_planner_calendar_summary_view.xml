@@ -42,8 +42,18 @@
                 <field name="date" optional="show" />
                 <field name="user_id" optional="show" />
                 <field name="event_type_id" optional="show" />
+                <field name="event_total_count" string="Events" optional="show" />
+                <field name="event_done_count" string="Done" optional="show" />
                 <field name="sale_order_subtotal" optional="show" />
-                <field name="state" optional="show" />
+                <field name="payment_amount" optional="hide" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-info="state == 'pending'"
+                    decoration-success="state == 'done'"
+                    decoration-danger="state == 'cancel'"
+                    optional="show"
+                />
                 <field name="currency_id" column_invisible="true" />
             </list>
         </field>
@@ -54,20 +64,50 @@
         <field name="model">sale.planner.calendar.summary</field>
         <field name="arch" type="xml">
             <form string="Sale planner calendar summary">
+                <header>
+                    <button
+                        name="action_done"
+                        type="object"
+                        string="Done"
+                        class="btn-primary"
+                        invisible="state != 'pending'"
+                    />
+                    <button
+                        name="action_cancel"
+                        type="object"
+                        string="Cancel"
+                        invisible="state != 'pending'"
+                    />
+                    <button
+                        name="action_pending"
+                        type="object"
+                        string="Reset to pending"
+                        invisible="state == 'pending'"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button
                             class="oe_stat_button"
                             name="action_event_planner"
                             type="object"
-                            icon="fa-home"
-                            string="Events"
-                        />
+                            icon="fa-calendar-check-o"
+                        >
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="event_done_count" /> /
+                                    <field name="event_total_count" />
+                                </span>
+                                <span class="o_stat_text">Events</span>
+                            </div>
+                        </button>
                         <button
                             class="oe_stat_button"
                             name="action_open_sale_order"
                             type="object"
                             icon="fa-dollar"
+                            invisible="not sale_order_count"
                         >
                             <div class="o_form_field o_stat_info">
                                 <span class="o_stat_value">
@@ -81,16 +121,37 @@
                             name="action_open_payment_sheet"
                             type="object"
                             icon="fa-money"
-                            string="Payment Sheet"
-                        />
+                            invisible="not payment_count"
+                        >
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="payment_amount" />
+                                </span>
+                                <span class="o_stat_text">Payment Sheet</span>
+                            </div>
+                        </button>
                         <button
                             class="oe_stat_button"
                             name="action_open_issue"
                             type="object"
                             icon="fa-exclamation-triangle"
-                            string="Issues"
-                        />
+                            invisible="not issue_count"
+                        >
+                            <field
+                                name="issue_count"
+                                string="Issues"
+                                widget="statinfo"
+                            />
+                        </button>
                     </div>
+                    <!-- The stat buttons are folded on phones -->
+                    <button
+                        name="action_event_planner"
+                        type="object"
+                        class="btn btn-primary btn-lg w-100 mb-3 d-md-none"
+                        icon="fa-calendar-check-o"
+                        string="Events"
+                    />
                     <group>
                         <group>
                             <field
@@ -108,7 +169,6 @@
                             <field name="currency_id" invisible="1" />
                         </group>
                         <group>
-                            <field name="state" invisible="1" />
                             <field
                                 name="event_type_id"
                                 widget="selection"
@@ -120,69 +180,25 @@
                             />
                         </group>
                     </group>
-                    <group string="Totals" />
-                    <div name="Totals">
-                        <div class="row">
-                            <div class="col" />
-                            <div class="col h5">Total</div>
-                            <div class="col h5">Done</div>
-                            <div class="col h5">Effective</div>
-                            <div class="col h5">Off planning</div>
-                        </div>
-                        <div class="row">
-                            <div class="col h5">Events</div>
-                            <div class="col">
-                                <field name="event_total_count" />
-                            </div>
-                            <div class="col">
-                                <field name="event_done_count" />
-                            </div>
-                            <div class="col">
-                                <field name="event_effective_count" />
-                            </div>
-                            <div class="col">
-                                <field name="event_off_planning_count" />
-                            </div>
-                        </div>
-                        <hr />
-                        <div class="row">
-                            <div class="col" />
-                            <div class="col h5">Documents</div>
-                            <div class="col h5">Amount</div>
-                            <div class="col" />
-                            <div class="col" />
-                        </div>
-                        <div class="row">
-                            <div class="col h5">Orders</div>
-                            <div class="col">
-                                <field name="sale_order_count" />
-                            </div>
-                            <div class="col">
-                                <field name="sale_order_subtotal" />
-                            </div>
-                            <div class="col" />
-                            <div class="col" />
-                        </div>
-                        <hr />
-                        <div class="row">
-                            <div class="col" />
-                            <div class="col h5">Documents</div>
-                            <div class="col h5">Amount</div>
-                            <div class="col" />
-                            <div class="col" />
-                        </div>
-                        <div class="row">
-                            <div class="col h5">Payments</div>
-                            <div class="col">
-                                <field name="payment_count" />
-                            </div>
-                            <div class="col">
-                                <field name="payment_amount" />
-                            </div>
-                            <div class="col" />
-                            <div class="col" />
-                        </div>
-                    </div>
+                    <group name="totals" col="3">
+                        <group string="Events">
+                            <field name="event_total_count" string="Total" />
+                            <field name="event_done_count" string="Done" />
+                            <field name="event_effective_count" string="With order" />
+                            <field
+                                name="event_off_planning_count"
+                                string="Off planning"
+                            />
+                        </group>
+                        <group string="Orders">
+                            <field name="sale_order_count" string="Documents" />
+                            <field name="sale_order_subtotal" string="Amount" />
+                        </group>
+                        <group string="Payments">
+                            <field name="payment_count" string="Documents" />
+                            <field name="payment_amount" string="Amount" />
+                        </group>
+                    </group>
                     <group string="Comment">
                         <field name="comment" nolabel="1" />
                     </group>

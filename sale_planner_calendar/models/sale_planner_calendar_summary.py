@@ -1,4 +1,5 @@
 # Copyright 2021 Tecnativa - Sergio Teruel
+# Copyright 2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from datetime import timedelta
 
@@ -60,6 +61,7 @@ class SalePlannerCalendarSummary(models.Model):
     sale_order_count = fields.Integer(compute="_compute_sale_ids")
     payment_count = fields.Integer(compute="_compute_event_planner_count")
     payment_amount = fields.Monetary(compute="_compute_event_planner_count")
+    issue_count = fields.Integer(compute="_compute_event_planner_count")
 
     @api.depends("sale_planner_calendar_event_ids")
     def _compute_sale_ids(self):
@@ -74,6 +76,7 @@ class SalePlannerCalendarSummary(models.Model):
         "sale_planner_calendar_event_ids.sale_planner_state",
         "sale_planner_calendar_event_ids.sale_ids",
         "sale_planner_calendar_event_ids.off_planning",
+        "sale_planner_calendar_event_ids.calendar_issue_type_id",
     )
     def _compute_event_planner_count(self):
         for summary in self:
@@ -100,6 +103,21 @@ class SalePlannerCalendarSummary(models.Model):
             summary.event_off_planning_count = event_off_planning_count
             summary.payment_count = payment_count
             summary.payment_amount = payment_amount
+            summary.issue_count = len(
+                summary.sale_planner_calendar_event_ids.filtered(
+                    "calendar_issue_type_id"
+                )
+            )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """The visits of the day are linked at once, so the summary shows them
+        and their totals from the start.
+        """
+        summaries = super().create(vals_list)
+        for summary in summaries:
+            summary.action_process()
+        return summaries
 
     @api.constrains("user_id", "date", "event_type_id")
     def _check_existing_summaries(self):
@@ -158,6 +176,14 @@ class SalePlannerCalendarSummary(models.Model):
             ("date", "=", fields.Date.today()),
         ]
         summary = self.search(domain)
+        if not summary and self.env["calendar.event"].search_count(
+            self.new({"user_id": self.env.user.id})._get_events_of_day_domain(),
+            limit=1,
+        ):
+            summary = self.create({"user_id": self.env.user.id})
+        # Visits planned since the summary was opened
+        for rec in summary:
+            rec.action_process()
         action = self.env["ir.actions.act_window"]._for_xml_id(
             "sale_planner_calendar.action_sale_planner_calendar_summary"
         )
@@ -177,42 +203,36 @@ class SalePlannerCalendarSummary(models.Model):
         return action
 
     def action_done(self):
-        self.write(
-            {
-                "state": "done",
-                # "comment": 'Done',
-            }
-        )
+        self.state = "done"
 
     def action_cancel(self):
-        self.write(
-            {
-                "state": "cancel",
-                "comment": "Not done",
-            }
-        )
+        self.state = "cancel"
 
     def action_pending(self):
-        self.write(
-            {
-                "state": "pending",
-                "comment": False,
-            }
-        )
+        self.state = "pending"
 
-    def action_process(self):
-        start_from = self._get_datetime_from_date_tz_hour(self.date, "00:00:00")
-        start_to = self._get_datetime_from_date_tz_hour(self.date, "23:59:59")
-        calendar_event_domain = [
+    def _get_events_of_day_domain(self):
+        """Planner visits of the salesperson on the day of the summary."""
+        start_from = self._get_datetime_from_date_tz_hour(
+            self.date or fields.Date.context_today(self), "00:00:00"
+        )
+        start_to = self._get_datetime_from_date_tz_hour(
+            self.date or fields.Date.context_today(self), "23:59:59"
+        )
+        domain = [
             ("start", ">=", start_from),
             ("start", "<=", start_to),
             ("user_id", "=", self.user_id.id),
             ("target_partner_id", "!=", False),
-            ("calendar_summary_id", "=", False),
         ]
         if self.event_type_id:
-            calendar_event_domain.append(("categ_ids", "in", self.event_type_id.ids))
-        calendar_events = self.env["calendar.event"].search(calendar_event_domain)
+            domain.append(("categ_ids", "in", self.event_type_id.ids))
+        return domain
+
+    def action_process(self):
+        calendar_events = self.env["calendar.event"].search(
+            self._get_events_of_day_domain() + [("calendar_summary_id", "=", False)]
+        )
         calendar_events.calendar_summary_id = self
 
         # Search sale orders off planning

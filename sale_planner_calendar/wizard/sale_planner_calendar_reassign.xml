@@ -13,7 +13,18 @@
                             <field name="partner_user_id" />
                             <field name="partner_id" />
                             <field name="event_type_id" widget="selection" />
-                            <field name="week_list" />
+                            <span class="o_form_label fw-bold">Weekdays</span>
+                            <div>
+                                <widget name="calendar_week_days" />
+                                <!-- In the view, so that a click recomputes the visits -->
+                                <field name="mon" invisible="1" />
+                                <field name="tue" invisible="1" />
+                                <field name="wed" invisible="1" />
+                                <field name="thu" invisible="1" />
+                                <field name="fri" invisible="1" />
+                                <field name="sat" invisible="1" />
+                                <field name="sun" invisible="1" />
+                            </div>
                             <div />
                             <div class="ml-auto mt16">
                                 <button

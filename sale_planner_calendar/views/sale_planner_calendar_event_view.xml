@@ -252,7 +252,10 @@
                         <field name="target_partner_id" readonly="1" />
                     </group>
                     <group>
-                        <field name="calendar_issue_type_id" widget="selection_badge" />
+                        <field
+                            name="calendar_issue_type_id"
+                            widget="sale_planner_badge_selection"
+                        />
                     </group>
                     <group>
                         <field name="comment" />
@@ -397,7 +400,7 @@
                         <div t-attf-class="oe_kanban_card oe_kanban_global_click">
                             <div class="row align-items-center">
                                 <div
-                                    class="col-12 col-md col-lg-2 col-xl-2 pe-md-0 text-center o_planner_visit_time"
+                                    class="col-12 col-md-3 col-xl-2 pe-md-0 text-center o_planner_visit_time"
                                 >
                                     <div class="row" title="Clock">
                                         <div
@@ -419,11 +422,7 @@
                                         <div class="col">
                                             <field
                                                 name="start"
-                                                class="fw-bold d-none d-md-inline"
-                                            />
-                                            <field
-                                                name="start"
-                                                class="fw-bold d-md-none"
+                                                class="fw-bold"
                                                 options="{'show_seconds': false}"
                                             />
                                         </div>
@@ -459,7 +458,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-12 col-md col-lg-4 col-xl-4 pe-0">
+                                <div class="col-12 col-md-9 col-xl-4 pe-0">
                                     <div class="row fw-bold">
                                         <div
                                             class="col-1 text-center p-0"
@@ -540,14 +539,15 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div
-                                    class="col col-sm-12 col-md-12 col-lg-6 col-xl-6 mt-xs-3"
-                                >
+                                <div class="col-12 col-xl-6 mt-xs-3">
                                     <div class="row mt-2 h-100 px-md-3">
                                         <div class="col p-1">
-                                            <button
-                                                class="btn btn-primary w-100 h-80"
+                                            <a
+                                                role="button"
+                                                class="btn btn-primary w-100 h-80 text-white"
+                                                type="open"
                                                 title="Info"
+                                                aria-label="Info"
                                             >
                                                 <i
                                                     t-attf-class="fa fa-info fa-fw fa-2x #{record.comment.raw_value ? 'text-warning' : ''}"
@@ -556,7 +556,7 @@
                                                     class="d-none d-md-block"
                                                     style="font-size: smaller; white-space: nowrap;"
                                                 >Info</div>
-                                            </button>
+                                            </a>
                                         </div>
                                         <div class="col p-1">
                                             <button

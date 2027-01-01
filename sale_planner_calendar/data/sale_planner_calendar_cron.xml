@@ -17,7 +17,7 @@
     <record forcecreate="True" id="cron_update_dynamic_final_date" model="ir.cron">
         <field
             name="name"
-        >Sale planner calendar: Update dynamic event final date</field>
+        >Sale planner calendar: Create the visits of the forward months</field>
         <field name="model_id" ref="model_calendar_event" />
         <field name="state">code</field>
         <field name="code">model.cron_update_dynamic_final_date()</field>

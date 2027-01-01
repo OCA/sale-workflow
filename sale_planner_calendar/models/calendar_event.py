@@ -1,14 +1,18 @@
 # Copyright 2021-2024 Tecnativa - Sergio Teruel
-# Copyright 2021-2024 Tecnativa - Carlos Dauden
+# Copyright 2021-2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 import re
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 
 import pytz
-from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
+from odoo.exceptions import UserError
+from odoo.tools import SQL
 from odoo.tools.safe_eval import safe_eval
+from odoo.tools.sql import create_index
+
+from odoo.addons.calendar.models.calendar_recurrence import weekday_to_field
 
 
 class CalendarEvent(models.Model):
@@ -18,19 +22,24 @@ class CalendarEvent(models.Model):
         comodel_name="res.partner",
         string="Sale planner partner",
         help="Is the partner used in planner",
+        index="btree_not_null",
     )
     hour = fields.Float(compute="_compute_hour", inverse="_inverse_hour")
-    target_partner_mobile = fields.Char(related="target_partner_id.mobile")
-    # When arrive this date we will unsubscribe user from partner documents
-    unsubscribe_date = fields.Date()
-    is_dynamic_end_date = fields.Boolean(copy=False)
-    # dynamic_end_date = fields.Date(compute="_compute_dynamic_end_date")
-    advanced_cycle = fields.Boolean()
-    cycle_number = fields.Integer()
-    cycle_skip = fields.Integer()
-    # Field to know which event creates the recurrence
-    is_base_recurrent_event = fields.Boolean(
-        compute="_compute_is_base_recurrent_event", store=True
+    # Recurrence values, kept in the recurrence as the core ones
+    unsubscribe_date = fields.Date(compute="_compute_recurrence", readonly=False)
+    advanced_cycle = fields.Boolean(compute="_compute_recurrence", readonly=False)
+    cycle_number = fields.Integer(
+        string="Cycle periods", compute="_compute_recurrence", readonly=False
+    )
+    cycle_skip = fields.Integer(
+        string="Skipped periods", compute="_compute_recurrence", readonly=False
+    )
+    # Event the planner shows and edits: the next pending visit of the recurrence,
+    # from today on. Only running planner recurrences have one, so it needs no
+    # other condition on the recurrence, its end or the planner partner.
+    is_sale_planner_next_event = fields.Boolean(
+        compute="_compute_is_sale_planner_next_event",
+        search="_search_is_sale_planner_next_event",
     )
     sale_planner_currency_id = fields.Many2one(
         comodel_name="res.currency",
@@ -40,6 +49,7 @@ class CalendarEvent(models.Model):
         comodel_name="sale.order",
         inverse_name="sale_planner_calendar_event_id",
     )
+    # The result of a visit is not copied to the visits created from it
     sale_planner_state = fields.Selection(
         [
             ("pending", "Pending"),
@@ -49,11 +59,14 @@ class CalendarEvent(models.Model):
         default="pending",
         readonly=True,
         tracking=True,
+        copy=False,
     )
     calendar_issue_type_id = fields.Many2one(
-        comodel_name="sale.planner.calendar.issue.type", ondelete="restrict"
+        comodel_name="sale.planner.calendar.issue.type",
+        ondelete="restrict",
+        copy=False,
     )
-    comment = fields.Text()
+    comment = fields.Text(copy=False)
     sale_order_subtotal = fields.Monetary(
         compute="_compute_sale_order_subtotal",
         currency_field="sale_planner_currency_id",
@@ -61,6 +74,7 @@ class CalendarEvent(models.Model):
     calendar_summary_id = fields.Many2one(
         comodel_name="sale.planner.calendar.summary",
         copy=False,
+        index="btree_not_null",
     )
     invoice_amount_residual = fields.Monetary(
         string="Invoice amount due",
@@ -102,12 +116,90 @@ class CalendarEvent(models.Model):
             ("3", "😐\ufe0e"),
             ("5", "😊\ufe0e"),
         ],
+        copy=False,
     )
 
-    @api.depends("recurrence_id.base_event_id")
-    def _compute_is_base_recurrent_event(self):
+    def init(self):
+        res = super().init()
+        # Next visit of every recurrence (_get_sale_planner_next_event_ids)
+        create_index(
+            self.env.cr,
+            "calendar_event_recurrence_id_start_index",
+            self._table,
+            ["recurrence_id", "start"],
+            where="recurrence_id IS NOT NULL",
+        )
+        return res
+
+    @api.model
+    def _get_sale_planner_next_event_ids(self, recurrence_ids=None):
+        """Next pending visit of every planner recurrence, from the start of
+        today on in the user timezone, or of a later date given in the context
+        (sale_planner_date), e.g. the one a reassignment starts from.
+        """
+        tz = pytz.timezone(self.env.context.get("tz") or self.env.user.tz or "UTC")
+        date = fields.Date.context_today(self)
+        date = max(date, self.env.context.get("sale_planner_date") or date)
+        date_start = (
+            tz.localize(datetime.combine(date, time.min))
+            .astimezone(pytz.utc)
+            .replace(tzinfo=None)
+        )
+        if recurrence_ids is not None and not recurrence_ids:
+            return []
+        recurrence_filter = (
+            SQL("WHERE recurrence.id IN %s", tuple(recurrence_ids))
+            if recurrence_ids is not None
+            else SQL()
+        )
+        self.flush_model(
+            [
+                "recurrence_id",
+                "active",
+                "target_partner_id",
+                "sale_planner_state",
+                "start",
+            ]
+        )
+        self.env.cr.execute(
+            SQL(
+                """
+                SELECT next_event.id
+                FROM calendar_recurrence recurrence
+                CROSS JOIN LATERAL (
+                    SELECT event.id
+                    FROM calendar_event event
+                    WHERE event.recurrence_id = recurrence.id
+                        AND event.active
+                        AND event.target_partner_id IS NOT NULL
+                        AND event.sale_planner_state = 'pending'
+                        AND event.start >= %s
+                    ORDER BY event.start, event.id
+                    LIMIT 1
+                ) next_event
+                %s
+                """,
+                date_start,
+                recurrence_filter,
+            )
+        )
+        return [row[0] for row in self.env.cr.fetchall()]
+
+    @api.depends_context("tz", "sale_planner_date")
+    def _compute_is_sale_planner_next_event(self):
+        next_ids = set(
+            self._get_sale_planner_next_event_ids(self.recurrence_id.ids)
+            if self.recurrence_id
+            else []
+        )
         for event in self:
-            event.is_base_recurrent_event = event == event.recurrence_id.base_event_id
+            event.is_sale_planner_next_event = event.id in next_ids
+
+    def _search_is_sale_planner_next_event(self, operator, value):
+        if operator not in ("=", "!=") or not isinstance(value, bool):
+            raise NotImplementedError(self.env._("Operation not supported"))
+        ids = self._get_sale_planner_next_event_ids()
+        return [("id", "in" if (operator == "=") == value else "not in", ids)]
 
     @api.depends("start")
     def _compute_hour(self):
@@ -229,6 +321,9 @@ class CalendarEvent(models.Model):
             event.categ_icons = ",".join(categ_icons_list)
 
     def _inverse_hour(self):
+        # The planner wizard changes the hour of the next visit and the
+        # following ones, the visit cards only the hour of the visit.
+        recurrence_update = self.env.context.get("sale_planner_recurrence_update")
         for rec in self:
             duration = rec.duration
             date = self._get_hour_tz_offset()
@@ -248,7 +343,8 @@ class CalendarEvent(models.Model):
             new_time = new_time.astimezone(pytz.utc).replace(tzinfo=None)
             rec.write(
                 {
-                    "recurrence_update": rec.recurrence_update,
+                    "recurrence_update": (rec.recurrence_id and recurrence_update)
+                    or rec.recurrence_update,
                     "start": new_time,
                     "stop": new_time + timedelta(minutes=round((duration or 0.5) * 60)),
                 }
@@ -276,6 +372,77 @@ class CalendarEvent(models.Model):
                     "type": "notification",
                 }
             }
+
+    @api.model
+    def default_get(self, fields_list):
+        """The planner opens new visits weekly recurrent on the weekday of
+        today. Not as a default of the context: core adds those to the
+        weekdays of every recurrence it shows (e.g. Friday to a Wednesday
+        route opened on a Friday).
+        """
+        res = super().default_get(fields_list)
+        days = [weekday_to_field(day) for day in range(7)]
+        day = weekday_to_field(fields.Date.context_today(self).weekday())
+        if (
+            self.env.context.get("default_target_partner_id")
+            and self.env.context.get("default_recurrency")
+            and day in fields_list
+            and not any(res.get(d) for d in days)
+        ):
+            res[day] = True
+        return res
+
+    def _is_new_sale_planner_weekly(self):
+        """The planner opens a new visit already weekly recurrent, so core
+        takes its weekday from the start when the form is opened and keeps it
+        when the start changes, and a start out of the weekdays is archived
+        when the visits are created. The start and the weekdays of a new visit
+        follow each other.
+        """
+        return bool(
+            not self._origin
+            and self.target_partner_id
+            and self.recurrency
+            and self.start
+            and not self.allday
+            and self.rrule_type == "weekly"
+        )
+
+    @api.onchange("start")
+    def _onchange_sale_planner_start(self):
+        """A single weekday follows the start."""
+        if not self._is_new_sale_planner_weekly():
+            return
+        chosen = [
+            weekday_to_field(day) for day in range(7) if self[weekday_to_field(day)]
+        ]
+        day = weekday_to_field(self._get_sale_planner_local_date(self.start).weekday())
+        if len(chosen) == 1 and chosen[0] != day:
+            self.update({chosen[0]: False, day: True})
+
+    @api.onchange("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+    def _onchange_sale_planner_weekdays(self):
+        """A start out of the chosen weekdays moves to the first of them from
+        today on, at the same time.
+        """
+        if not self._is_new_sale_planner_weekly():
+            return
+        chosen = {day for day in range(7) if self[weekday_to_field(day)]}
+        tz = pytz.timezone(self.event_tz or self.env.context.get("tz") or "UTC")
+        start = pytz.utc.localize(self.start).astimezone(tz)
+        today = fields.Date.context_today(self)
+        if not chosen or (start.date() >= today and start.weekday() in chosen):
+            return
+        date = next(
+            today + timedelta(days=days)
+            for days in range(7)
+            if (today + timedelta(days=days)).weekday() in chosen
+        )
+        self.start = (
+            tz.localize(datetime.combine(date, start.time()))
+            .astimezone(pytz.utc)
+            .replace(tzinfo=None)
+        )
 
     @api.onchange("categ_ids")
     def _onchange_categ_ids(self):
@@ -435,7 +602,7 @@ class CalendarEvent(models.Model):
         self.write(
             {
                 "sale_planner_state": "cancel",
-                "comment": "Not done",
+                "comment": self.env._("Not done"),
             }
         )
 
@@ -484,48 +651,119 @@ class CalendarEvent(models.Model):
         date = fields.Datetime.context_timestamp(self_tz, self.start)
         return date
 
-    def get_week_days_count(self):
-        days = ["mo", "tu", "we", "th", "fr", "sa"]
-        days_count = 0
-        for day in days:
-            if self[day]:
-                days_count += 1
-        return days_count
+    @api.model
+    def _get_recurrent_fields(self):
+        return super()._get_recurrent_fields() | {
+            "advanced_cycle",
+            "cycle_number",
+            "cycle_skip",
+            "unsubscribe_date",
+        }
 
-    def _get_recurrent_dates_by_event(self):
-        dates_list = super()._get_recurrent_dates_by_event()
-        if not self.advanced_cycle:
-            return dates_list
-        new_dates = []
-        index = 0
-        skip_count = 0
+    def write(self, vals):
+        """The past visits of a planner recurrence are kept: a change of its
+        repetition (end date included), or of the time of all its visits,
+        applies from the visit on. The form does not ask for it, and core would
+        archive and recreate every visit with "All events", or with "This and
+        following" on the first one, done visits and their orders included.
+        """
+        policy = vals.get("recurrence_update")
+        if (
+            len(self) == 1
+            and self.recurrence_id
+            and self.target_partner_id
+            and policy != "future_events"
+            and (
+                self._get_recurrent_fields() & set(vals)
+                or (policy == "all_events" and self._get_time_fields() & set(vals))
+            )
+        ):
+            if self._get_sale_planner_local_date(
+                self.start
+            ) < fields.Date.context_today(self):
+                raise UserError(
+                    self.env._(
+                        "The visits before today are kept: change the repetition "
+                        "of the planner from its next visit."
+                    )
+                )
+            vals = dict(vals, recurrence_update="future_events")
+        return super().write(vals)
 
-        cycle_number = self.cycle_number
-        cycle_skip = self.cycle_skip
-        if self.rrule_type == "weekly":
-            days_count = self.get_week_days_count()
-            cycle_number *= days_count
-            cycle_skip *= days_count
-        for dates in dates_list:
-            if index < cycle_number:
-                new_dates.append(dates)
-                index += 1
-            else:
-                skip_count += 1
-                if skip_count >= cycle_skip:
-                    index = 0
-                    skip_count = 0
-        return new_dates
+    def _get_sale_planner_local_date(self, start):
+        self.ensure_one()
+        if self.allday:
+            return self.start_date
+        tz = pytz.timezone(self.event_tz or self.env.context.get("tz") or "UTC")
+        return pytz.utc.localize(start).astimezone(tz).date()
+
+    def _update_future_events(self, values, time_values, recurrence_values):
+        return super(
+            CalendarEvent, self._with_sale_planner_days(time_values)
+        )._update_future_events(
+            values,
+            time_values,
+            self.env["calendar.recurrence"]._get_cycle_reset_values(recurrence_values),
+        )
+
+    def _rewrite_recurrence(self, values, time_values, recurrence_values):
+        return super(
+            CalendarEvent, self._with_sale_planner_days(time_values)
+        )._rewrite_recurrence(
+            values,
+            time_values,
+            self.env["calendar.recurrence"]._get_cycle_reset_values(recurrence_values),
+        )
+
+    def _with_sale_planner_days(self, time_values):
+        """Core takes the weekday of the new recurrence from the UTC date of the
+        visit, and keeps the local weekday of the previous recurrence: a visit
+        whose local date is not its UTC date (e.g. at 00:30 in Madrid) gets a
+        second weekday when the recurrence is split. The local dates of the
+        visit before and after the change are passed on for planner visits.
+        TODO: remove when https://github.com/odoo/odoo/pull/311899 is merged.
+        """
+        if not (self.target_partner_id and self.recurrence_id) or self.allday:
+            return self
+        start = fields.Datetime.to_datetime(time_values.get("start"))
+        stop = fields.Datetime.to_datetime(time_values.get("stop"))
+        new_start = start or (stop and self.start + (stop - self.stop)) or self.start
+        return self.with_context(
+            sale_planner_days=(
+                self._get_sale_planner_local_date(self.start),
+                self._get_sale_planner_local_date(new_start),
+            )
+        )
+
+    def _get_updated_recurrence_values(self, new_start_date):
+        days = self.env.context.get("sale_planner_days")
+        if not days:
+            return super()._get_updated_recurrence_values(new_start_date)
+        [values] = self.recurrence_id.copy_data()
+        if days[0].weekday() != days[1].weekday():
+            values.pop(weekday_to_field(days[0].weekday()), None)
+        return values
+
+    def _get_recurrence_params_by_date(self, event_date):
+        days = self.env.context.get("sale_planner_days")
+        return super()._get_recurrence_params_by_date(days[1] if days else event_date)
 
     @api.model
     def cron_update_dynamic_final_date(self):
-        events_to_update = self.search(
-            [("is_dynamic_end_date", "=", True), ("is_base_recurrent_event", "=", True)]
-        )
-        new_date = fields.Date.today() + relativedelta(
-            months=self.env.company.sale_planner_forward_months, day=31
-        )
-        events_to_update.until = new_date
+        """Create the missing visits of the planner recurrences up to the end of
+        the forward months (or their end date), none for archived customers.
+        Run monthly, it usually adds the month that comes into that window.
+        """
+        self.env["calendar.recurrence"].search(
+            [
+                ("base_event_id.target_partner_id.active", "=", True),
+                "|",
+                ("end_type", "=", "forever"),
+                "&",
+                ("end_type", "=", "end_date"),
+                ("until", ">=", fields.Date.context_today(self)),
+            ]
+        )._sale_planner_extend_until()
 
     def _compute_user_can_edit(self):
         # Allow sales managers to edit any non-private event, on top of the
