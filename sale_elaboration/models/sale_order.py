@@ -66,7 +66,7 @@ class SaleOrderLine(models.Model):
 
     def get_elaboration_stock_route(self):
         self.ensure_one()
-        return self.elaboration_ids.route_ids[:1]
+        return self.elaboration_ids.route_ids[:1]._origin
 
     @api.depends("elaboration_ids")
     def _compute_route_id(self):
