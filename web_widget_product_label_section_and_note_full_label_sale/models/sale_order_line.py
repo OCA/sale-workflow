@@ -13,6 +13,6 @@ class SaleOrderLine(models.Model):
         on invoice line
         """
         res = super()._prepare_invoice_line(**optional_values)
-        if res["display_type"] == "product" and res["name"] != self.name:
+        if "name" not in optional_values and res["display_type"] == "product":
             res["name"] = self.name
         return res
