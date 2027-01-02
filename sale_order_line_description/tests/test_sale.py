@@ -1,6 +1,7 @@
 # Copyright 2017 Simone Rubino - Agile Business Group
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
+from odoo.fields import Command
 from odoo.tests import Form, tagged
 from odoo.tests.common import new_test_user, users
 
@@ -36,6 +37,8 @@ class TestSaleOrderLineDescriptionChange(BaseCommon):
             {
                 "name": "Test product",
                 "description_sale": "Sale description for test product",
+                "type": "service",
+                "invoice_policy": "order",
             }
         )
 
@@ -62,4 +65,24 @@ class TestSaleOrderLineDescriptionChange(BaseCommon):
 
         self.assertEqual(
             sale_order.order_line.name, f"{self.product.description_sale} test"
+        )
+
+    @users("test_sale_description_only")
+    def test_invoice_line_keeps_order_line_description(self):
+        sale_order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "order_line": [
+                    Command.create({"product_id": self.product.id}),
+                    Command.create(
+                        {"product_id": self.product.id, "name": "Manual description"}
+                    ),
+                ],
+            }
+        )
+        sale_order.action_confirm()
+        invoice = sale_order._create_invoices()
+        self.assertEqual(
+            invoice.invoice_line_ids.mapped("name"),
+            [self.product.description_sale, "Manual description"],
         )
